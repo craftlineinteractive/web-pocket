@@ -1,0 +1,84 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Spacing, radii and elevation tokens from MOCKUP.md sections 3.3-3.5.
+///
+/// The spacing scale is the exact Tailwind config from `save_new_content`;
+/// the role values are the measured usages across the 10 screens.
+abstract final class AppSpacing {
+  // Scale (FROM HTML: save_new_content tailwind config)
+  static const double xxs = 4; // space-xs
+  static const double xs = 8; // space-sm
+  static const double sm = 12;
+  static const double md = 16; // space-md / gutter
+  static const double lg = 24; // space-lg
+  static const double xl = 32; // space-xl
+
+  // Role values
+  /// 20px - horizontal padding on every scrolling screen (`px-5`).
+  static const double screenPadding = 20;
+
+  /// 44px - status bar block (`h-11`).
+  static const double statusBarHeight = 44;
+
+  /// 20px between page sections (`space-y-5`).
+  static const double sectionGap = 20;
+
+  /// 10px between saved rows (`space-y-2.5`).
+  static const double listGap = 10;
+
+  /// 12px in 2-column grids (`gap-3`).
+  static const double gridGap = 12;
+
+  /// 80px reserved above the bottom navigation for scrolling content.
+  static const double bottomNavClearance = 80;
+
+  /// 68px - S01/S02 bottom navigation height (`h-[68px]`).
+  static const double bottomNavHeight = 68;
+
+  // Control heights
+  static const double searchFieldHeight = 46;
+  static const double chipHeight = 32;
+  static const double primaryButtonHeight = 48;
+  static const double iconButtonSize = 44;
+  static const double minTapTarget = 48;
+
+  // Tile sizes
+  static const double thumbnailSize = 56; // saved row thumbnail (w-14 h-14)
+  static const double collectionTileSize = 40; // S01 collection icon tile
+}
+
+/// Corner radii from MOCKUP.md section 3.4.
+abstract final class AppRadii {
+  static const double sm = 8; // chips, small icon tiles (`rounded-lg`)
+  static const double md = 12; // cards, search field, buttons (`rounded-xl`)
+  static const double lg = 16; // large cards (`rounded-2xl`)
+  static const double pill = 999; // fully rounded pills
+
+  static const BorderRadius chipRadius = BorderRadius.all(Radius.circular(sm));
+  static const BorderRadius cardRadius = BorderRadius.all(Radius.circular(md));
+  static const BorderRadius largeCardRadius =
+      BorderRadius.all(Radius.circular(lg));
+  static const BorderRadius pillRadius =
+      BorderRadius.all(Radius.circular(pill));
+}
+
+/// Elevations / shadows from MOCKUP.md section 3.5.
+abstract final class AppElevation {
+  /// `0 1px 3px rgba(0,0,0,0.02)` - saved item rows on S01/S02.
+  static const List<BoxShadow> card = <BoxShadow>[
+    BoxShadow(color: Color(0x05000000), offset: Offset(0, 1), blurRadius: 3),
+  ];
+
+  /// `0 1px 2px rgba(0,0,0,0.03)` - search field.
+  static const List<BoxShadow> searchField = <BoxShadow>[
+    BoxShadow(color: Color(0x08000000), offset: Offset(0, 1), blurRadius: 2),
+  ];
+
+  /// `0 -2px 8px rgba(0,0,0,0.03)` - bottom navigation.
+  static const List<BoxShadow> bottomNav = <BoxShadow>[
+    BoxShadow(color: Color(0x08000000), offset: Offset(0, -2), blurRadius: 8),
+  ];
+}
+
+/// Hairline border used on every card and input.
+Border appBorder(Color color) => Border.all(color: color, width: 1);

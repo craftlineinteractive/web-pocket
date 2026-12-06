@@ -1,0 +1,139 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../constants/app_strings.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
+import '../theme/app_typography.dart';
+
+/// One bottom navigation destination.
+@immutable
+class NavDestination {
+  const NavDestination({
+    required this.label,
+    required this.icon,
+    required this.selectedIcon,
+  });
+
+  final String label;
+  final IconData icon;
+  final IconData selectedIcon;
+}
+
+/// The four destinations in mockup order (MOCKUP.md 4.1).
+const List<NavDestination> kNavDestinations = <NavDestination>[
+  NavDestination(
+    label: AppStrings.navHome,
+    icon: Icons.home_outlined,
+    selectedIcon: Icons.home,
+  ),
+  NavDestination(
+    label: AppStrings.navSaved,
+    icon: Icons.bookmark_border,
+    selectedIcon: Icons.bookmark,
+  ),
+  NavDestination(
+    label: AppStrings.navCollections,
+    icon: Icons.folder_outlined,
+    selectedIcon: Icons.folder,
+  ),
+  NavDestination(
+    label: AppStrings.navSettings,
+    icon: Icons.settings_outlined,
+    selectedIcon: Icons.settings,
+  ),
+];
+
+/// Fixed 4-destination bottom bar (MOCKUP.md 4.1).
+///
+/// 68px tall on the surface color with a 1px top divider. S01/S02 show no pill
+/// behind the selected icon, so the selected state is a filled icon plus a
+/// primary-colored 600-weight label. Rebuilt (not Material NavigationBar) to
+/// match the mockup's exact label size and 68px height.
+class AppBottomNav extends StatelessWidget {
+  const AppBottomNav({
+    required this.selectedIndex,
+    required this.onSelected,
+    super.key,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border(top: BorderSide(color: c.divider)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: AppSpacing.bottomNavHeight,
+          child: Row(
+            children: <Widget>[
+              for (int i = 0; i < kNavDestinations.length; i++)
+                Expanded(
+                  child: _NavItem(
+                    destination: kNavDestinations[i],
+                    selected: i == selectedIndex,
+                    onTap: () => onSelected(i),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.destination,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final NavDestination destination;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+    final Color color = selected ? c.primary : c.textSecondary;
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: destination.label,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 32,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Icon(
+              selected ? destination.selectedIcon : destination.icon,
+              size: 22,
+              color: color,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              destination.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.navLabel.copyWith(
+                color: color,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
