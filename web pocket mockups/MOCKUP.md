@@ -248,3 +248,136 @@ Observed usage (consistent across screens):
    colors are inverted). No layout differences.
 10. Shadows/outlines: light relies on `#E5E4DA` borders + soft shadow; dark relies on
     `#414638` borders and surface steps; no gradients in either theme.
+
+# 4. Shared Components
+
+Every component below appears in at least two screens. Sizes are the values in the HTML.
+
+### 4.1 Bottom navigation bar - `AppBottomNav` (S01, S02, S03, S04, S05, S06, S09)
+- 4 tabs, equal width: **Home** (`home`), **Saved** (`bookmark`), **Collections**
+  (`folder`), **Settings** (`settings`). There is no Search tab.
+- Height **68px** (S01/S02/S06) or **64px** (S03/S04/S05/S09), surface background, 1px top
+  divider (`#EAE9E1` light / `#34382D` dark), 20px horizontal padding (S01) or space-around.
+- Label 11px; selected label weight 600 + primary color + filled icon; unselected 400 +
+  `textSecondary`.
+- S03/S05 variant adds a **pill behind the selected icon** (`w-12 h-7 rounded-full`,
+  primaryContainer) with the label below; S01/S02/S06 only fill the icon + color the label.
+- Fixed/overlaid above content; scrim-free. No FAB, no center action button.
+
+### 4.2 Screen header - `AppScreenHeader`
+- Two variants:
+  1. **Title header** (S01, S02, S03, S09): 26px semibold title + 12px subtitle on the left,
+     Go Pro chip on the right. S09 title is 700 weight.
+  2. **Back header** (S04, S05, S06, S08, S10): 40px round back button (`arrow_back`,
+     22px icon) + title/subtitle block, Go Pro chip at the top-right (S04/S05) or the
+     "Restore Purchases" text button (S10).
+- Optional status bar above it (S01, S02, S03, S09, S10 has none, S07 has none).
+- Height: ~56px content row; 16-20px horizontal padding.
+
+### 4.3 Go Pro / premium chip - `ProChip`
+- Pill, height 32px, `rounded-full`, background `#E8ECD9`, 1px `#687747`/20 border,
+  `workspace_premium` filled icon 16px (S09: 17px), label "Go Pro" 12-13px semibold.
+- S03/S05 variant is 13px text, 1.5px vertical padding; S09 appears in the header.
+- **Bug**: in the dark S09 render the label wraps to two lines ("Go" / "Pro"), so the
+  component must be single-line with `maxLines: 1` and enough width.
+- Tapping navigates to S10 (subscription).
+
+### 4.4 Search field - `AppSearchField`
+- Height 46px (S01/S02) / 48px (S03/S07), radius 12px (S01/S02) or 16px (S03) or 12px (S07),
+  surface background, 1px border, leading `search` 20-22px, trailing `tune` 20px.
+- Placeholder: "Search saved content..." (S01), "Search your saved content..." (S02),
+  "Search collections..." (S03), "Search anything..." (S07).
+- S07 variant has a clear `cancel` 18px button and a 1px vertical divider before a `tune`
+  button that sits on a primaryContainer square (rounded-lg).
+- Light shadow `0 1px 2px rgba(0,0,0,0.03)`; focus border turns primary.
+- On S01/S02 the field is a decorative entry point (readonly in mockup) that opens S07.
+
+### 4.5 Filter chip bar - `FilterChipBar` (S01, S02, S04, S07)
+- Horizontally scrolling, no scrollbar, 20px side bleed (`-mx-5 px-5`).
+- Two chip shapes: **S01/S02/S04** use 32px high rounded-lg (8px) chips with an icon and a
+  label (All/grid_view, Links/link, Social/chat_bubble_outline, Videos/play_circle,
+  Images/image, Articles/article, Notes/description, Other/more_horiz).
+- **S07** uses pill chips (`rounded-full`), 12px labels, height ~30px, with a `check` icon
+  on the selected "All" chip only.
+- Selected = primary fill; unselected = surface + border. Dark inverts the fill.
+
+### 4.6 Saved content row - `SavedContentTile` (S01, S02, S04, S05 list entrances, S07)
+- Surface card, 1px border, radius 12px, padding 12px (S01/S02/S07) / 14px (S04),
+  leading **56x56** thumbnail (S01/S02) or **48x48** icon tile (S04/S07); a
+  14px round type badge sits bottom-right of the thumbnail with an 11px icon.
+- Content: title 14px medium, truncate; type chip 11px + relative saved time 11px.
+  S04 adds a subtitle line "Source • Yesterday".
+- Trailing `more_vert` 18-20px button with a 6px padded 8px-radius hit area.
+- Press/hover border becomes primary/60.
+
+### 4.7 Collection card - `CollectionCard` (S01 compact, S03 grid)
+- **S01 compact**: 40px icon tile + name 12px semibold + "12 items" 11px; 2-column grid,
+  radius 12px, padding 12px.
+- **S03 grid**: 2 columns, radius 16px, padding 14px, cover area 88-96px tall containing
+  one or two mini preview tiles inside a `surfaceAlt` rounded box, an "N items" pill
+  (dark) or no pill (light), title 14px semibold, description 12px `textSecondary`,
+  footer `schedule` icon + "2 hours ago" 11px, trailing `more_vert`.
+- Light card height ~192px; dark card 178-190px [ESTIMATED].
+- Selected/hover lifts border to primary/60.
+
+### 4.8 Content type badge - `TypeBadge`
+- 11px medium label, 6px horizontal padding, 4-6px radius, either
+  `surfaceAlt`+`textSecondary` (neutral) or a tinted pair (olive or sand, see 3.1).
+- Used inside rows, on thumbnails (11px), and in S07 results (10px uppercase semibold).
+
+### 4.9 Tag chip - `TagChip` (S05, S06)
+- Rounded-full or 8px, background `surfaceAlt`, 12px label with "#", 6-8px padding,
+  optional `close` 12-14px icon (S06) or read-only (S05).
+- Includes an "+ Edit" text action (S05) or "+ Add Tag" outlined dashed-ish button (S06).
+
+### 4.10 Primary button - `PrimaryButton`
+- Full-width 48px, radius 12px, primary fill, white label 14px medium, optional 20px
+  leading icon ("Save New Content", "Save to Library", "Create Collection",
+  "Add Content", "Open Original").
+- Variants: 44px compact (S04/S05), pill (S03 "+ New" 32px), dark text on sage (dark theme),
+  16px radius (S10 Continue 48px with trailing `arrow_forward`).
+
+### 4.11 Secondary / icon buttons - `SecondaryButton`, `IconActionButton`
+- 44px outline buttons ("Share" with `share`, "Open Original" is primary), 44px icon-only
+  square (favourite `star`, overflow `more_vert`), 40px round icon (back, leading back
+  button on S04/S05/S08/S10).
+- Text buttons: "See All" 12px primary, "Restore Purchases" 14px primary, "Cancel" in a
+  dialog, "Clear"/"Apply" in S07 filter sheet.
+
+### 4.12 Segmented control - `SegmentedControl` (S06, S08 icon picker)
+- S06 content-type selector: 3 options in a 1-3 grid, height 40px, container `surfaceAlt`
+  radius 12px padding 4px, selected = primary fill with white 13px semibold, unselected =
+  transparent with `textSecondary`.
+- S08 icon picker: 6 square icon buttons in a row (40px), selected = primary ring +
+  primaryContainer fill; icons folder, auto_stories, star, image, smart_display, work.
+
+### 4.13 Settings row - `SettingsTile` (S09)
+- 48-56px row, 36px `surfaceAlt` icon tile (radius 12px), title 14px semibold,
+  subtitle 12px truncated, trailing value text 13px + `chevron_right` 19px, or a Material
+  switch, or a trailing amount ("38.4 MB", "14.2 MB", "Version 1.0.0").
+- Grouped in a surface card with 1px border and `divide-y` hairline dividers; 16px radius.
+
+### 4.14 Toggle switch - `AppSwitch` (S06, S09)
+- Material 3 switch, 52x32px thumb-track, off = border color, on = primary track with a
+  20px thumb; used for "Add to Favorites" and "Notifications".
+
+### 4.15 Bottom sheet - `AppBottomSheet` (S08, S07 filter, S04 item menu context)
+- Scrim `black/50` (light HTML uses `bg-black/50`), sheet surface elevated, radius 28px
+  top corners, drag handle 40x4px, padding 20px, header title 20px bold + close circle.
+- Variants: Create Collection form sheet (S08), compact filter sheet (referenced in S07 as
+  an inline accordion, not a real sheet), contextual item action popover (S04).
+
+### 4.16 Contextual menu / popover - `ItemActionMenu` (S04, S01/S02 overflow)
+- Surface card, radius 12px, 1px border, width 224px (`w-56`), `shadow-xl`, 6px vertical
+  padding, a 10px uppercase "ITEM OPTIONS" caption over a hairline.
+- Items 28-32px rows, 18px leading icon, 12px medium label: Open Content, Edit Details,
+  Remove from Collection, Add to Favorites, Share, Delete Content (error color, separated
+  by a hairline).
+- Anchored to the tapped `more_vert`, opens with a fade/scale, dismisses on scrim tap.
+
+### 4.17 Empty state - `EmptyState` (S04, referenced for others)
+- 56px circle `surfaceAlt` with 30px `folder_off` icon, title 16px semibold
+  "Your collection is empty", explanatory line 12px `textSecondary`, primary "Add Content"
+  button. In S04 it is an expandable reference block, not the primary screen state.
+
+### 4.18 Collection picker row - `Collection
