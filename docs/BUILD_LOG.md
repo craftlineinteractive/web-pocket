@@ -155,3 +155,20 @@ section 9, but they are out of scope for this batch and are not resolved here.
   added.
 - **Verified**: analyze clean, tests 4/4 (including tab switching), device check
   in both themes.
+
+---
+
+## Commit 6 - `feat(home): build home screen UI (S01)`
+
+- **Files**: `lib/features/home/presentation/home_screen.dart`,
+  `widgets/home_save_card.dart`.
+- **Exact copy** [FROM HTML]: "Your Library", "Everything you save, in one
+  place.", "Search saved content...", "Save New Content", "Save links, posts,
+  videos, notes and more.", "Recently Saved", "See All", "My Collections",
+  "Go Pro".
+- **Structure**: `CustomScrollView` with `SliverList` sections and a `SliverGrid`
+  for collections (2 columns, 66px main-axis extent). Section gap 20px, list gap
+  10px, screen padding 20px, 80px bottom clearance.
+- **Visual-only state**: selected filter chip (StatefulWidget, `setState`).
+- **Verified**: light + dark screenshots on the Pixel 6 Pro; 360x640 at text
+  scale 1.3 with no overflow.
