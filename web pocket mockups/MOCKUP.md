@@ -379,5 +379,600 @@ Every component below appears in at least two screens. Sizes are the values in t
 - 56px circle `surfaceAlt` with 30px `folder_off` icon, title 16px semibold
   "Your collection is empty", explanatory line 12px `textSecondary`, primary "Add Content"
   button. In S04 it is an expandable reference block, not the primary screen state.
+### 4.18 Collection picker row - `CollectionPickerRow` (S06, S05)
+- 52px row, 32px icon tile, collection name 13px medium, "14 items saved" 11px
+  `textTertiary`, trailing `unfold_more`/`expand_more` 20px.
 
-### 4.18 Collection picker row - `Collection
+### 4.19 Dialog - `AppDialog`
+- Not designed as a separate mockup. `delete` and "Clear Cache" appear as rows; no
+  confirmation dialog exists anywhere in the 20 files. Treat confirmation dialogs as
+  not designed.
+
+# 5. Navigation Map
+
+**Entry screen: S01 Home.** The app opens on Home with the Home tab selected.
+
+Bottom navigation (4 tabs, identical everywhere):
+**Home -> S01**, **Saved -> S02**, **Collections -> S03**, **Settings -> S09**.
+No tab exists for Search, Save New Content, Collection Details, Content Details,
+Create Collection or Subscription.
+
+Transitions visible in the mockups:
+
+- S01 -> "Save New Content" -> **S06** Save Content (push, back arrow).
+- S01 -> search field -> **S07** Search (S07 has no status bar and no bottom nav, so it
+  behaves as a pushed page).
+- S01 -> "Recently Saved" row -> **S05** Content Details.
+- S01 -> "See All" (Recently Saved) -> **S02** Saved.
+- S01 -> "See All" / collection card -> **S03** Collections / **S04** Collection Details.
+- S01 -> "Go Pro" -> **S10** Subscription.
+- S02 -> search field -> **S07** Search.
+- S02 -> saved row -> **S05** Content Details.
+- S02 -> `more_vert` on a row -> item action menu (pattern shown in S04).
+- S03 -> "Create Collection" / "+ New" -> **S08** Create Collection sheet (modal over S03).
+- S03 -> collection card -> **S04** Collection Details (Collections tab stays active).
+- S03 -> "Go Pro" -> S10.
+- S04 -> back arrow -> S03 (Collections tab).
+- S04 -> "Add Content" -> **S06** Save Content (collection pre-filled).
+- S04 -> search within collection: inline field, stays on screen.
+- S04 -> `more_vert` on an item -> item action popover (in-screen modal).
+- S04 -> empty-state "Add Content" -> S06.
+- S05 -> back arrow -> previous list (S01 or S02; active tab is Saved in the mockup).
+- S05 -> "Open Original" -> external browser (out of app).
+- S05 -> "Share" -> system share sheet (not designed).
+- S05 -> favourite `star` -> in-place toggle (selected state shown).
+- S05 -> `more_vert` -> item action menu (not drawn as an overlay in S05).
+- S05 -> collection picker row -> collection selection (not designed).
+- S05 -> "+ Edit" on tags -> tag editing (not designed).
+- S05 -> "Delete" -> delete confirmation (not designed).
+- S06 -> back arrow -> S01.
+- S06 -> segmented Link/Note/Custom -> in-place form switch (only Link is designed).
+- S06 -> "Save to Library" -> previous screen (S01 assumed, not shown).
+- S06 -> "Create Collection" -> **S08** sheet.
+- S07 -> no back affordance is drawn; reached from S01/S02 search fields.
+- S07 -> result row -> **S05** Content Details.
+- S07 -> filter accordion expands in place (Clear / Apply inside).
+- S08 -> close X / Cancel / scrim tap -> S03.
+- S08 -> "Create Collection" -> closes sheet, returns to S03 (post-create list not shown).
+- S09 -> any row -> not designed (rows are visual only).
+- S09 -> "Go Pro" -> **S10**.
+- S10 -> back arrow -> previous screen.
+- S10 -> "Restore Purchases" -> store flow (not designed).
+- S10 -> plan cards -> in-place radio selection.
+- S10 -> "Continue" -> Google Play billing (not designed; no success/failure state).
+
+Modal inventory: S08 bottom sheet (over S03), S04 item action popover, S07 filter accordion
+(in-page, not a sheet), S10 paywall page (not a modal).
+# 6. Per-Screen Specification
+
+## S01 - Home ("Your Library")
+- **Files**: `home_screen/light_theme/{code.html,screen.png}`, `home_screen/dark_theme/...`
+- **Purpose**: dashboard and entry point for every flow.
+- **Layout hierarchy**:
+  Scaffold > Column > status bar (44px) > SingleChildScrollView (20px side padding,
+  bottom padding 80px) > [Title header, Search field, Save Content card, Filter chips,
+  "Recently Saved" header + 3 rows, "My Collections" header + 2 cards] > bottom nav
+  (68px, overlay) > Android gesture bar.
+- **Visible elements (exact copy)**:
+  - Title "Your Library" (26px, 600), subtitle "Everything you save, in one place."
+  - Go Pro chip: `workspace_premium` + "Go Pro".
+  - Search field: placeholder "Search saved content...", trailing `tune`.
+  - Save card: primary button `add_circle` + "Save New Content"; helper
+    "Save links, posts, videos, notes and more."
+  - Chips (selected first): `grid_view` "All" (selected), `link` "Links",
+    `chat_bubble_outline` "Social", `play_circle` "Videos", `image` "Images",
+    `description` "Notes", `more_horiz` "Other".
+  - "Recently Saved" + "See All":
+    1. "Minimal Workspace Inspiration" - "Social Post" / "Saved 2 hours ago"
+       (person-glyph thumbnail, `chat_bubble` corner badge)
+    2. "Complete Guide to Personal Finance" - "Article" / "Saved Yesterday"
+       (document-glyph thumbnail, `article` badge, sand tint)
+    3. "Useful Design Resources" - "Website" / "Saved 2 days ago"
+       (globe-glyph thumbnail, `public` badge)
+  - "My Collections" + "See All": "Reading List / 12 items" (`folder` tile),
+    "Inspiration / 8 items" (`collections_bookmark` tile).
+  - Bottom nav: Home (selected, filled), Saved, Collections, Settings.
+- **Components**: 4.1-4.8, 4.10, 4.3.
+- **States**: populated only. No empty library, loading, error or search-active state is
+  designed. No selected-row state.
+- **Interactions**: vertical scroll; chip bar horizontal scroll; rows and collection cards
+  are tappable; `more_vert` overflow on rows is drawn but no menu is shown on this screen;
+  search field is a read-only entry point; status bar is static.
+- **Data shown**: item title, type, thumbnail, relative saved time, collection name and
+  item count.
+- **Light/dark differences**: tokens only (selected chip inverts fill; text/border swap).
+- **Flutter**: `lib/features/home/presentation/home_screen.dart`; complexity **High**
+  (hosts search, chips, list, collections, save CTA). Depends on 4.1-4.8 and opens
+  S02/S03/S04/S05/S06/S07/S10.
+
+## S02 - Saved
+- **Files**: `saved_screen/light_theme/...`, `saved_screen/dark_theme/...`
+- **Purpose**: full list of everything saved, with type filtering and sorting.
+- **Layout hierarchy**: Scaffold > Column > status bar > scroll > title header > search >
+  chips > list toolbar > 6 rows > bottom nav (Saved selected).
+- **Elements**:
+  - "Saved" (26px 600) + "Everything you've collected." + Go Pro chip.
+  - Search field "Search your saved content..." + `tune` (readonly in mockup).
+  - Chips: "All" selected, "Links", "Social", "Videos", "Images", "Articles", "Notes",
+    "Other" (note: **Articles chip exists here, not on S01**).
+  - Toolbar: "All Saved" + "48 items" pill; "Recently Saved" + `expand_more`;
+    view-mode `view_list` button.
+  - 6 rows: the three from S01 plus "Beautiful Architecture Collection" (Images,
+    "Saved 3 days ago"), "Flutter Development Tutorial" (Video, "Saved 4 days ago"),
+    "Ideas for My Next Project" (Note, "Saved 5 days ago").
+  - Bottom nav with Saved selected.
+- **Components**: 4.1-4.6, 4.8.
+- **States**: populated only; no empty/all-filtered state, no loading, no multi-select.
+- **Interactions**: rows tappable; `more_vert` per row (menu not drawn); sort dropdown and
+  view toggle drawn but their alternatives are not.
+- **Data**: title, type, relative saved time, total count (48), thumbnail.
+- **Light/dark differences**: dark adds a secondary source line under each title
+  ("Social Content", "Online Article", "Video Content", "Personal Note",
+  "Image Collection") and swaps several type icons (`play_arrow`, `videocam`,
+  `sticky_note_2`, `photo_library`) plus badge tints. The dark HTML page title is
+  "Home Screen - Dark Theme" (metadata bug).
+- **Flutter**: `lib/features/library/presentation/saved_screen.dart`; **High**.
+  Depends on 4.1-4.6 and opens S05/S07.
+
+## S03 - Collections
+- **Files**: `collection_screen/light_theme/...`, `collection_screen/dark_theme/...`
+- **Purpose**: browse and manage collections; host for Create Collection sheet.
+- **Layout hierarchy**: Scaffold > Column > iOS status bar > scroll > header > search >
+  stats strip > "My Collections" controls > 2-column grid > bottom nav (Collections
+  selected).
+- **Elements**:
+  - "Collections" (26px 600) + "Organize everything your way." + Go Pro chip.
+  - Search "Search collections..." + `tune`.
+  - Stats: "COLLECTIONS / 8 Folders" (`folder`) and "SAVED ITEMS / 48 Items"
+    (`bookmark`) in two half-width cards.
+  - "My Collections" (17px 600) + "Recently Updated" `keyboard_arrow_down` + grid/list
+    toggle (`grid_view` active, `view_list`) + "Create Collection" pill with `add`.
+  - Cards: "Reading List / Articles and useful reads. / 2 hours ago / 12 items";
+    "Inspiration / Ideas and creative references. / Yesterday / 8 items";
+    "Work Resources / Useful tools and materials. / 2 days ago / 10 items";
+    "Watch Later / Videos worth watching. / 2 days ago / 7 items". Each card has a cover
+    area with one or two mini tiles, a `more_vert`, and a `schedule` icon in the footer.
+  - Bottom nav Collections selected.
+- **Components**: 4.1-4.4, 4.7, 4.8.
+- **States**: populated; no empty collections state, no sort menu open, no list-mode render.
+- **Interactions**: cards open S04; "Create Collection"/"+ New" opens S08; `more_vert` per
+  card (menu not drawn); search field; toggle only shows grid selected.
+- **Data**: collection name, description, icon set, item count, last updated.
+- **Light/dark differences**: **structural**, not only color. Dark removes the sort dropdown
+  and grid/list toggle, adds a count badge "8" next to "My Collections" and a "+ New"
+  pill instead of "Create Collection", moves item counts into a pill inside each cover,
+  and changes copy ("48 Saved" vs "48 Items", "Useful tools & materials.").
+  Dark card descriptions also differ ("Thoughts & saved info.", "Useful tools & materials.").
+- **Flutter**: `lib/features/collections/presentation/collections_screen.dart`; **High**.
+  Depends on 4.1-4.4/4.7 and opens S04/S08/S10.
+
+## S04 - Collection Details ("Reading List")
+- **Files**: `collection_details/light_theme/...`, `collection_details/dark_theme/...`
+- **Purpose**: one collection's header, search, filters and items.
+- **Layout hierarchy**: Scaffold > Column > sticky app bar (back, title + "12 saved items",
+  Go Pro) > scroll content > sticky bottom nav (Collections selected).
+- **Elements**:
+  - Header: back arrow, "Reading List" (20px bold), subtitle "12 saved items",
+    single-line Go Pro chip, `more_vert` inside the cover card.
+  - Cover card: 44px `auto_stories` tile, "Reading List", "12 items • Updated recently",
+    description "Articles, useful resources and things worth reading later.",
+    primary "Add Content" button (`add`) and outlined "Share" (`share`).
+  - In-collection search: "Search in this collection..." + `tune`.
+  - Chips: "All" with `done` (selected), Links, Social, Videos, Images, Articles, Notes,
+    Other.
+  - Items toolbar: "Collection Items" + "12 items" pill; "Recently Saved" `expand_more`;
+    list/grid toggle (list active `format_list_bulleted`).
+  - 6 items: "Complete Guide to Personal Finance" (Article, "Example Finance Website •
+    Yesterday"), "How to Build Better Reading Habits" (Website, "Learning Resources •
+    2 days ago"), "Useful Productivity Techniques" (Article, "Online Article • 3 days
+    ago" - selected/highlighted), "Interesting Books for Personal Growth" (Social Post,
+    "Social Content • 4 days ago"), "Learning New Skills Effectively" (Video,
+    "Video Content • 5 days ago"), "My Reading Notes" (Note, "Personal Note • 6 days
+    ago").
+  - Contextual popover on item 3: "ITEM OPTIONS" caption, rows "Open Content",
+    "Edit Details", "Remove from Collection", "Add to Favorites", "Share",
+    "Delete Content" (error color).
+  - Empty-state accordion "Empty State Reference Preview" (`preview`, `expand_more`) with
+    `folder_off` circle, "Your collection is empty", "Add saved content to keep
+    everything organized in one place.", "Add Content" button.
+- **Components**: 4.1-4.6, 4.8, 4.10-4.11, 4.13 (toolbar), 4.16, 4.17.
+- **States visible**: populated + item-selected with open menu + expanded empty-state
+  reference. Not designed: loading, error, actual empty collection (only the reference
+  block), search-active, grid mode.
+- **Interactions**: back; search (inline); filter chips; sort; view toggle; row tap opens
+  S05; `more_vert` opens the contextual menu; menu items are drawn but their outcomes are
+  not (remove/delete flows undesigned).
+- **Data**: collection name, description, item count, updated time; item title, type,
+  source, saved time.
+- **Light/dark differences**: dark menu is rendered open over the list; the empty-state
+  label differs ("Empty State Blueprint Reference" with `check` vs "Empty State Reference
+  Preview" with `done`); the ITEM OPTIONS caption is present only in light. Header copy
+  is identical.
+- **Flutter**: `lib/features/collections/presentation/collection_details_screen.dart`;
+  **High**. Depends on S03 model, 4.6/4.16/4.17, opens S05/S06/S08.
+
+## S05 - Content Details
+- **Files**: `content_details/light_theme/...`, `content_details/dark_theme/...`
+- **Purpose**: view one saved item, open the source, and organize it.
+- **Layout hierarchy**: Scaffold > Column > sticky header (back, "Content Details" /
+  "Your saved content.", Go Pro) > scroll > preview card > action row > organization card >
+  More Information accordion > quick actions row > bottom nav (Saved selected).
+- **Elements**:
+  - Preview card: 16:9 photo thumbnail (wooden desk with notebook, calculator, plant);
+    floating "ARTICLE" badge top-left (10px uppercase); source "Example Finance Website";
+    right "Saved Yesterday" with a 6px primary dot; title "Complete Guide to Personal
+    Finance" (18px bold, 2 lines); URL chip "example.com/personal-finance" with `link`
+    and `open_in_new`; description "Explore practical financial planning, budgeting and
+    money management strategies in one comprehensive guide."
+  - Action row: "Open Original" (`open_in_new`, primary, 44px), "Share" (`share`,
+    outlined), favourite icon button (`star`, selected = primary), `more_vert` icon button.
+  - Organization card ("ORGANIZATION" 13px uppercase + "Organized in Library" 11px):
+    Collection row "Reading List" + `unfold_more`; Tags row with "+ Edit" and chips
+    "#Finance", "#Learning", "#Reading"; Saved Date row "November 28, 2026"
+    (`calendar_today`).
+  - "More Information" accordion (`info`, `expand_more`): Original URL
+    "https://example.com/personal-finance", Content Type "Article (Auto-detected)",
+    Date Added "Nov 28, 2026 · 14:22", Last Updated "Yesterday", Source
+    "Example Finance Website".
+  - Quick actions row: `tune` + "Quick actions available under More menu" +
+    "Delete" in error color with `delete`.
+  - Bottom nav, Saved selected.
+- **Components**: 4.1-4.3, 4.8-4.11, 4.18.
+- **States**: populated, favourite ON. Not designed: loading, error, missing thumbnail,
+  long-title overflow states (title truncates to 2 lines by layout).
+- **Interactions**: back; Open Original (external); Share (system); star toggles; overflow
+  menu (not drawn); collection picker (not drawn); tag editing (not drawn); delete (no
+  confirmation drawn).
+- **Data**: title, source name, relative + absolute dates, URL, description, type,
+  collection, tags, favourite flag.
+- **Light/dark differences**: tokens only (photo unchanged; direct hex `#a6b27d` accent on
+  the star in dark HTML, `#a6b478` on dark home).
+- **Flutter**: `lib/features/content/presentation/content_details_screen.dart`; **High**.
+  Depends on S01/S02 data and 4.8/4.11; opens system intents, S06 not directly.
+## S06 - Save New Content
+- **Files**: `save_new_content/light_theme/...`, `save_new_content/dark_theme/...`
+- **Purpose**: add a link (or note/custom item) to the library, classify it, tag it and pick
+  a collection.
+- **Layout hierarchy**: Scaffold > Column > sticky header (title "Save Content" /
+  "Keep anything worth saving." + Go Pro) > scroll (24px top offset for the fixed header,
+  28px bottom padding) > type segmented control > Add a Link card > Content Type >
+  Additional Details > Save To Collection > Additional Options > primary action >
+  bottom nav (Home selected).
+- **Elements**:
+  - "WHAT WOULD YOU LIKE TO SAVE?" (11px uppercase `textTertiary`).
+  - Segmented: `link` "Link" (selected, primary fill), `edit_note` "Note",
+    `add_circle` "Custom".
+  - "Add a Link" card: heading 17px bold, helper "Paste a link from any website or social
+    platform."; URL field (`link`, value "https://designsystems.io/foundations",
+    "Paste" button with `content_paste`); "Paste from Clipboard" (`content_paste_go`)
+    plus "Websites, posts, articles & more" helper.
+  - "Content Type": select row with `auto_awesome` "Automatic", chip "Article / Guide",
+    `expand_more`; caption "Automatically classified into Website, Social, Video, Image,
+    Article, or Other."
+  - "ADDITIONAL DETAILS": "TITLE" field "Color Tokens & Semantic Palettes";
+    "DESCRIPTION" textarea (2 rows) "Practical architecture for multi-theme digital
+    utilities."
+  - "SAVE TO COLLECTION": picker "Work Resources / 14 items saved" (`folder`,
+    `unfold_more`); "+ Create Collection".
+  - "ADDITIONAL OPTIONS": "Add to Favorites" with switch ON; "Tags" row with chips
+    "#design", "#tokens" (each with `close`), and "+ Add Tag".
+  - Primary "Save to Library" (`bookmark` filled).
+  - Bottom nav Home selected.
+- **Components**: 4.1-4.3, 4.9-4.10, 4.12, 4.14, 4.18.
+- **States**: Link form populated; switch on. Not designed: Note form, Custom form,
+  validation/error, loading, success, empty link field.
+- **Interactions**: back; segmented switch; paste URL/from clipboard; content-type
+  dropdown; typing title/description; collection picker; "Create Collection" opens S08;
+  favourite toggle; add/remove tags; "Save to Library" submits.
+- **Data**: url, title, description, detected type, collection, tags[], favourite.
+- **Light/dark differences**: none in copy or structure (only tokens). Dark Cancel/.. no
+  Cancel exists; dark field borders use `#414638`.
+- **Flutter**: `lib/features/content/presentation/save_content_screen.dart`; **High**.
+  Depends on collections/tags data and 4.9-4.14; opens S08.
+
+## S07 - Search
+- **Files**: `search_screen/light_theme/...`, `search_screen/dark_theme/...`
+- **Purpose**: full-text search over saved content with filters.
+- **Layout hierarchy**: No Scaffold chrome visible: body > search field row > chip row >
+  results column > inline filter accordion. **No status bar, no header, no bottom nav**
+  in either theme.
+- **Elements**:
+  - Search field: value "design", leading `search`, trailing `cancel` (clear), 1px
+    vertical divider, `tune` button on a `primaryContainer` rounded-lg square.
+  - Chips (pill): `check` "All" (selected), "Links", "Social", "Videos", "Images",
+    "Articles", "Notes", "Other".
+  - 6 result rows (40px icon tile): "Minimal Workspace Design Inspiration"
+    (SOCIAL POST / "Social Content", `forum`), "Best Websites for Creative Design
+    Resources" (WEBSITE / "designresources.example.com", `language`), "Modern Interior
+    Design Ideas" (ARTICLE / "Design Magazine", `article`), "Creative UI Design
+    Inspiration" (VIDEO / "Video Content", `play_circle`), "Beautiful Minimalist
+    Photography" (IMAGE / "Image Collection", `photo_library`), "Ideas for My Next
+    Design Project" (NOTE / "Personal Note", `edit_note`).
+  - Filter accordion "Filter Interaction Reference" (`tune`): "CONTENT TYPE" chips
+    (All selected, Links, Social, Videos, Images, Articles, Notes, Other), "DATE SAVED"
+    (Any Time selected, Today, Last 7 Days, Last 30 Days), "COLLECTION" (All Collections
+    selected, Reading List, Inspiration, Work Resources), footer "Clear" / "Apply".
+- **Components**: 4.4-4.6, 4.8, 4.10-4.11.
+- **States**: active query with 6 results + expanded filter reference. Not designed: empty
+  query, no results, loading, error, search history/suggestions, applied-filter state.
+- **Interactions**: type to query; clear; toggle filter accordion; select chips; apply/
+  clear; tap result.
+- **Data**: query text, filters (type, date range, collection), result title/type/source.
+- **Light/dark differences**: tokens only; the selected "All" chip is filled olive with
+  white text in light and sage with dark text in dark.
+- **Flutter**: `lib/features/search/presentation/search_screen.dart`; **Med** (no nav/header).
+  **Route into it is undesigned** (see section 9).
+
+## S08 - Create Collection (modal)
+- **Files**: `create_collection/light_theme/...`, `create_collection/dark_theme/...`
+- **Purpose**: create a collection from a bottom sheet over the Collections screen.
+- **Layout hierarchy**: Scaffold body = dimmed S03 (status bar, title, search, stats, 2x2
+  grid cropped, bottom nav) > scrim > bottom sheet (drag handle, header, name field,
+  description, icon picker, actions, home indicator).
+- **Elements**:
+  - Drag handle 40x4px; "Create Collection" (20px bold);
+    "Organize your saved content in one place."; close circle (`close`).
+  - "Collection Name *" label; field with `folder` icon and value "Design Systems".
+  - "Description (optional)" label (right aligned "(optional)"); textarea value
+    "Tokens, component specs, and pattern explorations."
+  - "Choose Collection Icon": 6 buttons - `folder` (selected: primary ring, container
+    fill), `auto_stories`, `star`, `image`, `smart_display`, `work`.
+  - Actions: "Cancel" and "Create Collection" (primary, `add`).
+  - iOS home indicator bar.
+- **Components**: 4.10-4.12, 4.15.
+- **States**: valid/empty name filled; selected icon. Not designed: name validation
+  error, duplicate name, saving/loading, success.
+- **Interactions**: type name/description; pick icon; cancel/close/scrim dismiss;
+  create (returns to S03).
+- **Data**: name (required), description (optional), icon key, item count 0.
+- **Light/dark differences**: backdrop item counts differ (light "18 articles / 12 visual
+  notes / 9 links / 9 videos"; dark "14 items / 22 items / 7 items / 5 items"), the
+  description placeholder differs ("Tokens, component specs, and pattern explorations."
+  vs "Foundations, atomic styles, and interaction states"), and dark Cancel is an
+  outlined button.
+- **Flutter**: `lib/features/collections/presentation/create_collection_sheet.dart`
+  (showModalBottomSheet, isScrollControlled); **Med**. Depends on S03 refresh.
+
+## S09 - Settings
+- **Files**: `settings_screen/light_theme/...`, `settings_screen/dark_theme/...`
+- **Purpose**: app preferences, data management, privacy, notifications, support.
+- **Layout hierarchy**: Scaffold > Column > status bar > header (title + "Customize your
+  experience." + Go Pro) > scroll (5 sections) > version footer > bottom nav (Settings
+  selected).
+- **Elements**:
+  - "APPEARANCE": "Theme" / "Choose how the application looks." with value
+    "System Default" + `chevron_right`; "App Appearance" / "Customize your visual
+    experience."
+  - "DATA & STORAGE": "Backup & Restore" / "Back up and restore your saved content.";
+    "Import Content" / "Import previously saved content."; "Export Content" / "Export
+    your saved content."; "Storage Management" / "View and manage application storage."
+    + "38.4 MB"; "Clear Cache" / "Remove temporary cached files." + "14.2 MB".
+  - "PRIVACY & SECURITY": "Privacy" / "Manage privacy preferences.";
+    "Permissions" / "Manage application permissions."; "Data Management" / "Manage your
+    locally stored content."
+  - "NOTIFICATIONS": single row "Notifications" / "Manage application notifications."
+    with a switch ON.
+  - "SUPPORT & INFORMATION": "Help & Support" / "Get help with using the application.";
+    "Send Feedback" / "Share suggestions or report a problem."; "Rate This App" / "Share
+    your experience."; "About" / "Application information and version details." +
+    "Version 1.0.0".
+  - Footer note "Digital Content Vault • Build 142".
+  - Bottom nav Settings selected.
+- **Components**: 4.1-4.3, 4.13, 4.14.
+- **States**: all switches on; no sub-screens designed; no search inside settings.
+- **Interactions**: rows look tappable but destinations are undesigned; notification
+  switch is interactive; Go Pro opens S10.
+- **Data**: theme mode, notification flag, storage numbers (38.4 MB used, 14.2 MB cache),
+  app version 1.0.0 / build 142.
+- **Light/dark differences**: dark Go Pro label wraps to two lines (overflow bug); dark
+  subtitles are ellipsized ("Choose how the applic...", "View and manage application s...");
+  dark bottom nav overlaps the lower sections because the content lacks enough bottom
+  padding.
+- **Flutter**: `lib/features/settings/presentation/settings_screen.dart`; **Med**
+  (mostly static rows). Depends on theme controller.
+
+## S10 - Subscription ("Go Pro")
+- **Files**: `subscription_screen/light_theme/...`, `subscription_screen/dark_theme/...`
+- **Purpose**: selling the Pro upgrade and starting Google Play billing.
+- **Layout hierarchy**: rounded device shell > Column > header (back, "Restore Purchases")
+  > scroll (hero emblem, hero copy, benefits card, plan cards, Continue, billing note,
+  legal footer). **No status bar, no bottom nav, no app bar title.**
+- **Elements**:
+  - Back arrow (40px round), "Restore Purchases" text button (primary, 14px semibold).
+  - Emblem: 64px `rounded-2xl` `primaryContainer` tile, `workspace_premium` 30px,
+    small primary dot at top-right, 2px background ring.
+  - Hero: "Get More From Your Library" (24px bold, centered); "Enjoy more flexibility
+    and better ways to save and organize your favorite content." (14px, max width 300px).
+  - "YOUR PRO BENEFITS" + card with 3 rows: `folder_managed` "More Room for Your Library"
+    / "More flexibility for keeping saved content organized."; `auto_stories` "Better
+    Content Organization" / "More ways to manage your saved information."; `handyman`
+    "Additional Library Tools" / "More control over managing your personal collection."
+  - "CHOOSE YOUR PLAN" + "Cancel anytime"; Yearly card selected (2px primary border, radio
+    filled, "POPULAR" pill top-right): "Yearly • Every year", "Billed annually",
+    "[Yearly Price]", "Google Play"; Monthly card: "Monthly • Every month",
+    "Billed monthly", "[Monthly Price]", "Google Play".
+  - "Continue" primary 48px + `arrow_forward`; note `verified_user` "Subscription billing
+    is handled through Google Play."
+  - Footer: "Subscription renews automatically unless cancelled according to the applicable
+    subscription terms." + "Terms of Service • Privacy Policy".
+- **Components**: 4.3 (variant), 4.10, 4.15 (emblem/shell).
+- **States**: yearly selected; price placeholders. Not designed: loading prices, purchase
+  in progress, success, error/restore result, free-tier comparison.
+- **Interactions**: back; restore purchases; select plan; continue (Play billing).
+- **Data**: plan ids, billing period, localized price string, purchase state.
+- **Light/dark differences**: light sits inside a rounded 32px shell with `#ECEAE2`
+  backdrop; dark is nearly full-bleed. Otherwise tokens only.
+- **Flutter**: `lib/features/subscription/presentation/subscription_screen.dart`;
+  **Med**. Depends on a billing decision (see section 9).
+# 7. Recommended Build Order
+
+Order is driven by dependency: tokens first, then components those tokens style, then the
+shell, then screens that consume the components and data.
+
+**Step 1 - Design tokens and theme**
+- `lib/core/theme/app_colors.dart` (light + dark token pairs from 3.1)
+- `lib/core/theme/app_typography.dart` (3.2), `app_spacing.dart` (3.3),
+  `app_radii.dart` / shadows (3.4-3.5)
+- `lib/core/theme/app_theme.dart` with `ThemeData` light/dark and
+  `ThemeMode.system` (settings exposes "System Default")
+Reason: every screen references these tokens; nothing else can be styled first.
+
+**Step 2 - Shared primitives**
+- `lib/core/widgets/app_bottom_nav.dart` (4.1, two variants: plain and pill-selected)
+- `lib/core/widgets/app_screen_header.dart` (4.2), `pro_chip.dart` (4.3),
+  `app_search_field.dart` (4.4), `filter_chip_bar.dart` (4.5, rounded-lg and pill modes),
+  `type_badge.dart` (4.8), `primary_button.dart` / `secondary_button.dart` /
+  `icon_action_button.dart` (4.10-4.11), `app_switch.dart` (4.14), `tag_chip.dart` (4.9),
+  `settings_tile.dart` (4.13), `app_bottom_sheet.dart` (4.15),
+  `item_action_menu.dart` (4.16), `empty_state.dart` (4.17)
+Reason: these appear on 3+ screens each; building them once avoids divergent copies.
+
+**Step 3 - Data layer skeleton (hints only, no DB chosen)**
+- Domain models from section 8 and a repository interface, plus an in-memory
+  implementation for UI work.
+Reason: list/card widgets need item and collection shapes.
+
+**Step 4 - Composite content widgets**
+- `saved_content_tile.dart` (4.6) and `collection_card.dart` (4.7, compact + grid)
+Reason: reused by S01, S02, S03, S04, S07.
+
+**Step 5 - App shell and routing**
+- `lib/app.dart`, `lib/core/navigation/app_router.dart`, a nav shell with the four tabs.
+Reason: screens can then be built individually against real navigation.
+
+**Step 6 - S01 Home**
+Reason: entry screen and hub for all other flows; exercises every primitive.
+
+**Step 7 - S02 Saved**
+Reason: reuses the tile, toolbar and chips; smallest new surface (sort/view toolbar).
+
+**Step 8 - S03 Collections + S08 Create Collection sheet**
+Reason: S08 is a modal over S03 and needs the collection model; build them together.
+
+**Step 9 - S04 Collection Details**
+Reason: depends on S03 and the tile/menu/empty state; adds the in-collection search and
+contextual menu.
+
+**Step 10 - S05 Content Details**
+Reason: depends on the tile/tag/collection picker and the saved item model; mostly
+composition plus the Organization card.
+
+**Step 11 - S06 Save Content**
+Reason: writes to the collection and tag models and needs the collection picker; the most
+form-heavy screen, easier once collections exist.
+
+**Step 12 - S07 Search**
+Reason: needs the tile, filters and a queryable repository; navigation entry must be
+decided first (section 9).
+
+**Step 13 - S09 Settings**
+Reason: depends on the theme controller and storage stats; the rest is static rows.
+
+**Step 14 - S10 Subscription**
+Reason: independent and lowest dependency; also blocked on the billing decision
+(real Google Play billing vs a static Pro screen).
+
+# 8. Data Model Hints
+
+The UI implies these entities. Field names are suggestions; no database is chosen here.
+
+**SavedItem**
+- id
+- title (e.g. "Complete Guide to Personal Finance")
+- url (nullable for notes/custom)
+- description (optional)
+- type: one of Website, Social, Video, Image, Article, Note, Custom
+  (chips say "Links" but the item type badge says "Website"; "Social Post" chip vs
+  "Social" type)
+- sourceName ("Example Finance Website", "Learning Resources", "Design Magazine")
+- thumbnail ref (mockups draw placeholder glyphs and one real photo)
+- collectionId (single collection per item; no multi-collection UI is designed)
+- tags: list of tag ids
+- savedAt / updatedAt (UI shows "Saved 2 hours ago", "November 28, 2026",
+  "Nov 28, 2026 · 14:22")
+- isFavorite (bool; S05 shows a selected star)
+- derived: relative saved time, type label, icon, tint
+
+**Collection**
+- id, name, description, iconKey (folder / auto_stories / star / image / smart_display /
+  work / palette / lightbulb / collections_bookmark), createdAt, updatedAt
+- derived: itemCount, lastUpdatedLabel, cover preview (up to 2 item thumbnails)
+
+**Tag**
+- id, name ("design", "tokens", "Finance", "Learning", "Reading")
+- No color is defined in the mockups; chips are neutral.
+
+**Preferences / settings**
+- themeMode (System Default shown), notificationsEnabled (on), storage usage values
+  (38.4 MB used, 14.2 MB cache), app version ("1.0.0", build "142")
+
+**SubscriptionState**
+- plan (yearly/monthly), localized price string, purchase/renewal state
+- Paywall copy references a higher library capacity ("More Room for Your Library") but no
+  numeric free/pro limits are given anywhere.
+
+Relationships:
+- Collection 1 - many SavedItem (each item belongs to at most one collection).
+- Tag many - many SavedItem.
+- No user, account or sync entity (app is local-only, no login).
+
+# 9. Gaps, Conflicts & Open Questions
+
+1. **Search has no route in or out.** S07 has no status bar, no back arrow and no bottom
+   nav; the only entries are the read-only search fields on S01/S02. There is no Search tab
+   in the 4-tab nav, so it is unknown how S07 is pushed or dismissed.
+2. **Light and dark are not the same screens.** S03 swaps a sort dropdown + grid/list
+   toggle + wide "Create Collection" button for a "+ New" pill and a count badge; S02 adds
+   source subtitles and different icons; S04 changes empty-state copy and loses the
+   "ITEM OPTIONS" caption; S08 changes backdrop counts and the description placeholder.
+   Only colors should change between themes, so someone must pick the canonical structure.
+3. **Counts contradict each other.** Reading List is "12 items" (S01/S03/S04) but
+   "18 articles" in the S08 light backdrop and "14 items" in the S08 dark backdrop;
+   Work Resources is "10 items" (S03) but "14 items saved" (S06); totals are "48 items"
+   (S02/S03) and "48 Saved" (S03 dark). No single source of truth for counts.
+4. **No empty, loading, error or first-run states.** A brand-new local library has no
+   content, yet every screen is drawn populated. The only empty state is a reference block
+   inside S04. No loading skeletons, no error/retry, no "0 items" collections.
+5. **Paywall is unfinished and contradictory.** Prices are "[Yearly Price]" /
+   "[Monthly Price]" placeholders; nothing says what free vs Pro actually limit
+   ("More Room for Your Library" has no number); "Cancel anytime", restore and renew copy
+   imply Google Play billing, which conflicts with "fully offline, no account" positioning
+   (billing needs Play services and network).
+6. **The "Go Pro" chip overflows in dark Settings.** It wraps to two lines in the dark
+   render, so the chip must be single-line with a fixed height.
+7. **Settings rows lead nowhere.** Theme, App Appearance, Backup & Restore, Import/Export,
+   Storage Management, Clear Cache, Privacy, Permissions, Data Management, Help, Feedback,
+   Rate, About are all drawn as chevron rows with no destination, no picker, and no
+   confirmation dialogs. Theme selection in particular has no UI despite "System Default".
+8. **No tag management.** Tags exist on items and in Save Content (add/remove), but there
+   is no screen to rename, merge, or delete tags, and no tag list/filter screen.
+9. **No collection management beyond creation.** There is no edit/delete collection flow
+   (the S03 `more_vert` menu is never drawn), no reorder, and no "remove item from
+   collection" confirmation.
+10. **Dates are inconsistent.** S05 shows "Saved Yesterday", "November 28, 2026" and
+    "Last Updated Yesterday" simultaneously; S04 uses relative strings ("2 days ago") and
+    S05 uses absolute ("Nov 28, 2026 · 14:22"). Relative vs absolute formatting rules are
+    undefined.
+11. **Content types disagree.** Chips say "Links"/"Social", badges say "Website"/"Social
+    Post"; S01 has no "Articles" chip while S02/S04/S07 do; the automatic classifier lists
+    "Website, Social, Video, Image, Article, or Other" but the UI also has Note and
+    Custom. The type enum must be fixed.
+12. **Note and Custom save forms are undesigned.** The segmented control shows three
+    modes, but only the Link form exists. Note fields (title/body), Custom fields, and
+    their validation are missing.
+13. **No search results/empty states, history or suggestions.** S07 always shows six
+    results even before typing, and filters are an inline "reference" accordion rather
+    than a real sheet.
+14. **Dark-specific quality issues.** S09 dark nav overlaps content (insufficient bottom
+    padding); S02 dark HTML page title says "Home Screen"; the dark S03 has no sort
+    control, so collection sorting is undefined in dark.
+15. **Share, browser, delete and backup behaviors are unspecified.** Share is assumed to be
+    the system share sheet; "Open Original" opens an external browser; Delete has no
+    confirmation; backup/import/export formats and file locations are not designed.
+16. **Layout is phone-only.** All screens are fixed 393x852; there is no tablet, landscape
+    or large-font layout, and status-bar presence is inconsistent (S01/S02/S03/S09 have it,
+    S04/S05/S06/S07/S08(dark backdrop)/S10 do not).
+17. **Thumbnails are placeholders.** The mockups use drawn glyphs except one real photo;
+    thumbnail sourcing (favicon, Open Graph image, user image) and storage are undefined.
+18. **No sort alternatives shown.** "Recently Saved"/"Recently Updated" dropdowns exist
+    but no menu content (oldest, A-Z, type) is designed.
