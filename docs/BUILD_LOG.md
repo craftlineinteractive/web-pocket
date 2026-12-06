@@ -141,3 +141,17 @@ section 9, but they are out of scope for this batch and are not resolved here.
   the semantics label), icon buttons use the 48x48 minimum target, rows and chips
   carry `Semantics(button: true, selected: ...)`.
 - **Verified**: analyze clean, tests 4/4, all widgets rendered on device.
+
+---
+
+## Commit 5 - `feat(shell): add bottom navigation shell with placeholder tabs`
+
+- **Files**: `lib/app/app.dart`, `lib/app/app_shell.dart`, `lib/main.dart`,
+  `lib/features/placeholders/tab_placeholder_screen.dart`.
+- **Behaviour**: `IndexedStack` keeps all four tab subtrees mounted, so the
+  selected chip and scroll offset survive tab switches. Collections and Settings
+  are `TabPlaceholderScreen`s showing only the tab name.
+- **Deviations**: the mockups show no FAB or center action button, so none is
+  added.
+- **Verified**: analyze clean, tests 4/4 (including tab switching), device check
+  in both themes.
