@@ -172,3 +172,19 @@ section 9, but they are out of scope for this batch and are not resolved here.
 - **Visual-only state**: selected filter chip (StatefulWidget, `setState`).
 - **Verified**: light + dark screenshots on the Pixel 6 Pro; 360x640 at text
   scale 1.3 with no overflow.
+
+---
+
+## Commit 7 - `feat(library): build saved screen UI (S02)`
+
+- **Files**: `lib/features/library/presentation/saved_screen.dart`,
+  `widgets/saved_list_toolbar.dart`.
+- **Exact copy** [FROM HTML]: "Saved", "Everything you've collected.", "Search
+  your saved content...", "All Saved", "Recently Saved".
+- **Counts**: the "N items" pill is `data.items.length` (22), not the mockup's
+  hardcoded 48.
+- **Deviation fixed during review**: the toolbar's title was truncating to
+  "All Sav..." on the first build because a `Spacer` competed with the flexible
+  title; the left group is now `Expanded` and the title only ellipsizes at
+  360dp with text scale 1.3.
+- **Verified**: light + dark screenshots, 360x640 at 1.3 with no overflow.
