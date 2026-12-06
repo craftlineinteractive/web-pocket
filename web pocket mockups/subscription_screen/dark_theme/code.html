@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Screen - Dark Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            bg: '#171914',
+            surface: '#20231D',
+            surfaceSecondary: '#292D24',
+            primary: '#B7C38C',
+            primaryContainer: '#3B442D',
+            secondaryAccent: '#D0A987',
+            textPrimary: '#F1F0E8',
+            textSecondary: '#B8B9AA',
+            textTertiary: '#898D7D',
+            borderPrimary: '#414638',
+            divider: '#34382D',
+            success: '#75BC8A',
+            warning: '#E1B66E',
+            error: '#E77B71',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #0D0F0C;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-8 antialiased text-textPrimary">
+
+  <!-- Mobile Device Shell (approx 393 x 852) -->
+  <div class="w-full max-w-[393px] min-h-[852px] bg-bg rounded-[32px] shadow-2xl border border-borderPrimary overflow-hidden flex flex-col relative">
+
+    <!-- Top Header Bar -->
+    <header class="px-5 pt-6 pb-3 flex items-center justify-between sticky top-0 bg-bg/95 backdrop-blur-sm z-20">
+      <button type="button" aria-label="Go back" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-textPrimary hover:bg-surfaceSecondary active:scale-95 transition-all">
+        <span class="material-symbols-rounded text-2xl">arrow_back</span>
+      </button>
+      <button type="button" class="text-sm font-semibold text-primary hover:text-primary/80 transition-colors py-1.5 px-2 active:scale-95">
+        Restore Purchases
+      </button>
+    </header>
+
+    <!-- Scrollable Content Body -->
+    <main class="flex-1 px-5 pb-8 overflow-y-auto space-y-6">
+
+      <!-- Hero Premium Introduction -->
+      <section class="flex flex-col items-center text-center pt-2 pb-1">
+        <!-- Crown & Vault Emblem -->
+        <div class="relative w-16 h-16 rounded-2xl bg-primaryContainer flex items-center justify-center text-primary mb-4 shadow-sm border border-primary/30">
+          <span class="material-symbols-rounded filled text-3xl">workspace_premium</span>
+          <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-primary ring-2 ring-bg"></span>
+        </div>
+
+        <h1 class="text-2xl font-bold tracking-tight text-textPrimary">
+          Get More From Your Library
+        </h1>
+        <p class="mt-2 text-sm text-textSecondary leading-relaxed max-w-[300px]">
+          Enjoy more flexibility and better ways to save and organize your favorite content.
+        </p>
+      </section>
+
+      <!-- Premium Pro Benefits -->
+      <section class="space-y-2.5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-textSecondary px-1">
+          Your Pro Benefits
+        </h2>
+
+        <div class="bg-surface rounded-2xl p-3.5 border border-borderPrimary space-y-3.5 shadow-sm">
+          <!-- Benefit 1 -->
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-primaryContainer text-primary flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-rounded filled text-xl">folder_managed</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-sm font-semibold text-textPrimary leading-snug">More Room for Your Library</h3>
+              <p class="text-xs text-textSecondary mt-0.5 leading-relaxed">More flexibility for keeping saved content organized.</p>
+            </div>
+          </div>
+
+          <div class="h-px bg-divider w-full"></div>
+
+          <!-- Benefit 2 -->
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-primaryContainer text-primary flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-rounded filled text-xl">auto_stories</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-sm font-semibold text-textPrimary leading-snug">Better Content Organization</h3>
+              <p class="text-xs text-textSecondary mt-0.5 leading-relaxed">More ways to manage your saved information.</p>
+            </div>
+          </div>
+
+          <div class="h-px bg-divider w-full"></div>
+
+          <!-- Benefit 3 -->
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-primaryContainer text-primary flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-rounded filled text-xl">handyman</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-sm font-semibold text-textPrimary leading-snug">Additional Library Tools</h3>
+              <p class="text-xs text-textSecondary mt-0.5 leading-relaxed">More control over managing your personal collection.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subscription Plan Selection -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-textSecondary">
+            Choose Your Plan
+          </h2>
+          <span class="text-xs text-textTertiary">Cancel anytime</span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Yearly Plan (Selected by default) -->
+          <div class="relative bg-surfaceSecondary rounded-2xl p-4 border-2 border-primary shadow-sm cursor-pointer transition-all">
+            <!-- Popular Pill -->
+            <div class="absolute -top-2.5 right-4 bg-primary text-[#171914] text-[10px] font-bold tracking-wide uppercase px-2.5 py-0.5 rounded-full shadow-xs">
+              Popular
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center">
+                  <div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-bold text-textPrimary">Yearly</span>
+                    <span class="text-xs font-medium text-textSecondary">• Every year</span>
+                  </div>
+                  <p class="text-xs text-textSecondary mt-0.5">Billed annually</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-bold text-textPrimary tracking-tight">[Yearly Price]</div>
+                <div class="text-[11px] text-textTertiary">Google Play</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Plan -->
+          <div class="bg-surface rounded-2xl p-4 border border-borderPrimary shadow-sm hover:border-textTertiary cursor-pointer transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-full border-2 border-borderPrimary flex items-center justify-center">
+                  <!-- Unselected radio circle -->
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-bold text-textPrimary">Monthly</span>
+                    <span class="text-xs font-medium text-textSecondary">• Every month</span>
+                  </div>
+                  <p class="text-xs text-textSecondary mt-0.5">Billed monthly</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-bold text-textPrimary tracking-tight">[Monthly Price]</div>
+                <div class="text-[11px] text-textTertiary">Google Play</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Action & Billing Info -->
+      <section class="space-y-3 pt-1">
+        <button type="button" class="w-full h-12 bg-primary hover:bg-[#a5b27a] text-[#171914] font-semibold text-base rounded-2xl shadow-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-all">
+          <span>Continue</span>
+          <span class="material-symbols-rounded text-xl">arrow_forward</span>
+        </button>
+
+        <p class="text-center text-xs text-textSecondary flex items-center justify-center gap-1.5">
+          <span class="material-symbols-rounded text-sm text-textTertiary">verified_user</span>
+          Subscription billing is handled through Google Play.
+        </p>
+      </section>
+
+      <!-- Legal Information & Auto-Renewal Notice -->
+      <footer class="pt-2 pb-2 text-center space-y-2 border-t border-divider">
+        <p class="text-[11px] text-textTertiary leading-relaxed max-w-[320px] mx-auto">
+          Subscription renews automatically unless cancelled according to the applicable subscription terms.
+        </p>
+        <div class="flex items-center justify-center gap-4 text-xs font-medium text-textSecondary">
+          <a href="#" class="hover:text-primary underline transition-colors">Terms of Service</a>
+          <span class="text-textTertiary">•</span>
+          <a href="#" class="hover:text-primary underline transition-colors">Privacy Policy</a>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

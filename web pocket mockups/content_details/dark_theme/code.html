@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Details - Dark Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            app: {
+              bg: '#171914',
+              surface: '#20231D',
+              surfaceSec: '#292D24',
+              primary: '#B7C38C',
+              primaryContainer: '#3B442D',
+              secAccent: '#D0A987',
+              text: '#F1F0E8',
+              textSec: '#B8B9AA',
+              textTert: '#898D7D',
+              border: '#414638',
+              divider: '#34382D',
+              success: '#75BC8A',
+              warning: '#E1B66E',
+              error: '#E77B71'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Hide scrollbar */
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-app-bg text-app-text font-sans antialiased flex justify-center items-start min-h-screen">
+  <!-- Device Frame (393x852px) -->
+  <div class="w-[393px] min-h-[852px] bg-app-bg relative flex flex-col justify-between overflow-hidden shadow-2xl border border-app-border">
+
+    <!-- Top App Bar / Header -->
+    <header class="pt-6 pb-3 px-5 flex items-center justify-between bg-app-bg z-10 sticky top-0 border-b border-app-divider/60">
+      <div class="flex items-center gap-2.5">
+        <button class="w-9 h-9 rounded-full flex items-center justify-center text-app-text hover:bg-app-surfaceSec active:scale-95 transition-all">
+          <span class="material-symbols-rounded text-[22px]">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="text-[17px] font-semibold tracking-tight text-app-text leading-tight">Content Details</h1>
+          <p class="text-[11px] text-app-textSec">Your saved content.</p>
+        </div>
+      </div>
+
+      <!-- Exact Go Pro Chip -->
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-app-primaryContainer text-app-primary font-medium text-xs shadow-sm">
+        <span class="material-symbols-rounded filled text-[15px]">workspace_premium</span>
+        <span>Go Pro</span>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 px-5 pt-4 pb-28 space-y-4 overflow-y-auto">
+      
+      <!-- Content Preview Card -->
+      <div class="rounded-2xl overflow-hidden bg-app-surface border border-app-border shadow-sm">
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-app-surfaceSec">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz-nAj4b5HkV8WOgtfN3cI0BDZr5WOhjUIr4NFuiQXlU0AGqSyNlei-sPjjVoCXo8qmVU5PD8Zu5Y93B3ir6zyQh9XHonKcu-Pm03Hh4TE66lpDUpKo0eu_7iPB3oWEdeFHFtH01zdsmxqNjc_QC3Sj9AAhmFvmMLJKogA-53h44a1AP1ryPMNCOldKOOuLEB5kvIjhSkfs1PD2h-EvIlaQPn1yflr0PTjdpB3yFE" alt="Complete Guide to Personal Finance" class="w-full h-full object-cover">
+          <!-- Content Type Badge -->
+          <div class="absolute top-3 left-3 bg-app-surface/90 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-app-border/80 flex items-center gap-1">
+            <span class="material-symbols-rounded text-app-primary text-[14px]">article</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-app-text">Article</span>
+          </div>
+        </div>
+
+        <!-- Content Info Section -->
+        <div class="p-4 space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-app-textSec mb-1">
+              <span>Example Finance Website</span>
+              <span class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-app-primary"></span>
+                Saved Yesterday
+              </span>
+            </div>
+            <h2 class="text-lg font-bold text-app-text leading-snug">Complete Guide to Personal Finance</h2>
+          </div>
+
+          <!-- Source URL -->
+          <a href="https://example.com/personal-finance" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-app-primary font-medium bg-app-surfaceSec px-2.5 py-1.5 rounded-lg border border-app-border max-w-full truncate">
+            <span class="material-symbols-rounded text-[15px] shrink-0">link</span>
+            <span class="truncate">example.com/personal-finance</span>
+            <span class="material-symbols-rounded text-[13px] shrink-0 text-app-textTert">open_in_new</span>
+          </a>
+
+          <!-- Description -->
+          <p class="text-xs text-app-textSec leading-relaxed">
+            Explore practical financial planning, budgeting and money management strategies in one comprehensive guide.
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Content Actions Bar -->
+      <div class="flex items-center gap-2">
+        <!-- Open Original (Primary Action) -->
+        <button class="flex-1 h-11 bg-app-primary hover:bg-[#a6b27d] active:scale-[0.98] text-[#171914] rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+          <span class="material-symbols-rounded text-[18px]">open_in_new</span>
+          <span>Open Original</span>
+        </button>
+
+        <!-- Share (Secondary Action) -->
+        <button class="h-11 px-3.5 bg-app-surface hover:bg-app-surfaceSec active:scale-[0.98] text-app-text rounded-xl font-medium text-xs flex items-center justify-center gap-1.5 border border-app-border shadow-sm transition-all">
+          <span class="material-symbols-rounded text-[18px]">share</span>
+          <span>Share</span>
+        </button>
+
+        <!-- Favorite (Icon Button - Selected/Active state) -->
+        <button class="w-11 h-11 bg-app-surface hover:bg-app-surfaceSec active:scale-[0.98] text-app-primary rounded-xl flex items-center justify-center border border-app-border shadow-sm transition-all">
+          <span class="material-symbols-rounded filled text-[20px]">star</span>
+        </button>
+
+        <!-- More (Overflow Menu Trigger) -->
+        <button class="w-11 h-11 bg-app-surface hover:bg-app-surfaceSec active:scale-[0.98] text-app-textSec hover:text-app-text rounded-xl flex items-center justify-center border border-app-border shadow-sm transition-all">
+          <span class="material-symbols-rounded text-[20px]">more_vert</span>
+        </button>
+      </div>
+
+      <!-- Organization Section -->
+      <div class="bg-app-surface p-4 rounded-2xl border border-app-border space-y-3.5 shadow-sm">
+        <div class="flex items-center justify-between pb-1 border-b border-app-divider">
+          <span class="text-xs font-semibold text-app-text uppercase tracking-wider">Organization</span>
+          <span class="text-[11px] text-app-textTert">Organized in Library</span>
+        </div>
+
+        <!-- Collection Field -->
+        <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 text-app-textSec">
+            <span class="material-symbols-rounded text-[18px] text-app-primary">folder</span>
+            <span>Collection</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-2.5 py-1 bg-app-surfaceSec rounded-lg border border-app-border text-app-text font-medium cursor-pointer">
+            <span>Reading List</span>
+            <span class="material-symbols-rounded text-[15px] text-app-textTert">unfold_more</span>
+          </div>
+        </div>
+
+        <!-- Tags Field -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-app-textSec">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-rounded text-[18px] text-app-secAccent">label</span>
+              <span>Tags</span>
+            </div>
+            <button class="text-[11px] text-app-primary font-medium hover:underline flex items-center gap-0.5">
+              <span class="material-symbols-rounded text-[13px]">add</span> Edit
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pl-6">
+            <span class="text-[11px] px-2 py-0.5 rounded-md bg-app-surfaceSec text-app-text border border-app-border">#Finance</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-md bg-app-surfaceSec text-app-text border border-app-border">#Learning</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-md bg-app-surfaceSec text-app-text border border-app-border">#Reading</span>
+          </div>
+        </div>
+
+        <!-- Saved Date -->
+        <div class="flex items-center justify-between text-xs pt-1">
+          <div class="flex items-center gap-2 text-app-textSec">
+            <span class="material-symbols-rounded text-[18px] text-app-textTert">calendar_today</span>
+            <span>Saved Date</span>
+          </div>
+          <span class="text-app-text font-medium text-xs">November 28, 2026</span>
+        </div>
+      </div>
+
+      <!-- Expandable Additional Information Section -->
+      <details class="group bg-app-surface rounded-2xl border border-app-border p-4 shadow-sm">
+        <summary class="flex items-center justify-between cursor-pointer list-none text-xs font-semibold text-app-text">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-rounded text-[18px] text-app-primary">info</span>
+            <span>More Information</span>
+          </div>
+          <span class="material-symbols-rounded text-[18px] text-app-textTert transition-transform duration-200 group-open:rotate-180">expand_more</span>
+        </summary>
+        <div class="mt-3.5 pt-3 border-t border-app-divider space-y-2.5 text-xs">
+          <div class="flex justify-between items-center text-app-textSec">
+            <span>Original URL</span>
+            <span class="text-app-text truncate max-w-[200px]">https://example.com/personal-finance</span>
+          </div>
+          <div class="flex justify-between items-center text-app-textSec">
+            <span>Content Type</span>
+            <span class="text-app-text font-medium">Article (Auto-detected)</span>
+          </div>
+          <div class="flex justify-between items-center text-app-textSec">
+            <span>Date Added</span>
+            <span class="text-app-text">Nov 28, 2026 · 14:22</span>
+          </div>
+          <div class="flex justify-between items-center text-app-textSec">
+            <span>Last Updated</span>
+            <span class="text-app-text">Yesterday</span>
+          </div>
+          <div class="flex justify-between items-center text-app-textSec">
+            <span>Source</span>
+            <span class="text-app-text font-medium">Example Finance Website</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- Quick Contextual Menu Preview (Simulated as compact management actions) -->
+      <div class="p-3 bg-app-surfaceSec/60 rounded-xl border border-app-border/80 text-[11px] text-app-textSec flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-app-primary text-[16px]">tune</span>
+          <span>Quick actions available under More menu</span>
+        </div>
+        <button class="text-app-error font-medium hover:underline flex items-center gap-1">
+          <span class="material-symbols-rounded text-[14px]">delete</span>
+          <span>Delete</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar - Exactly matching previous screens with Saved active -->
+    <nav class="fixed bottom-0 w-[393px] bg-app-surface/95 backdrop-blur-md border-t border-app-divider py-2 px-6 flex justify-around items-center z-30 shadow-lg">
+      <!-- Home Tab -->
+      <button class="flex flex-col items-center gap-0.5 text-app-textSec hover:text-app-text transition-colors">
+        <span class="material-symbols-rounded text-[22px]">home</span>
+        <span class="text-[10px] font-medium">Home</span>
+      </button>
+
+      <!-- Saved Tab (ACTIVE) -->
+      <button class="flex flex-col items-center gap-0.5 text-app-primary transition-colors">
+        <span class="material-symbols-rounded filled text-[22px]">bookmark</span>
+        <span class="text-[10px] font-semibold">Saved</span>
+      </button>
+
+      <!-- Collections Tab -->
+      <button class="flex flex-col items-center gap-0.5 text-app-textSec hover:text-app-text transition-colors">
+        <span class="material-symbols-rounded text-[22px]">folder</span>
+        <span class="text-[10px] font-medium">Collections</span>
+      </button>
+
+      <!-- Settings Tab -->
+      <button class="flex flex-col items-center gap-0.5 text-app-textSec hover:text-app-text transition-colors">
+        <span class="material-symbols-rounded text-[22px]">settings</span>
+        <span class="text-[10px] font-medium">Settings</span>
+      </button>
+    </nav>
+
+  </div>
+</body>
+</html>

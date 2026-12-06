@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Collections Screen - Light Theme</title>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Google Material Symbols Rounded -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#687747',
+              container: '#E8ECD9',
+              secondary: '#9A7659',
+              bg: '#F7F6F0',
+              surface: '#FFFFFF',
+              surfaceAlt: '#F0EFE7',
+              textPrimary: '#292B24',
+              textSecondary: '#74766C',
+              textTertiary: '#9B9C91',
+              border: '#E5E4DA',
+              divider: '#EAE9E1'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 1px 3px 0 rgba(41, 43, 36, 0.04), 0 1px 2px -1px rgba(41, 43, 36, 0.03)',
+            'nav': '0 -1px 0 0 #EAE9E1',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Material Symbols & Scrollbars -->
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #EAE9E1;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Hide default scrollbars for mobile container */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-6">
+<!-- BEGIN: MobileContainer -->
+<div class="w-full max-w-[393px] h-[852px] bg-brand-bg flex flex-col relative overflow-hidden sm:rounded-[44px] sm:shadow-2xl sm:border-[8px] sm:border-stone-800" data-purpose="mobile-viewport">
+<!-- BEGIN: iOSStatusBar -->
+<header class="w-full pt-3 px-7 flex justify-between items-center z-30 shrink-0 text-brand-textPrimary select-none" data-purpose="status-bar">
+<span class="text-[14px] font-semibold tracking-tight">9:41</span>
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-rounded text-[17px] leading-none">signal_cellular_alt</span>
+<span class="material-symbols-rounded text-[17px] leading-none">wifi</span>
+<span class="material-symbols-rounded text-[21px] leading-none">battery_full</span>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- Scrollable Main Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-5 pt-3 pb-24 flex flex-col space-y-4">
+<!-- BEGIN: HeaderSection -->
+<section class="flex justify-between items-start pt-1" data-purpose="screen-header">
+<div>
+<h1 class="text-[26px] font-semibold text-brand-textPrimary leading-tight tracking-tight">Collections</h1>
+<p class="text-[14px] text-brand-textSecondary mt-0.5">Organize everything your way.</p>
+</div>
+<!-- Go Pro Badge identical to reference screen -->
+<button aria-label="Upgrade to Pro" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-container/60 border border-brand-primary/20 text-brand-primary active:scale-95 transition-transform mt-1" type="button">
+<span class="material-symbols-rounded text-[16px] text-brand-primary">workspace_premium</span>
+<span class="text-[13px] font-semibold">Go Pro</span>
+</button>
+</section>
+<!-- END: HeaderSection -->
+<!-- BEGIN: SearchBar -->
+<section class="pt-0.5" data-purpose="search-container">
+<div class="relative flex items-center w-full bg-brand-surface border border-brand-border rounded-2xl shadow-card px-3.5 py-2.5">
+<span class="material-symbols-rounded text-brand-textTertiary text-[22px] mr-2.5 shrink-0">search</span>
+<input aria-label="Search collections" class="w-full bg-transparent text-[15px] text-brand-textPrimary placeholder:text-brand-textTertiary focus:outline-none border-none p-0 focus:ring-0 leading-normal" placeholder="Search collections..." type="text"/>
+<button aria-label="Filter collections" class="text-brand-textSecondary hover:text-brand-textPrimary shrink-0 ml-2 flex items-center" type="button">
+<span class="material-symbols-rounded text-[20px]">tune</span>
+</button>
+</div>
+</section>
+<!-- END: SearchBar -->
+<!-- BEGIN: CollectionOverviewStats -->
+<section class="flex items-center justify-between gap-2.5 pt-0.5" data-purpose="collection-stats-bar">
+<div class="flex-1 flex items-center gap-2 bg-brand-surfaceAlt/80 border border-brand-border/70 rounded-xl px-3 py-2">
+<div class="w-6 h-6 rounded-lg bg-brand-container flex items-center justify-center shrink-0">
+<span class="material-symbols-rounded text-brand-primary text-[15px]">folder</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[10.5px] uppercase tracking-wider font-semibold text-brand-textTertiary">Collections</span>
+<span class="text-[13px] font-semibold text-brand-textPrimary leading-none">8 Folders</span>
+</div>
+</div>
+<div class="flex-1 flex items-center gap-2 bg-brand-surfaceAlt/80 border border-brand-border/70 rounded-xl px-3 py-2">
+<div class="w-6 h-6 rounded-lg bg-[#F5EDE6] flex items-center justify-center shrink-0">
+<span class="material-symbols-rounded text-brand-secondary text-[15px]">bookmark</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[10.5px] uppercase tracking-wider font-semibold text-brand-textTertiary">Saved Items</span>
+<span class="text-[13px] font-semibold text-brand-textPrimary leading-none">48 Items</span>
+</div>
+</div>
+</section>
+<!-- END: CollectionOverviewStats -->
+<!-- BEGIN: SectionControls -->
+<section class="pt-2 flex flex-col space-y-3" data-purpose="section-action-header">
+<div class="flex items-center justify-between">
+<h2 class="text-[18px] font-semibold text-brand-textPrimary">My Collections</h2>
+<!-- View and Sort Actions -->
+<div class="flex items-center space-x-1.5">
+<!-- Sort dropdown button -->
+<button class="flex items-center space-x-1 text-[13px] text-brand-textSecondary hover:text-brand-textPrimary py-1 px-2 rounded-lg hover:bg-brand-surfaceAlt transition-colors" type="button">
+<span class="font-medium">Recently Updated</span>
+<span class="material-symbols-rounded text-[18px]">keyboard_arrow_down</span>
+</button>
+<!-- Layout toggle -->
+<div class="flex items-center bg-brand-surfaceAlt p-0.5 rounded-lg border border-brand-border">
+<button aria-label="Grid view active" class="p-1 rounded bg-brand-surface text-brand-primary shadow-xs flex items-center justify-center" type="button">
+<span class="material-symbols-rounded text-[17px]">grid_view</span>
+</button>
+<button aria-label="List view" class="p-1 rounded text-brand-textTertiary hover:text-brand-textSecondary flex items-center justify-center" type="button">
+<span class="material-symbols-rounded text-[17px]">view_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Primary Action: Create Collection Pill -->
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-brand-primary text-white rounded-xl font-medium text-[14px] shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-rounded text-[19px]">add</span>
+<span>Create Collection</span>
+</button>
+</section>
+<!-- END: SectionControls -->
+<!-- BEGIN: CollectionsGrid -->
+<section class="grid grid-cols-2 gap-3.5 pt-1" data-purpose="collections-grid">
+<!-- Card 1: Reading List -->
+<article class="bg-brand-surface rounded-2xl border border-brand-border p-3 flex flex-col justify-between shadow-card hover:border-brand-primary/40 transition-colors">
+<div>
+<!-- Cover Preview container -->
+<div class="w-full h-24 rounded-xl bg-brand-surfaceAlt border border-brand-border/60 p-2 relative overflow-hidden flex flex-col justify-between">
+<!-- Mini article thumbnail mockups -->
+<div class="flex items-center gap-1.5 bg-brand-surface rounded-md p-1.5 border border-brand-border/50 shadow-xs">
+<div class="w-5 h-5 rounded bg-brand-container flex items-center justify-center shrink-0">
+<span class="material-symbols-rounded text-brand-primary text-[13px]">article</span>
+</div>
+<div class="h-1.5 w-14 bg-brand-divider rounded"></div>
+</div>
+<div class="flex items-center gap-1.5 bg-brand-surface rounded-md p-1.5 border border-brand-border/50 shadow-xs opacity-80">
+<div class="w-5 h-5 rounded bg-brand-surfaceAlt flex items-center justify-center shrink-0">
+<span class="material-symbols-rounded text-brand-textSecondary text-[13px]">menu_book</span>
+</div>
+<div class="h-1.5 w-10 bg-brand-divider rounded"></div>
+</div>
+<div class="absolute bottom-1 right-2">
+<span class="text-[9px] font-semibold px-1.5 py-0.5 bg-brand-container text-brand-primary rounded-full">12 items</span>
+</div>
+</div>
+<!-- Card Meta -->
+<div class="mt-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-semibold text-[15px] text-brand-textPrimary truncate">Reading List</h3>
+<button aria-label="More options" class="text-brand-textTertiary hover:text-brand-textPrimary p-0.5" type="button">
+<span class="material-symbols-rounded text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-[12px] text-brand-textSecondary line-clamp-1 mt-0.5">Articles and useful reads.</p>
+</div>
+</div>
+<div class="pt-2 mt-2 border-t border-brand-divider flex items-center justify-between text-[11px] text-brand-textTertiary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-rounded text-[12px]">schedule</span>
+              2 hours ago
+            </span>
+</div>
+</article>
+<!-- Card 2: Inspiration -->
+<article class="bg-brand-surface rounded-2xl border border-brand-border p-3 flex flex-col justify-between shadow-card hover:border-brand-primary/40 transition-colors">
+<div>
+<!-- Cover Preview container -->
+<div class="w-full h-24 rounded-xl bg-gradient-to-br from-[#F5EDE6] to-brand-surfaceAlt border border-brand-border/60 p-2 relative overflow-hidden flex items-center justify-center">
+<div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-border/60 flex items-center justify-center shadow-xs">
+<span class="material-symbols-rounded text-brand-secondary text-[26px]">palette</span>
+</div>
+<div class="absolute bottom-1 right-2">
+<span class="text-[9px] font-semibold px-1.5 py-0.5 bg-[#F5EDE6] text-brand-secondary rounded-full">8 items</span>
+</div>
+</div>
+<!-- Card Meta -->
+<div class="mt-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-semibold text-[15px] text-brand-textPrimary truncate">Inspiration</h3>
+<button aria-label="More options" class="text-brand-textTertiary hover:text-brand-textPrimary p-0.5" type="button">
+<span class="material-symbols-rounded text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-[12px] text-brand-textSecondary line-clamp-1 mt-0.5">Ideas and creative references.</p>
+</div>
+</div>
+<div class="pt-2 mt-2 border-t border-brand-divider flex items-center justify-between text-[11px] text-brand-textTertiary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-rounded text-[12px]">schedule</span>
+              Yesterday
+            </span>
+</div>
+</article>
+<!-- Card 3: Work Resources -->
+<article class="bg-brand-surface rounded-2xl border border-brand-border p-3 flex flex-col justify-between shadow-card hover:border-brand-primary/40 transition-colors">
+<div>
+<!-- Cover Preview container -->
+<div class="w-full h-24 rounded-xl bg-brand-container/40 border border-brand-border/60 p-2 relative overflow-hidden flex items-center justify-center">
+<div class="grid grid-cols-2 gap-2">
+<div class="w-7 h-7 rounded-lg bg-brand-surface border border-brand-border/60 flex items-center justify-center shadow-xs">
+<span class="material-symbols-rounded text-brand-primary text-[16px]">language</span>
+</div>
+<div class="w-7 h-7 rounded-lg bg-brand-surface border border-brand-border/60 flex items-center justify-center shadow-xs">
+<span class="material-symbols-rounded text-brand-textSecondary text-[16px]">terminal</span>
+</div>
+</div>
+<div class="absolute bottom-1 right-2">
+<span class="text-[9px] font-semibold px-1.5 py-0.5 bg-brand-container text-brand-primary rounded-full">10 items</span>
+</div>
+</div>
+<!-- Card Meta -->
+<div class="mt-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-semibold text-[15px] text-brand-textPrimary truncate">Work Resources</h3>
+<button aria-label="More options" class="text-brand-textTertiary hover:text-brand-textPrimary p-0.5" type="button">
+<span class="material-symbols-rounded text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-[12px] text-brand-textSecondary line-clamp-1 mt-0.5">Useful tools and materials.</p>
+</div>
+</div>
+<div class="pt-2 mt-2 border-t border-brand-divider flex items-center justify-between text-[11px] text-brand-textTertiary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-rounded text-[12px]">schedule</span>
+              2 days ago
+            </span>
+</div>
+</article>
+<!-- Card 4: Watch Later -->
+<article class="bg-brand-surface rounded-2xl border border-brand-border p-3 flex flex-col justify-between shadow-card hover:border-brand-primary/40 transition-colors">
+<div>
+<!-- Cover Preview container -->
+<div class="w-full h-24 rounded-xl bg-brand-surfaceAlt border border-brand-border/60 p-2 relative overflow-hidden flex items-center justify-center">
+<div class="w-11 h-11 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shadow-xs text-brand-secondary">
+<span class="material-symbols-rounded text-[24px]">play_circle</span>
+</div>
+<div class="absolute bottom-1 right-2">
+<span class="text-[9px] font-semibold px-1.5 py-0.5 bg-[#F5EDE6] text-brand-secondary rounded-full">7 items</span>
+</div>
+</div>
+<!-- Card Meta -->
+<div class="mt-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-semibold text-[15px] text-brand-textPrimary truncate">Watch Later</h3>
+<button aria-label="More options" class="text-brand-textTertiary hover:text-brand-textPrimary p-0.5" type="button">
+<span class="material-symbols-rounded text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-[12px] text-brand-textSecondary line-clamp-1 mt-0.5">Videos worth watching.</p>
+</div>
+</div>
+<div class="pt-2 mt-2 border-t border-brand-divider flex items-center justify-between text-[11px] text-brand-textTertiary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-rounded text-[12px]">schedule</span>
+              3 days ago
+            </span>
+</div>
+</article>
+<!-- Card 5: Social Finds -->
+<article class="bg-brand-surface rounded-2xl border border-brand-border p-3 flex flex-col justify-between shadow-card hover:border-brand-primary/40 transition-colors">
+<div>
+<!-- Cover Preview container -->
+<div class="w-full h-24 rounded-xl bg-[#F4F3ED] border border-brand-border/60 p-2 relative overflow-hidden flex items-center justify-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-brand-container border-2 border-brand-surface flex items-center justify-center">
+<span class="material-symbols-rounded text-brand-primary text-[15px]">chat_bubble</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-[#EADFD6] border-2 border-brand-surface flex items-center justify-center">
+<span class="material-symbols-rounded text-brand-secondary text-[15px]">share</span>
+</div>
+</div>
+<div class="absolute bottom-1 right-2">
+<span class="text-[9px] font-semibold px-1.5 py-0.5 bg-brand-container text-brand-primary rounded-full">6 items</span>
+</div>
+</div>
+<!-- Card Meta -->
+<div class="mt-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-semibold text-[15px] text-brand-textPrimary truncate">Social Finds</h3>
+<button aria-label="More options" class="text-brand-textTertiary hover:text-brand-textPrimary p-0.5" type="button">
+<span class="material-symbols-rounded text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-[12px] text-brand-textSecondary line-clamp-1 mt-0.5">Interesting social content.</p>
+</div>
+</div>
+<div class="pt-2 mt-2 border-t border-brand-divider flex items-center justify-between text-[11px] text-brand-textTertiary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-rounded text-[12px]">schedule</span>
+              4 days ago
+            </span>
+</div>
+</article>
+<!-- Card 6: Personal Notes -->
+<article class="bg-brand-surface rounded-2xl border border-brand-border p-3 flex flex-col justify-between shadow-card hover:border-brand-primary/40 transition-colors">
+<div>
+<!-- Cover Preview container -->
+<div class="w-full h-24 rounded-xl bg-brand-surfaceAlt border border-brand-border/60 p-2 relative overflow-hidden flex items-center justify-center">
+<div class="w-12 h-12 rounded-xl bg-brand-surface border border-brand-border/60 flex items-center justify-center shadow-xs">
+<span class="material-symbols-rounded text-brand-primary text-[24px]">edit_note</span>
+</div>
+<div class="absolute bottom-1 right-2">
+<span class="text-[9px] font-semibold px-1.5 py-0.5 bg-brand-container text-brand-primary rounded-full">5 items</span>
+</div>
+</div>
+<!-- Card Meta -->
+<div class="mt-2.5">
+<div class="flex items-center justify-between">
+<h3 class="font-semibold text-[15px] text-brand-textPrimary truncate">Personal Notes</h3>
+<button aria-label="More options" class="text-brand-textTertiary hover:text-brand-textPrimary p-0.5" type="button">
+<span class="material-symbols-rounded text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-[12px] text-brand-textSecondary line-clamp-1 mt-0.5">Thoughts and saved memos.</p>
+</div>
+</div>
+<div class="pt-2 mt-2 border-t border-brand-divider flex items-center justify-between text-[11px] text-brand-textTertiary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-rounded text-[12px]">schedule</span>
+              5 days ago
+            </span>
+</div>
+</article>
+</section>
+<!-- END: CollectionsGrid -->
+</main>
+<!-- BEGIN: BottomNavigation -->
+<nav class="absolute bottom-0 left-0 right-0 bg-brand-surface/95 backdrop-blur-md border-t border-brand-divider shadow-nav z-20 pb-5 pt-2" data-purpose="bottom-navigation-bar">
+<div class="grid grid-cols-4 items-center">
+<!-- Tab 1: Home (Inactive) -->
+<a class="flex flex-col items-center justify-center py-1 group select-none" href="#home">
+<span class="material-symbols-rounded text-brand-textSecondary group-hover:text-brand-textPrimary text-[24px]">home</span>
+<span class="text-[11px] font-medium text-brand-textSecondary group-hover:text-brand-textPrimary mt-0.5">Home</span>
+</a>
+<!-- Tab 2: Saved (Inactive) -->
+<a class="flex flex-col items-center justify-center py-1 group select-none" href="#saved">
+<span class="material-symbols-rounded text-brand-textSecondary group-hover:text-brand-textPrimary text-[24px]">bookmark</span>
+<span class="text-[11px] font-medium text-brand-textSecondary group-hover:text-brand-textPrimary mt-0.5">Saved</span>
+</a>
+<!-- Tab 3: Collections (ACTIVE) -->
+<a class="flex flex-col items-center justify-center py-1 select-none" href="#collections">
+<span class="material-symbols-rounded filled text-brand-primary text-[24px]">folder</span>
+<span class="text-[11px] font-semibold text-brand-primary mt-0.5">Collections</span>
+</a>
+<!-- Tab 4: Settings (Inactive) -->
+<a class="flex flex-col items-center justify-center py-1 group select-none" href="#settings">
+<span class="material-symbols-rounded text-brand-textSecondary group-hover:text-brand-textPrimary text-[24px]">settings</span>
+<span class="text-[11px] font-medium text-brand-textSecondary group-hover:text-brand-textPrimary mt-0.5">Settings</span>
+</a>
+</div>
+<!-- Android / iOS Home Indicator Pill -->
+<div class="w-full flex justify-center mt-2">
+<div class="w-32 h-1 bg-stone-300 rounded-full"></div>
+</div>
+</nav>
+<!-- END: BottomNavigation -->
+</div>
+<!-- END: MobileContainer -->
+</body></html>
