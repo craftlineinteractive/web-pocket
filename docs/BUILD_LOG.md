@@ -114,3 +114,15 @@ section 9, but they are out of scope for this batch and are not resolved here.
 - **Status bar**: `SystemUiOverlayStyle.dark` in light, `.light` in dark, so the
   icons follow the theme.
 - **Verified**: analyze clean, tests 4/4, dark theme confirmed on device.
+
+---
+
+## Commit 3 - `feat(data): add models and dummy JSON data source`
+
+- **Files**: `lib/data/models/{item_type,saved_item,collection,tag}.dart`,
+  `lib/data/dummy/{dummy_data_source,library_snapshot,library_loader}.dart`,
+  `assets/dummy/{items,collections,tags}.json`.
+- **Data**: 22 items covering all 7 types, 7 collections, 10 tags.
+- **Derived counts**: `countInCollection`, `countOfType`, `unfiledCount`,
+  `itemsOfType` - no count is ever read from JSON.
+- **Verified**: analyze clean, tests 4/4 (the smoke test loads the real JSON).
