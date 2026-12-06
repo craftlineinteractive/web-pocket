@@ -126,3 +126,18 @@ section 9, but they are out of scope for this batch and are not resolved here.
 - **Derived counts**: `countInCollection`, `countOfType`, `unfiledCount`,
   `itemsOfType` - no count is ever read from JSON.
 - **Verified**: analyze clean, tests 4/4 (the smoke test loads the real JSON).
+
+---
+
+## Commit 4 - `feat(ui): add shared widgets for home and saved`
+
+- **Files**: `lib/core/widgets/` - `type_thumbnail`, `type_badge`, `pro_chip`,
+  `app_search_field`, `filter_chip_bar`, `saved_content_tile`, `collection_card`,
+  `section_header`, `primary_button`, `screen_header`, `app_bottom_nav`;
+  `lib/core/constants/app_strings.dart`.
+- **Sizes** [FROM HTML]: 56px thumbnail, 32px chips, 46px search field, 48px
+  primary button, 40px collection tile, 68px bottom nav, 12px card radius.
+- **Accessibility**: every icon-only button has a `tooltip` (which also supplies
+  the semantics label), icon buttons use the 48x48 minimum target, rows and chips
+  carry `Semantics(button: true, selected: ...)`.
+- **Verified**: analyze clean, tests 4/4, all widgets rendered on device.
