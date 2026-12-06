@@ -95,3 +95,22 @@ section 9, but they are out of scope for this batch and are not resolved here.
   register `assets/dummy/` and the four font weights.
 - **Verified**: `flutter analyze` clean, `flutter test` 4/4, app installed and
   launched on the Pixel 6 Pro emulator in light and dark.
+
+---
+
+## Commit 2 - `feat(theme): add light and dark theme tokens`
+
+- **Files**: `lib/core/theme/app_colors.dart`, `app_typography.dart`,
+  `app_spacing.dart`, `app_theme.dart`.
+- **Exact tokens** [FROM HTML]: every hex in MOCKUP.md 3.1 for both themes,
+  the Inter type scale (32/26/22/18/16/14/12/10 px with the recorded line
+  heights and letter spacings), spacing scale (4/8/12/16/24/32 + 20px screen
+  padding), radii (8/12/16/999), shadows.
+- **Mapped into**: `ColorScheme` (24 roles), `TextTheme`, `AppBarTheme`,
+  `CardTheme`, `ChipTheme`, `InputDecorationTheme`, `FilledButtonTheme`,
+  `TextButtonTheme`, `OutlinedButtonTheme`, `IconButtonTheme`,
+  `NavigationBarTheme`, `TooltipTheme`, `BottomSheetTheme`,
+  `ProgressIndicatorTheme`.
+- **Status bar**: `SystemUiOverlayStyle.dark` in light, `.light` in dark, so the
+  icons follow the theme.
+- **Verified**: analyze clean, tests 4/4, dark theme confirmed on device.
