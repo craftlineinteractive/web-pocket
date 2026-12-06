@@ -188,3 +188,19 @@ section 9, but they are out of scope for this batch and are not resolved here.
   title; the left group is now `Expanded` and the title only ellipsizes at
   360dp with text scale 1.3.
 - **Verified**: light + dark screenshots, 360x640 at 1.3 with no overflow.
+
+---
+
+## Commit 8 - `test: update smoke test and build log`
+
+- **Files**: `test/widget_test.dart`, `docs/BUILD_LOG.md`.
+- **Tests** (4): builds in light and shows the bottom nav; builds in dark theme
+  and reports `Brightness.dark`; tab switching keeps Home mounted in the
+  `IndexedStack`; no overflow at 360x640 with text scale 1.3.
+- **Note**: asset loads do not complete inside `pumpAndSettle` fake async, so the
+  test loads the real JSON through `tester.runAsync` and primes
+  `LibraryLoader.prime`.
+- **Final verification**: `flutter analyze` -> No issues found; `flutter test`
+  -> 4/4 passed; release APK built (43.0 MB, 17.2 MB on first build) and
+  installed on the Pixel 6 Pro emulator (1440x3120 @ 560dpi), checked in light
+  and dark, plus a 720x1280 @ 320dpi / font_scale 1.3 pass.
