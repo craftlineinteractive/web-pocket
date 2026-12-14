@@ -17,6 +17,8 @@ class SavedItem {
     this.collectionId,
     this.isFavorite = false,
     this.thumbnailKey,
+    this.savedDateLabel = 'November 28, 2026',
+    this.dateAddedLabel = 'Nov 28, 2026 · 14:22',
   });
 
   final String id;
@@ -32,6 +34,8 @@ class SavedItem {
 
   /// Local placeholder key; thumbnails are drawn, never fetched (offline-first).
   final String? thumbnailKey;
+  final String savedDateLabel;
+  final String dateAddedLabel;
 
   factory SavedItem.fromJson(Map<String, dynamic> json) {
     return SavedItem(
@@ -47,6 +51,10 @@ class SavedItem {
       collectionId: json['collectionId'] as String?,
       isFavorite: json['isFavorite'] as bool? ?? false,
       thumbnailKey: json['thumbnailKey'] as String?,
+      savedDateLabel:
+          json['savedDateLabel'] as String? ?? 'November 28, 2026',
+      dateAddedLabel:
+          json['dateAddedLabel'] as String? ?? 'Nov 28, 2026 · 14:22',
     );
   }
 }

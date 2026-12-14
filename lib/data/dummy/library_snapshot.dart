@@ -58,4 +58,30 @@ class LibrarySnapshot {
       type == null
           ? items
           : items.where((SavedItem i) => i.type == type).toList(growable: false);
+
+  /// Finds a collection by [collectionId], or returns `null`.
+  Collection? collectionById(String? collectionId) {
+    if (collectionId == null) return null;
+    for (final Collection c in collections) {
+      if (c.id == collectionId) return c;
+    }
+    return null;
+  }
+
+  /// Finds a saved item by [itemId], or returns `null`.
+  SavedItem? itemById(String itemId) {
+    for (final SavedItem item in items) {
+      if (item.id == itemId) return item;
+    }
+    return null;
+  }
+
+  /// All items belonging to [collectionId], preserving newest-first order.
+  List<SavedItem> itemsInCollection(String collectionId) => items
+      .where((SavedItem i) => i.collectionId == collectionId)
+      .toList(growable: false);
+
+  /// Up to [count] items in [collectionId] for collection card cover previews.
+  List<SavedItem> previewItemsInCollection(String collectionId, {int count = 2}) =>
+      itemsInCollection(collectionId).take(count).toList(growable: false);
 }

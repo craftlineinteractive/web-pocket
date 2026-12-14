@@ -204,3 +204,68 @@ section 9, but they are out of scope for this batch and are not resolved here.
   -> 4/4 passed; release APK built (43.0 MB, 17.2 MB on first build) and
   installed on the Pixel 6 Pro emulator (1440x3120 @ 560dpi), checked in light
   and dark, plus a 720x1280 @ 320dpi / font_scale 1.3 pass.
+
+---
+
+## Batch 2 - Navigation plumbing, S03, S04, S08, S05
+
+### Pre-flight findings
+
+- Branch `ui/b1-foundation-home-s02` was clean and merged locally into `main`
+  (`7e3906d`, `--no-ff`, message `"merge: B1 foundation, home and saved UI"`),
+  and branch `ui/b2-collections-details` was created from `main`.
+- `flutter analyze` (0 issues) and `flutter test` (4/4) passed before any edits.
+- Screen IDs and names match `MOCKUP.md` section 2: S03 Collections, S04
+  Collection Details, S08 Create Collection (bottom sheet), S05 Content Details.
+- **Font-size investigation (Step 0.4):** Measured `"Your Library"` (`screenTitle`,
+  `fontSize: 26`, `w600`, `letterSpacing: -0.3`) on the Pixel 6 Pro emulator
+  (`1440x3120` @ `560 dpi` = `3.5x`, `411.4 dp` width, `font_scale = 1.0`): ink
+  bounds are `520x77 px` = `148.6x22.0 dp`. In the `393px` mockup PNG (`688x1600`
+  = `1.75x`), the title is `255x44 px` = `145.7x25.1 CSS px`. Text sized in dp
+  does **not** scale with screen width (`+4.7%` is the viewport width difference
+  between `393px` and `411.4dp`, giving rows slightly more horizontal space, plus
+  ~2% glyph width variance from `-0.3` vs Tailwind `tracking-tight`). No theme
+  bug exists.
+
+### Light/Dark conflicts (B2)
+
+Rule: use the more complete variant as the single structure for both themes,
+take copy from Light when only text differs, and add non-conflicting elements
+from Dark.
+
+| # | Screen | Light | Dark | Decision |
+|---|--------|-------|------|----------|
+| 1 | S03 header controls & create CTA | `"My Collections"` + `"Recently Updated"` sort dropdown + `[grid\|list]` toggle + full-width `"+ Create Collection"` primary button | `"My Collections"` + count pill `"8"` + `"+ New"` small pill + `[grid\|list]` toggle (no sort dropdown, no full-width button) | **Merged Light base + Dark count pill.** Keep Light's sort dropdown, view toggle, and full-width `"Create Collection"` button; add Dark's non-conflicting count pill next to `"My Collections"`. Omit duplicate `"+ New"` pill. **NEEDS DECISION** (full-width `"Create Collection"` vs `"+ New"` pill). |
+| 2 | S03 stats strip | `"COLLECTIONS / N Folders"` (olive tile) + `"SAVED ITEMS / N Items"` (sand tile) | `"COLLECTIONS / N Folders"` + `"ITEMS / N Saved"` (both olive tiles) | **Light copy & sand tint** for the second tile (`thumbnailSandBg` / `thumbnailSandFg`). |
+| 3 | S03 card cover & copy | Cover box with mini preview + `"N items"` pill bottom-right; `"Useful tools and materials."`; divider above `schedule` footer | Cover box with stacked/paired tiles + `"N items"` pill bottom-left; `"Useful tools & materials."`; no divider above footer | **Light structure & copy** (`"Useful tools and materials."`, bottom-right pill, divider above `schedule` footer). |
+| 4 | S03 / S04 bottom nav | S03 Light: no pill behind selected icon; S04 Light/Dark: `primaryContainer` pill behind selected icon | S03 Dark: `primaryContainer` pill behind selected icon | **Use `AppBottomNav` without pill** across all tabs and S04/S05 for consistency with B1 S01/S02 and S05 HTML. |
+| 5 | S04 top bar & cover card | Top bar on `surface` with `20px` bold title; cover card has hairline divider above `"Add Content"` + `"Share"` | Top bar on `background` with `18px` bold title; no divider above buttons | **Light structure** (`surface` top bar, `20px` bold title, divider above cover actions). |
+| 6 | S04 filter chips & row layout | `"All"` has `done` icon, other chips text-only; rows put `TypeBadge` above title on `48px` tile | `"All"` has `check` icon + container tint; rows put `TypeBadge` below title next to `"Source • Time"` | **Reuse `FilterChipBar`** (consistent 8 icon+label chips across S01/S02/S04); extend `SavedContentTile` with Light S04's `48px` tile + `"Source • Time"` metadata layout (`badgeAboveTitle`). |
+| 7 | S04 contextual menu & empty state | Popover has `"ITEM OPTIONS"` header + divider; `"Empty State Reference Preview"` (`done`) | No `"ITEM OPTIONS"` header; `"Empty State Blueprint Reference"` (`check`) | **Light structure & copy** (`"ITEM OPTIONS"` header; real `EmptyState` shown when a collection has 0 items, no reference accordion on populated collections). |
+| 8 | S08 sheet backdrop, placeholder & Cancel | Backdrop `"18 articles / ..."`; prefills `"Tokens, component specs, and pattern explorations."`; 6th icon `work`; **text-only `"Cancel"`** | Backdrop `"14 items / ..."`; prefills `"Foundations, atomic styles, and interaction states"`; 6th icon `business_center`; **outlined `"Cancel"`** | Live S03/S04 serves as backdrop with derived counts; fields start empty with Light placeholders; 6th icon `work`; **text-only `"Cancel"`** from Light (**NEEDS DECISION**: text vs outlined Cancel). |
+| 9 | S05 Content Details | Tokens only (no structural differences; hero uses network `<img>` in HTML) | Identical structure | Single unified layout; hero uses local offline `ItemType` placeholder block (no network image). |
+
+### Mockup count mismatches
+
+- **Reading List**: S01/S03/S04 mockups show `12 items`, S08 light backdrop shows `18 articles`, S08 dark backdrop shows `14 items`. App derives count from `items.json` (`12 items` after adding 7 items to `col-reading-list`).
+- **Inspiration**: S01/S03 show `8 items`, S08 light backdrop shows `12 visual notes`, S08 dark backdrop shows `22 items`. App derives `5 items`.
+- **Work Resources**: S03 shows `10 items`, S06 shows `14 items saved`, S08 light shows `9 links`, S08 dark shows `7 items`. App derives `3 items`.
+- **Watch Later**: S03 shows `7 items`, S08 light shows `9 videos`, S08 dark shows `5 items`. App derives `3 items`.
+- **Total saved items**: S02/S03 light show `48 items`, S03 dark shows `48 Saved`. App derives `items.length` (`30 items` after B2 additions).
+- **Total collections**: S03 shows `8 Folders` (`collections.length` = `8 Folders` after adding 1 collection, with `Flutter Notes` kept at `0 items`).
+
+---
+
+## B2 Commit 1 - `8e1d624` `feat(nav): add AppNavigator and shell tab notifier`
+
+- **Files**: `lib/app/navigation/app_navigator.dart`, `lib/app/app_shell.dart`,
+  `lib/features/home/presentation/home_screen.dart`,
+  `lib/features/library/presentation/saved_screen.dart`,
+  `android/app/src/main/AndroidManifest.xml`.
+- **Decisions**: `AppShell` owns a single `ValueNotifier<int>` (`_tabIndex`)
+  with `ValueListenableBuilder` and passes it down; `AppNavigator` exposes static
+  push/sheet/tab-switch helpers (with temporary placeholders until S04/S08/S05
+  are built in commits 5-7); enabled `android:enableOnBackInvokedCallback="true"`
+  for Android 14+ predictive back.
+- **Verified**: `flutter analyze` clean, `flutter test` 4/4, tested on Pixel 6
+  Pro emulator in light and dark modes.
