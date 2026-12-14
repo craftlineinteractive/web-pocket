@@ -39,11 +39,13 @@ abstract final class AppSpacing {
   static const double searchFieldHeight = 46;
   static const double chipHeight = 32;
   static const double primaryButtonHeight = 48;
+  static const double compactButtonHeight = 44;
   static const double iconButtonSize = 44;
   static const double minTapTarget = 48;
 
   // Tile sizes
   static const double thumbnailSize = 56; // saved row thumbnail (w-14 h-14)
+  static const double detailThumbnailSize = 48; // S04 saved row tile (w-12 h-12)
   static const double collectionTileSize = 40; // S01 collection icon tile
 }
 

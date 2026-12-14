@@ -10,14 +10,21 @@ import 'type_thumbnail.dart';
 
 /// One saved item in a list (MOCKUP.md 4.6).
 ///
-/// 12px radius card on surface with a 1px border, 12px padding, a 56px
-/// thumbnail with a corner type badge, a single-line title, a type badge and
-/// the relative saved time, plus an overflow button.
+/// Supports both the S01/S02 layout (56px thumbnail with corner badge, title
+/// above type badge + saved time) and the S04 layout (48px tile without corner
+/// badge, type badge above title + "Source • Time" line, optional highlight).
 class SavedContentTile extends StatelessWidget {
   const SavedContentTile({
     required this.item,
     this.onTap,
     this.onMoreTap,
+    this.onMorePressed,
+    this.subtitle,
+    this.thumbnailSize = AppSpacing.thumbnailSize,
+    this.thumbnailRadius = AppRadii.sm,
+    this.showThumbnailBadge = true,
+    this.badgeAboveTitle = false,
+    this.highlighted = false,
     super.key,
   });
 
@@ -25,9 +32,23 @@ class SavedContentTile extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onMoreTap;
 
+  /// Optional callback providing the overflow button's [BuildContext] for
+  /// anchoring [ItemActionMenu].
+  final void Function(BuildContext anchorContext)? onMorePressed;
+
+  /// Optional custom metadata line (e.g. "Source • Yesterday" in S04).
+  final String? subtitle;
+  final double thumbnailSize;
+  final double thumbnailRadius;
+  final bool showThumbnailBadge;
+  final bool badgeAboveTitle;
+  final bool highlighted;
+
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
+    final String metaText =
+        subtitle ?? '${AppStrings.savedPrefix} ${item.savedAtLabel}';
 
     return Semantics(
       button: true,
@@ -42,60 +63,128 @@ class SavedContentTile extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
               borderRadius: AppRadii.cardRadius,
-              border: Border.all(color: c.border),
+              border: Border.all(color: highlighted ? c.primary : c.border),
             ),
             child: Row(
               children: <Widget>[
                 TypeThumbnail(
                   type: item.type,
-                  badgeIcon: TypeThumbnail.iconFor(item.type),
+                  size: thumbnailSize,
+                  radius: thumbnailRadius,
+                  badgeIcon:
+                      showThumbnailBadge ? TypeThumbnail.iconFor(item.type) : null,
                 ),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text(
-                        item.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.text.itemTitle.copyWith(
-                          color: c.textPrimary,
+                  child: badgeAboveTitle
+                      ? _S04TextColumn(
+                          item: item,
+                          metaText: metaText,
+                        )
+                      : _DefaultTextColumn(
+                          item: item,
+                          metaText: metaText,
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: <Widget>[
-                          Flexible(child: TypeBadge(type: item.type)),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              '${AppStrings.savedPrefix} ${item.savedAtLabel}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.meta.copyWith(
-                                color: c.textSecondary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
                 ),
                 const SizedBox(width: 4),
-                IconButton(
-                  onPressed: onMoreTap,
-                  tooltip: AppStrings.itemActionsTooltip,
-                  iconSize: 18,
-                  icon: Icon(Icons.more_vert, color: c.textSecondary),
+                Builder(
+                  builder: (BuildContext buttonContext) {
+                    return IconButton(
+                      onPressed: () {
+                        onMorePressed?.call(buttonContext);
+                        onMoreTap?.call();
+                      },
+                      tooltip: AppStrings.itemActionsTooltip,
+                      iconSize: 18,
+                      style: highlighted
+                          ? IconButton.styleFrom(backgroundColor: c.surfaceAlt)
+                          : null,
+                      icon: Icon(
+                        Icons.more_vert,
+                        color: highlighted ? c.textPrimary : c.textSecondary,
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _DefaultTextColumn extends StatelessWidget {
+  const _DefaultTextColumn({required this.item, required this.metaText});
+
+  final SavedItem item;
+  final String metaText;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          item.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: context.text.itemTitle.copyWith(color: c.textPrimary),
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: <Widget>[
+            Flexible(child: TypeBadge(type: item.type)),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                metaText,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.text.meta.copyWith(color: c.textSecondary),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _S04TextColumn extends StatelessWidget {
+  const _S04TextColumn({required this.item, required this.metaText});
+
+  final SavedItem item;
+  final String metaText;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        TypeBadge(type: item.type, tinted: false),
+        const SizedBox(height: 4),
+        Text(
+          item.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: context.text.itemTitle.copyWith(color: c.textPrimary),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          metaText,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: context.text.meta.copyWith(color: c.textSecondary),
+        ),
+      ],
     );
   }
 }

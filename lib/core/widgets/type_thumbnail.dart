@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/item_type.dart';
+import '../constants/app_icons.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -30,38 +31,21 @@ class TypeThumbnail extends StatelessWidget {
   final IconData? badgeIcon;
   final double badgeIconSize;
 
-  /// Material Symbols are not bundled as a font, so map to Material icons.
-  static IconData iconFor(ItemType type) {
-    switch (type) {
-      case ItemType.website:
-        return Icons.public;
-      case ItemType.social:
-        return Icons.chat_bubble;
-      case ItemType.video:
-        return Icons.play_circle;
-      case ItemType.image:
-        return Icons.image;
-      case ItemType.article:
-        return Icons.description;
-      case ItemType.note:
-        return Icons.edit_note;
-      case ItemType.custom:
-        return Icons.more_horiz;
-    }
-  }
+  /// Delegates to the centralized [AppIcons.forItemType] mapping.
+  static IconData iconFor(ItemType type) => AppIcons.forItemType(type);
 
   /// Types drawn on the sand tint.
   ///
   /// The S01/S02 HTML uses sand for article and video, and olive for website,
   /// social, image and note (MOCKUP.md 3.1 records that the export is not
   /// consistent about this; the S01/S02 pair is the one being built).
-  static bool _usesSandTint(ItemType type) =>
+  static bool usesSandTint(ItemType type) =>
       type == ItemType.article || type == ItemType.video;
 
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final bool sand = _usesSandTint(type);
+    final bool sand = usesSandTint(type);
     final Color background = sand ? c.thumbnailSandBg : c.thumbnailOliveBg;
     final Color foreground = sand ? c.thumbnailSandFg : c.thumbnailOliveFg;
 

@@ -62,4 +62,90 @@ abstract final class AppStrings {
   // Semantics
   static const String collectionCardSemantics = 'Collection';
   static const String itemsCountSemantics = 'items';
+
+  // S03 Collections
+  static const String collectionsTitle = 'Collections';
+  static const String collectionsSubtitle = 'Organize everything your way.';
+  static const String collectionsSearchHint = 'Search collections...';
+  static const String collectionsStatLabel = 'COLLECTIONS';
+  static const String collectionsFolderSingular = 'Folder';
+  static const String collectionsFoldersPlural = 'Folders';
+  static const String collectionsSavedItemsLabel = 'SAVED ITEMS';
+  static const String collectionsItemsCapSuffix = 'Items';
+  static const String collectionsMyCollections = 'My Collections';
+  static const String collectionsSortLabel = 'Recently Updated';
+  static const String collectionsCreateButton = 'Create Collection';
+  static const String collectionsGridViewTooltip = 'Grid view';
+  static const String collectionsListViewTooltip = 'List view';
+  static const String collectionsMoreOptionsTooltip = 'More options';
+  static const String collectionsItemSingular = 'item';
+
+  // S04 Collection Details
+  static const String collectionDetailsSavedItemsSuffix = 'saved items';
+  static const String collectionDetailsSavedItemSingular = 'saved item';
+  static const String collectionDetailsUpdatedRecently = 'Updated recently';
+  static const String collectionDetailsAddContent = 'Add Content';
+  static const String collectionDetailsShare = 'Share';
+  static const String collectionDetailsSearchHint =
+      'Search in this collection...';
+  static const String collectionDetailsItemsHeading = 'Collection Items';
+  static const String collectionDetailsEmptyTitle = 'Your collection is empty';
+  static const String collectionDetailsEmptyBody =
+      'Add saved content to keep everything organized in one place.';
+  static const String collectionDetailsOptionsTooltip = 'Collection options';
+  static const String collectionDetailsNotFound = 'Collection not found';
+  static const String backTooltip = 'Go back';
+
+  // Item action menu (MOCKUP.md 4.16)
+  static const String itemOptionsHeader = 'ITEM OPTIONS';
+  static const String itemActionOpen = 'Open Content';
+  static const String itemActionEdit = 'Edit Details';
+  static const String itemActionRemoveFromCollection =
+      'Remove from Collection';
+  static const String itemActionAddFavorite = 'Add to Favorites';
+  static const String itemActionShare = 'Share';
+  static const String itemActionDelete = 'Delete Content';
+
+  // S08 Create Collection
+  static const String createCollectionTitle = 'Create Collection';
+  static const String createCollectionSubtitle =
+      'Organize your saved content in one place.';
+  static const String createCollectionNameLabel = 'Collection Name';
+  static const String createCollectionNameRequired = '*';
+  static const String createCollectionNameHint = 'Enter collection name';
+  static const String createCollectionDescLabel = 'Description';
+  static const String createCollectionOptional = '(optional)';
+  static const String createCollectionDescHint =
+      'Add a short description (optional)';
+  static const String createCollectionIconLabel = 'Choose Collection Icon';
+  static const String createCollectionCancel = 'Cancel';
+  static const String createCollectionSubmit = 'Create Collection';
+  static const String closeTooltip = 'Close dialog';
+
+  // S05 Content Details
+  static const String contentDetailsTitle = 'Content Details';
+  static const String contentDetailsSubtitle = 'Your saved content.';
+  static const String contentDetailsOpenOriginal = 'Open Original';
+  static const String contentDetailsShare = 'Share';
+  static const String contentDetailsFavoriteTooltip = 'Toggle favorite';
+  static const String contentDetailsOrgHeader = 'ORGANIZATION';
+  static const String contentDetailsOrgSubtitle = 'Organized in Library';
+  static const String contentDetailsCollectionLabel = 'Collection';
+  static const String contentDetailsUnfiled = 'Unfiled';
+  static const String contentDetailsTagsLabel = 'Tags';
+  static const String contentDetailsNoTags = 'No tags added';
+  static const String contentDetailsEditAction = 'Edit';
+  static const String contentDetailsSavedDateLabel = 'Saved Date';
+  static const String contentDetailsMoreInfo = 'More Information';
+  static const String contentDetailsOriginalUrl = 'Original URL';
+  static const String contentDetailsNoUrl = 'Not applicable';
+  static const String contentDetailsContentType = 'Content Type';
+  static const String contentDetailsAutoDetectedSuffix = '(Auto-detected)';
+  static const String contentDetailsDateAdded = 'Date Added';
+  static const String contentDetailsLastUpdated = 'Last Updated';
+  static const String contentDetailsSource = 'Source';
+  static const String contentDetailsQuickActionsNote =
+      'Quick actions available under More menu';
+  static const String contentDetailsDelete = 'Delete';
+  static const String contentDetailsNotFound = 'Content not found';
 }

@@ -269,3 +269,22 @@ from Dark.
   for Android 14+ predictive back.
 - **Verified**: `flutter analyze` clean, `flutter test` 4/4, tested on Pixel 6
   Pro emulator in light and dark modes.
+
+---
+
+## B2 Commit 2 - `ad7db64` `feat(data): extend dummy data for collection and detail cases`
+
+- **Files**: `lib/data/models/collection.dart`, `lib/data/models/saved_item.dart`,
+  `lib/data/dummy/library_snapshot.dart`, `assets/dummy/collections.json`,
+  `assets/dummy/items.json`, `docs/BUILD_LOG.md`.
+- **Data**: 30 items covering all 7 `ItemType`s, 8 collections (with
+  `col-reading-list` at 12 items so S04 scrolls, `col-flutter-notes` kept at 0
+  items for the S04 empty state, `item-29` with a 94-character title, `item-19`/
+  `item-22` with no tags, `item-13`/`item-22` unfiled).
+- **Decisions**: added optional display-only `updatedAtLabel` on `Collection`
+  and `savedDateLabel`/`dateAddedLabel` on `SavedItem` with defaults, plus
+  `collectionById`, `itemById`, `itemsInCollection`, `previewItemsInCollection`
+  helpers on `LibrarySnapshot` — all counts remain derived at runtime.
+- **Verified**: `flutter analyze` clean, `flutter test` 4/4, verified on Pixel 6
+  Pro emulator in light and dark modes (Home shows derived `12 items` on
+  Reading List).
