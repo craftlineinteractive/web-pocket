@@ -18,7 +18,10 @@ import 'widgets/home_save_card.dart';
 /// Layout is the populated state only; the mockups define no empty, loading or
 /// error state for this screen (MOCKUP.md section 6, S01).
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({this.tabIndex, super.key});
+
+  /// Shell tab notifier used by "See All" actions to switch tabs.
+  final ValueNotifier<int>? tabIndex;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();

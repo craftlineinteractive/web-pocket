@@ -17,7 +17,10 @@ import 'widgets/saved_list_toolbar.dart';
 /// Populated state only; the mockups define no empty or loading state for this
 /// screen (MOCKUP.md section 6, S02).
 class SavedScreen extends StatefulWidget {
-  const SavedScreen({super.key});
+  const SavedScreen({this.tabIndex, super.key});
+
+  /// Shell tab notifier passed through to pushed detail screens.
+  final ValueNotifier<int>? tabIndex;
 
   @override
   State<SavedScreen> createState() => _SavedScreenState();
