@@ -1,0 +1,12 @@
+[
+  { "id": "tag-finance", "name": "Finance" },
+  { "id": "tag-learning", "name": "Learning" },
+  { "id": "tag-reading", "name": "Reading" },
+  { "id": "tag-design", "name": "Design" },
+  { "id": "tag-tokens", "name": "Tokens" },
+  { "id": "tag-flutter", "name": "Flutter" },
+  { "id": "tag-productivity", "name": "Productivity" },
+  { "id": "tag-architecture", "name": "Architecture" },
+  { "id": "tag-video", "name": "Video" },
+  { "id": "tag-career", "name": "Career" }
+]

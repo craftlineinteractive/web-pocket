@@ -1,0 +1,44 @@
+[
+  {
+    "id": "col-reading-list",
+    "name": "Reading List",
+    "iconKey": "auto_stories",
+    "description": "Articles and useful reads."
+  },
+  {
+    "id": "col-inspiration",
+    "name": "Inspiration",
+    "iconKey": "palette",
+    "description": "Ideas and creative references."
+  },
+  {
+    "id": "col-work-resources",
+    "name": "Work Resources",
+    "iconKey": "work",
+    "description": "Useful tools and materials."
+  },
+  {
+    "id": "col-watch-later",
+    "name": "Watch Later",
+    "iconKey": "smart_display",
+    "description": "Videos worth watching."
+  },
+  {
+    "id": "col-design-systems",
+    "name": "Design Systems",
+    "iconKey": "folder",
+    "description": "Tokens, component specs, and pattern explorations."
+  },
+  {
+    "id": "col-recipe-box",
+    "name": "Recipe Box",
+    "iconKey": "star",
+    "description": "Things to cook on a slow Sunday."
+  },
+  {
+    "id": "col-flutter-notes",
+    "name": "Flutter Notes",
+    "iconKey": "collections_bookmark",
+    "description": "Widget patterns and API notes worth keeping."
+  }
+]

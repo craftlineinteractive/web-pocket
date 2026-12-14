@@ -1,0 +1,59 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../constants/app_strings.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_typography.dart';
+
+/// The "Go Pro" pill in every screen header (MOCKUP.md 4.3).
+///
+/// 32px high, fully rounded, primaryContainer background with a 20% primary
+/// border, `workspace_premium` icon + label.
+///
+/// MOCKUP.md records that the dark S09 render wraps this label onto two lines,
+/// so the label is pinned to a single line here.
+class ProChip extends StatelessWidget {
+  const ProChip({this.onTap, super.key});
+
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+
+    return Semantics(
+      button: true,
+      label: AppStrings.goPro,
+      child: Material(
+        color: c.primaryContainer,
+        shape: StadiumBorder(side: BorderSide(color: c.primary.withValues(alpha: 0.2))),
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const StadiumBorder(),
+          child: Container(
+            height: 32,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            alignment: Alignment.center,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(
+                  Icons.workspace_premium,
+                  size: 16,
+                  color: c.primary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  AppStrings.goPro,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.visible,
+                  style: context.text.proChip.copyWith(color: c.primary),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
