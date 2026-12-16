@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/collections/presentation/collection_details_screen.dart';
 import '../../features/collections/presentation/create_collection_sheet.dart';
 import '../../features/library/presentation/content_details_screen.dart';
+import '../../features/pro/presentation/subscription_screen.dart';
+import '../../features/save/presentation/save_content_screen.dart';
+import '../../features/search/presentation/search_screen.dart';
 
 /// Centralized imperative navigation helpers for the UI-only phase.
 ///
@@ -43,6 +46,49 @@ abstract final class AppNavigator {
           itemId: itemId,
           tabIndex: tabIndex,
         ),
+      ),
+    );
+  }
+
+  /// Pushes S06 Save New Content, optionally with a collection preselected
+  /// (visual only).
+  static Future<void> openSaveContent(
+    BuildContext context, {
+    String? preselectedCollectionId,
+    ValueNotifier<int>? tabIndex,
+  }) {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => SaveContentScreen(
+          preselectedCollectionId: preselectedCollectionId,
+          tabIndex: tabIndex,
+        ),
+      ),
+    );
+  }
+
+  /// Pushes S07 Search, optionally scoped to a collection (visual only; the
+  /// mockup shows no scope indicator, so the scope is currently ignored).
+  static Future<void> openSearch(
+    BuildContext context, {
+    String? scopeCollectionId,
+    ValueNotifier<int>? tabIndex,
+  }) {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => SearchScreen(
+          scopeCollectionId: scopeCollectionId,
+          tabIndex: tabIndex,
+        ),
+      ),
+    );
+  }
+
+  /// Pushes S10 Subscription / paywall.
+  static Future<void> openSubscription(BuildContext context) {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => const SubscriptionScreen(),
       ),
     );
   }
