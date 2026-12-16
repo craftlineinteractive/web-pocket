@@ -64,25 +64,30 @@ class CollectionItemsToolbar extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            TextButton(
-              onPressed: onSortTap,
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                minimumSize: const Size(0, AppSpacing.minTapTarget),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    AppStrings.savedSortLabel,
-                    maxLines: 1,
-                    style: context.text.textButton.copyWith(
-                      color: c.textSecondary,
+            Flexible(
+              child: TextButton(
+                onPressed: onSortTap,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  minimumSize: const Size(0, AppSpacing.minTapTarget),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Flexible(
+                      child: Text(
+                        AppStrings.savedSortLabel,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.textButton.copyWith(
+                          color: c.textSecondary,
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 2),
-                  Icon(Icons.expand_more, size: 16, color: c.textSecondary),
-                ],
+                    const SizedBox(width: 2),
+                    Icon(Icons.expand_more, size: 16, color: c.textSecondary),
+                  ],
+                ),
               ),
             ),
             const SizedBox(width: 4),

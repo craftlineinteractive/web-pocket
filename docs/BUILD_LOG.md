@@ -428,3 +428,32 @@ from Dark.
 - **Copy fix**: S02 view-toggle tooltip said "Recently Saved"; now uses
   `collectionsListViewTooltip` ("List view").
 - **Verified**: `flutter analyze` clean, `flutter test` 14/14 passed.
+
+---
+
+## B2 Commit 9 - `test: add S03/S04/S08/S05 widget tests and overflow fixes`
+
+- **Files**: `test/widget_test.dart`,
+  `lib/features/collections/presentation/widgets/collections_section_controls.dart`,
+  `lib/features/collections/presentation/widgets/collection_items_toolbar.dart`,
+  `lib/features/collections/presentation/create_collection_sheet.dart`,
+  `lib/features/library/presentation/content_details_screen.dart`,
+  `lib/features/library/presentation/widgets/content_organization_card.dart`,
+  `docs/BUILD_LOG.md`.
+- **Overflow fixes found by the new tests**: S03 and S04 sort controls now
+  shrink/ellipsize instead of overflowing at narrow widths (test font is wider
+  than Inter); S04 organization header subtitle is flexible; S05 action row
+  stacks "Open Original" above Share/star/more when width <= 320dp or text
+  scale > 1.1; S08 description label row wraps safely.
+- **Tests (14, all pass)**: B1 smoke tests kept; S03 tab + light/dark; S04
+  populated light/dark (`Reading List`, 12 items); S04 empty state light/dark
+  (`Flutter Notes`); S08 sheet light/dark; S05 light/dark + More Information
+  expands; row tap opens S05; S03 "Create Collection" opens S08 and "Cancel"
+  closes it; no-overflow matrix for all B2 screens at 360x640, 412x915,
+  411x851, scale 1.0 and 1.3.
+- **Device check**: release APK (46.2 MB) installed on Pixel 6 Pro emulator.
+  Viewed light and dark screenshots of S03, S04 (populated), S04 empty
+  (`Flutter Notes`), S05 and S08; 720x1280 @ 320dpi / font_scale 1.3 check of
+  S03 showed no overflow.
+- **Final state**: `flutter analyze` -> No issues found; `flutter test` -> 14/14
+  passed.

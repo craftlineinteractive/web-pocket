@@ -126,48 +126,76 @@ class _ActionsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: PrimaryButton(
-            label: AppStrings.contentDetailsOpenOriginal,
-            icon: Icons.open_in_new,
-            height: AppSpacing.compactButtonHeight,
-            iconSize: 18,
-            // TODO(logic): open item.url in the in-app browser or external app.
-            onPressed: () {},
+    final Widget openButton = PrimaryButton(
+      label: AppStrings.contentDetailsOpenOriginal,
+      icon: Icons.open_in_new,
+      height: AppSpacing.compactButtonHeight,
+      iconSize: 18,
+      // TODO(logic): open item.url in the in-app browser or external app.
+      onPressed: () {},
+    );
+    final Widget shareButton = SecondaryButton(
+      label: AppStrings.contentDetailsShare,
+      icon: Icons.share_outlined,
+      height: AppSpacing.compactButtonHeight,
+      // TODO(logic): open the system share sheet for this item.
+      onPressed: () {},
+    );
+    final Widget favoriteButton = IconActionButton(
+      icon: item.isFavorite ? Icons.star : Icons.star_outline,
+      tooltip: AppStrings.contentDetailsFavoriteTooltip,
+      active: item.isFavorite,
+      // TODO(logic): toggle the favorite flag on this item.
+      onPressed: () {},
+    );
+    final Widget moreButton = Builder(
+      builder: (BuildContext anchorContext) {
+        return IconActionButton(
+          icon: Icons.more_vert,
+          tooltip: AppStrings.itemActionsTooltip,
+          onPressed: () => ItemActionMenu.show(
+            anchorContext,
+            showRemoveFromCollection: item.collectionId != null,
           ),
-        ),
-        const SizedBox(width: AppSpacing.xs),
-        SecondaryButton(
-          label: AppStrings.contentDetailsShare,
-          icon: Icons.share_outlined,
-          height: AppSpacing.compactButtonHeight,
-          // TODO(logic): open the system share sheet for this item.
-          onPressed: () {},
-        ),
-        const SizedBox(width: AppSpacing.xs),
-        IconActionButton(
-          icon: item.isFavorite ? Icons.star : Icons.star_outline,
-          tooltip: AppStrings.contentDetailsFavoriteTooltip,
-          active: item.isFavorite,
-          // TODO(logic): toggle the favorite flag on this item.
-          onPressed: () {},
-        ),
-        const SizedBox(width: AppSpacing.xs),
-        Builder(
-          builder: (BuildContext anchorContext) {
-            return IconActionButton(
-              icon: Icons.more_vert,
-              tooltip: AppStrings.itemActionsTooltip,
-              onPressed: () => ItemActionMenu.show(
-                anchorContext,
-                showRemoveFromCollection: item.collectionId != null,
+        );
+      },
+    );
+
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double textScale = MediaQuery.textScalerOf(context).scale(1.0);
+        final bool stacked = constraints.maxWidth <= 320 || textScale > 1.1;
+        if (stacked) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              openButton,
+              const SizedBox(height: AppSpacing.xs),
+              Row(
+                children: <Widget>[
+                  Expanded(child: shareButton),
+                  const SizedBox(width: AppSpacing.xs),
+                  favoriteButton,
+                  const SizedBox(width: AppSpacing.xs),
+                  moreButton,
+                ],
               ),
-            );
-          },
-        ),
-      ],
+            ],
+          );
+        }
+        return Row(
+          children: <Widget>[
+            Expanded(child: openButton),
+            const SizedBox(width: AppSpacing.xs),
+            shareButton,
+            const SizedBox(width: AppSpacing.xs),
+            favoriteButton,
+            const SizedBox(width: AppSpacing.xs),
+            moreButton,
+          ],
+        );
+      },
     );
   }
 }

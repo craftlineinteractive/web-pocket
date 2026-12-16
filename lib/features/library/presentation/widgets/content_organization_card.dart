@@ -54,10 +54,14 @@ class ContentOrganizationCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
-              Text(
-                AppStrings.contentDetailsOrgSubtitle,
-                maxLines: 1,
-                style: context.text.meta.copyWith(color: c.textTertiary),
+              Flexible(
+                child: Text(
+                  AppStrings.contentDetailsOrgSubtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: context.text.meta.copyWith(color: c.textTertiary),
+                ),
               ),
             ],
           ),

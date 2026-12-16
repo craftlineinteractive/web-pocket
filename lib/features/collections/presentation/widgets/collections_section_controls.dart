@@ -77,36 +77,38 @@ class CollectionsSectionControls extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                TextButton(
-                  onPressed: onSortTap,
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    minimumSize: const Size(0, AppSpacing.minTapTarget),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text(
-                        AppStrings.collectionsSortLabel,
-                        maxLines: 1,
-                        style: context.text.textButton.copyWith(
+                Flexible(
+                  child: TextButton(
+                    onPressed: onSortTap,
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      minimumSize: const Size(0, AppSpacing.minTapTarget),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Flexible(
+                          child: Text(
+                            AppStrings.collectionsSortLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.textButton.copyWith(
+                              color: c.textSecondary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          size: 18,
                           color: c.textSecondary,
                         ),
-                      ),
-                      const SizedBox(width: 2),
-                      Icon(
-                        Icons.keyboard_arrow_down,
-                        size: 18,
-                        color: c.textSecondary,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(width: 4),
-                ViewModeToggle(
-                  isGrid: isGrid,
-                  onChanged: onViewModeChanged,
-                ),
+                ViewModeToggle(isGrid: isGrid, onChanged: onViewModeChanged),
               ],
             ),
           ],

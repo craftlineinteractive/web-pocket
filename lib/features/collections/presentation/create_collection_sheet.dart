@@ -86,15 +86,28 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
             ),
             const SizedBox(height: AppSpacing.md),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                Text(
-                  AppStrings.createCollectionDescLabel,
-                  style: context.text.fieldLabel.copyWith(color: c.textPrimary),
+                Expanded(
+                  child: Text(
+                    AppStrings.createCollectionDescLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.fieldLabel.copyWith(
+                      color: c.textPrimary,
+                    ),
+                  ),
                 ),
-                Text(
-                  AppStrings.createCollectionOptional,
-                  style: context.text.bodySm.copyWith(color: c.textTertiary),
+                const SizedBox(width: AppSpacing.xs),
+                Flexible(
+                  child: Text(
+                    AppStrings.createCollectionOptional,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: context.text.bodySm.copyWith(
+                      color: c.textTertiary,
+                    ),
+                  ),
                 ),
               ],
             ),
