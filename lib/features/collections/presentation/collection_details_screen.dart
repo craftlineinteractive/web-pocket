@@ -67,7 +67,9 @@ class _CollectionDetailsScreenState extends State<CollectionDetailsScreen> {
         final Collection? collection =
             data.collectionById(widget.collectionId);
         if (collection == null) {
-          return _NotFound(onProTap: () {});
+          return _NotFound(
+            onProTap: () => AppNavigator.openSubscription(context),
+          );
         }
         final List<SavedItem> items =
             data.itemsInCollection(widget.collectionId);
@@ -80,8 +82,7 @@ class _CollectionDetailsScreenState extends State<CollectionDetailsScreen> {
                     ? '1 ${AppStrings.collectionDetailsSavedItemSingular}'
                     : '${items.length} '
                         '${AppStrings.collectionDetailsSavedItemsSuffix}',
-                // TODO(logic): open the subscription screen (S10).
-                onProTap: () {},
+                onProTap: () => AppNavigator.openSubscription(context),
               ),
               Expanded(
                 child: _CollectionDetailsBody(
@@ -157,16 +158,22 @@ class _CollectionDetailsBody extends StatelessWidget {
                 itemCount: items.length,
                 // TODO(logic): open collection options menu.
                 onMoreTap: () {},
-                // TODO(logic): open Save New Content (S06) into this collection.
-                onAddContentTap: () {},
+                onAddContentTap: () => AppNavigator.openSaveContent(
+                  context,
+                  preselectedCollectionId: collection.id,
+                  tabIndex: tabIndex,
+                ),
                 // TODO(logic): open the system share sheet for this collection.
                 onShareTap: () {},
               ),
               const SizedBox(height: AppSpacing.md),
               AppSearchField(
                 hint: AppStrings.collectionDetailsSearchHint,
-                // TODO(logic): open search scoped to this collection (S07).
-                onTap: () {},
+                onTap: () => AppNavigator.openSearch(
+                  context,
+                  scopeCollectionId: collection.id,
+                  tabIndex: tabIndex,
+                ),
                 // TODO(logic): open filters for this collection.
                 onFilterTap: () {},
               ),
@@ -201,8 +208,11 @@ class _CollectionDetailsBody extends StatelessWidget {
                 title: AppStrings.collectionDetailsEmptyTitle,
                 message: AppStrings.collectionDetailsEmptyBody,
                 actionLabel: AppStrings.collectionDetailsAddContent,
-                // TODO(logic): open Save New Content (S06) into this collection.
-                onActionTap: () {},
+                onActionTap: () => AppNavigator.openSaveContent(
+                  context,
+                  preselectedCollectionId: collection.id,
+                  tabIndex: tabIndex,
+                ),
               ),
             ),
           )

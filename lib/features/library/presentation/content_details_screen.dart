@@ -55,7 +55,9 @@ class _ContentDetailsScreenState extends State<ContentDetailsScreen> {
         }
         final SavedItem? item = data.itemById(widget.itemId);
         if (item == null) {
-          return _NotFound(onProTap: () {});
+          return _NotFound(
+            onProTap: () => AppNavigator.openSubscription(context),
+          );
         }
         final Collection? collection = data.collectionById(item.collectionId);
         final List<Tag> tags = data.tagsFor(item);
@@ -67,8 +69,7 @@ class _ContentDetailsScreenState extends State<ContentDetailsScreen> {
                 title: AppStrings.contentDetailsTitle,
                 subtitle: AppStrings.contentDetailsSubtitle,
                 largeTitle: false,
-                // TODO(logic): open the subscription screen (S10).
-                onProTap: () {},
+                onProTap: () => AppNavigator.openSubscription(context),
               ),
               Expanded(
                 child: SingleChildScrollView(

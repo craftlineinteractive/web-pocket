@@ -712,3 +712,41 @@ from Dark.
   legal links are 40px-high text buttons.
 - **Verified**: analyze clean, tests 14/14, release APK installed; S10
   viewed on Pixel 6 Pro emulator in light (top and bottom) and dark.
+### B3 Commit 8 - `feat(nav): wire go-pro, search and save entry points`
+
+- **Files**: `lib/features/home/presentation/home_screen.dart`,
+  `lib/features/library/presentation/saved_screen.dart`,
+  `lib/features/collections/presentation/collections_screen.dart`,
+  `lib/features/collections/presentation/collection_details_screen.dart`,
+  `lib/features/library/presentation/content_details_screen.dart`,
+  `docs/BUILD_LOG.md`.
+- **Real transitions wired**:
+  - Go Pro chip on S01, S02, S03, S04, S05 (S06 and S09 were wired when
+    those screens were built) -> S10 `openSubscription`.
+  - Search field on S01 (`tabIndex`), S02 (`tabIndex`), S03 (`tabIndex`) ->
+    S07 `openSearch`; S04 search field -> S07 with `scopeCollectionId`
+    (scope not rendered, see NEEDS DECISION).
+  - "Save New Content" on S01 -> S06 `openSaveContent(tabIndex)`; S04
+    "Add Content" and the S04 empty-state "Add Content" -> S06 with
+    `preselectedCollectionId: collection.id` (S06 shows the collection name
+    and its derived "N items saved").
+  - S06 "Create Collection" -> S08 (already wired in S06); S07 result row ->
+    S05; S10 back arrow and S07 invented back arrow pop; S09 rows except Go
+    Pro remain `TODO(logic)`.
+- **Still `TODO(logic)`**: filter/sort controls on S01/S02/S03/S04, S04
+  collection `more_vert` and "Share", item action menu rows, S05 Open
+  Original/Share/favorite/collection picker/tag edit/Delete, S06
+  Paste/Paste from Clipboard/Content Type/Paste URL/Tag picker/collection
+  picker and Save-to-Library save logic, S07 Clear/Apply filters, S09 all
+  rows except Go Pro, S10 Restore/Continue/Terms/Privacy, S08 create-save.
+- **Verified on Pixel 6 Pro emulator**: Home Go Pro -> S10 -> back; Home
+  search -> S07 -> back; Home Save -> S06 -> back; S04 Add Content -> S06
+  with "Reading List / 12 items saved"; S04 search -> S07; S01/S02
+  screenshots in light and dark after wiring.
+- **Regression pass (360x640dp @ font scale 1.3, 720x1280 @ 320dpi)**:
+  S05 and S08 screenshots show no overflow; S04 item action menu opens and
+  fits; S06 URL field and S07 search field stay above the soft keyboard with
+  no layout jump; airplane mode enabled and every screen S01-S10 opened
+  offline (no errors, all screens rendered); emulator restored to
+  1440x3120 @ 560dpi, font_scale 1.0, night no, airplane mode off after.
+  No B1/B2 bug found, so no `fix(...)` commit was needed.
