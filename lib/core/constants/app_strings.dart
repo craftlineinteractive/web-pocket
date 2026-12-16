@@ -281,6 +281,7 @@ abstract final class AppStrings {
   static const String proCancelAnytime = 'Cancel anytime';
   static const String proPopular = 'POPULAR';
   static const String proYearlyTitle = 'Yearly';
+  static const String proBullet = '•';
   static const String proYearlyPeriod = 'Every year';
   static const String proYearlyBilled = 'Billed annually';
   static const String proMonthlyTitle = 'Monthly';

@@ -682,3 +682,33 @@ from Dark.
 - **Verified**: analyze clean, tests 14/14, release APK installed; Settings
   tab viewed on Pixel 6 Pro emulator in light and dark (top and bottom
   sections, switch visual state, footer, single-line Go Pro chip).
+### B3 Commit 7 - `feat(pro): build subscription screen UI (S10)`
+
+- **Files**: `lib/features/pro/presentation/subscription_screen.dart`,
+  `lib/features/pro/presentation/widgets/benefit_row.dart`,
+  `lib/features/pro/presentation/widgets/plan_option_card.dart`,
+  `lib/core/constants/app_strings.dart` (`proBullet`),
+  `docs/BUILD_LOG.md`.
+- **Structure** [FROM HTML Light]: header row with 24px `arrow_back` back
+  button and "Restore Purchases" 14/600 primary text button; hero emblem
+  (64px `primaryContainer` 16-radius tile, 30px `workspace_premium`, primary
+  dot with 2px background ring); 24/700 centered "Get More From Your
+  Library" + 14px subtitle max 300px; "YOUR PRO BENEFITS" card with three
+  benefit rows (`folder_special`, `auto_stories`, `handyman` approximations)
+  and dividers; "CHOOSE YOUR PLAN" + "Cancel anytime"; Yearly card selected
+  by default with 2px `primary` border, radio dot, "Yearly • Every year",
+  "Billed annually", price, "Google Play" and "POPULAR" pill; Monthly card
+  with 1px border; 48px "Continue →" button with 16px radius and 16/600
+  label; `verified_user` billing note; divider; auto-renewal note max 320px;
+  underlined "Terms of Service • Privacy Policy" links. Prices come from
+  `DummyPricing` (`X.XX`).
+- **States**: yearly selected by default; selecting Monthly updates the
+  visual radio/border only. Back pops. Restore, Continue, Terms and Privacy
+  are `TODO(logic)` stubs.
+- **Deviations**: full-bleed page (mockup's rounded device shell and
+  `#ECEAE2`/`#0D0F0C` backdrops are presentation only); `X.XX` dummy prices
+  replace `[Yearly Price]` / `[Monthly Price]`; `folder_managed` ->
+  `Icons.folder_special`; "Restore Purchases" is a 44px-min text button;
+  legal links are 40px-high text buttons.
+- **Verified**: analyze clean, tests 14/14, release APK installed; S10
+  viewed on Pixel 6 Pro emulator in light (top and bottom) and dark.
