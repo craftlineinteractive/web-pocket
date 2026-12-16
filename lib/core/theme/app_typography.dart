@@ -201,6 +201,40 @@ class AppTypography {
         fontWeight: FontWeight.w600,
         letterSpacing: 0.5,
       );
+
+  /// 20px / 700 - back-header screen title (S04).
+  TextStyle get backHeaderTitle => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 20,
+        height: 1.2,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.2,
+      );
+
+  /// 18px / 700 - S08 sheet title and S05 hero content title.
+  TextStyle get detailHeadline => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 18,
+        height: 1.25,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// 13px / 600 - form field label (S08 Create Collection).
+  TextStyle get fieldLabel => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 13,
+        height: 1.25,
+        fontWeight: FontWeight.w600,
+      );
+
+  /// 11px / 600 - uppercase stat or section captions (S03, S05, ItemActionMenu).
+  TextStyle get uppercaseLabel => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 11,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.6,
+      );
 }
 
 /// `context.text` shorthand for the typography tokens.

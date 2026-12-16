@@ -1,0 +1,278 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../constants/app_strings.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
+import '../theme/app_typography.dart';
+
+/// Anchored contextual popover menu for saved item actions (MOCKUP.md 4.16).
+///
+/// Opens from a `more_vert` button, clamps within the viewport, and dismisses
+/// on scrim tap or action selection. All actions are visual-only placeholders in
+/// the UI-only phase.
+class ItemActionMenu extends StatelessWidget {
+  const ItemActionMenu({
+    this.showRemoveFromCollection = true,
+    super.key,
+  });
+
+  final bool showRemoveFromCollection;
+
+  /// Shows [ItemActionMenu] anchored near [anchorContext].
+  static Future<void> show(
+    BuildContext anchorContext, {
+    bool showRemoveFromCollection = true,
+  }) {
+    final RenderBox? box = anchorContext.findRenderObject() as RenderBox?;
+    final OverlayState? overlay = Overlay.maybeOf(anchorContext);
+    Rect anchorRect = Rect.zero;
+    if (box != null && overlay != null) {
+      final RenderBox overlayBox =
+          overlay.context.findRenderObject()! as RenderBox;
+      final Offset topLeft =
+          box.localToGlobal(Offset.zero, ancestor: overlayBox);
+      anchorRect = topLeft & box.size;
+    }
+
+    return showGeneralDialog<void>(
+      context: anchorContext,
+      barrierDismissible: true,
+      barrierLabel: MaterialLocalizations.of(anchorContext).modalBarrierDismissLabel,
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 140),
+      pageBuilder: (BuildContext dialogContext, _, _) {
+        return _AnchoredMenuOverlay(
+          anchorRect: anchorRect,
+          child: ItemActionMenu(
+            showRemoveFromCollection: showRemoveFromCollection,
+          ),
+        );
+      },
+      transitionBuilder: (
+        BuildContext context,
+        Animation<double> animation,
+        _,
+        Widget child,
+      ) {
+        final Animation<double> curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.94, end: 1.0).animate(curved),
+            alignment: Alignment.topRight,
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+
+    return Material(
+      color: c.surface,
+      elevation: 8,
+      shadowColor: const Color(0x28000000),
+      borderRadius: AppRadii.cardRadius,
+      child: Container(
+        width: 224,
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: AppRadii.cardRadius,
+          border: appBorder(c.border),
+        ),
+        child: ClipRRect(
+          borderRadius: AppRadii.cardRadius,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+                child: Text(
+                  AppStrings.itemOptionsHeader,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.overlineBadge.copyWith(
+                    color: c.textSecondary,
+                  ),
+                ),
+              ),
+              Divider(height: 1, thickness: 1, color: c.divider),
+              _MenuRow(
+                icon: Icons.open_in_new,
+                label: AppStrings.itemActionOpen,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  // TODO(logic): open item content / external URL.
+                },
+              ),
+              _MenuRow(
+                icon: Icons.edit_outlined,
+                label: AppStrings.itemActionEdit,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  // TODO(logic): open item edit flow.
+                },
+              ),
+              if (showRemoveFromCollection)
+                _MenuRow(
+                  icon: Icons.folder_delete_outlined,
+                  label: AppStrings.itemActionRemoveFromCollection,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    // TODO(logic): remove item from current collection.
+                  },
+                ),
+              _MenuRow(
+                icon: Icons.star_outline,
+                label: AppStrings.itemActionAddFavorite,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  // TODO(logic): toggle favorite flag on item.
+                },
+              ),
+              _MenuRow(
+                icon: Icons.share_outlined,
+                label: AppStrings.itemActionShare,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  // TODO(logic): open system share sheet for item.
+                },
+              ),
+              Divider(height: 1, thickness: 1, color: c.divider),
+              _MenuRow(
+                icon: Icons.delete_outline,
+                label: AppStrings.itemActionDelete,
+                destructive: true,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  // TODO(logic): delete item after confirmation.
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AnchoredMenuOverlay extends StatelessWidget {
+  const _AnchoredMenuOverlay({
+    required this.anchorRect,
+    required this.child,
+  });
+
+  final Rect anchorRect;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final Size screen = MediaQuery.sizeOf(context);
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    const double menuWidth = 224;
+    const double estimatedMaxHeight = 340;
+    const double edgeMargin = 12;
+
+    final double minX = padding.left + edgeMargin;
+    final double maxX =
+        (screen.width - padding.right - edgeMargin - menuWidth).clamp(
+      minX,
+      double.infinity,
+    );
+    final double left = anchorRect == Rect.zero
+        ? maxX
+        : (anchorRect.right - menuWidth).clamp(minX, maxX);
+
+    final double minY = padding.top + edgeMargin;
+    final double availableBelow =
+        screen.height - padding.bottom - edgeMargin - anchorRect.bottom;
+    final double top = anchorRect == Rect.zero
+        ? minY + 56
+        : availableBelow >= estimatedMaxHeight
+            ? anchorRect.bottom + 6
+            : (anchorRect.top - estimatedMaxHeight - 6).clamp(
+                minY,
+                (screen.height - padding.bottom - edgeMargin - 200)
+                    .clamp(minY, double.infinity),
+              );
+
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => Navigator.of(context).pop(),
+      child: Stack(
+        children: <Widget>[
+          Positioned(
+            left: left,
+            top: top,
+            child: GestureDetector(
+              onTap: () {},
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight:
+                      screen.height - padding.vertical - (edgeMargin * 2),
+                ),
+                child: SingleChildScrollView(child: child),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.destructive = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool destructive;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+    final Color foreground = destructive ? c.error : c.textPrimary;
+    final Color iconColor = destructive ? c.error : c.textSecondary;
+
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSpacing.minTapTarget),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              children: <Widget>[
+                Icon(icon, size: 18, color: iconColor),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.labelSm.copyWith(color: foreground),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,126 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/widgets/view_mode_toggle.dart';
+
+/// Section header, sort dropdown, view-mode toggle, and full-width Create
+/// Collection button for S03 (merged Light controls + Dark count pill).
+class CollectionsSectionControls extends StatelessWidget {
+  const CollectionsSectionControls({
+    required this.collectionCount,
+    required this.isGrid,
+    required this.onViewModeChanged,
+    required this.onCreateTap,
+    this.onSortTap,
+    super.key,
+  });
+
+  final int collectionCount;
+  final bool isGrid;
+  final ValueChanged<bool> onViewModeChanged;
+  final VoidCallback onCreateTap;
+  final VoidCallback? onSortTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: <Widget>[
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Flexible(
+                  child: Text(
+                    AppStrings.collectionsMyCollections,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.sectionTitle.copyWith(
+                      color: c.textPrimary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: c.surface,
+                    borderRadius: AppRadii.pillRadius,
+                    border: appBorder(c.border),
+                  ),
+                  child: Text(
+                    '$collectionCount',
+                    maxLines: 1,
+                    style: context.text.meta.copyWith(
+                      color: c.textSecondary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Flexible(
+                  child: TextButton(
+                    onPressed: onSortTap,
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      minimumSize: const Size(0, AppSpacing.minTapTarget),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Flexible(
+                          child: Text(
+                            AppStrings.collectionsSortLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.textButton.copyWith(
+                              color: c.textSecondary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          size: 18,
+                          color: c.textSecondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                ViewModeToggle(isGrid: isGrid, onChanged: onViewModeChanged),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        PrimaryButton(
+          label: AppStrings.collectionsCreateButton,
+          icon: Icons.add,
+          height: AppSpacing.compactButtonHeight,
+          onPressed: onCreateTap,
+        ),
+      ],
+    );
+  }
+}

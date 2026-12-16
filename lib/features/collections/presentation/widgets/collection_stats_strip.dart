@@ -1,0 +1,127 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
+
+/// Overview stat strip on S03 Collections: total folders and total saved items.
+///
+/// Counts are passed in from [LibrarySnapshot], never hardcoded. Uses Light
+/// copy ("COLLECTIONS / N Folders", "SAVED ITEMS / N Items") and Light's
+/// olive/sand tile tint pairing.
+class CollectionStatsStrip extends StatelessWidget {
+  const CollectionStatsStrip({
+    required this.collectionCount,
+    required this.itemCount,
+    super.key,
+  });
+
+  final int collectionCount;
+  final int itemCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+    final String foldersValue = collectionCount == 1
+        ? '$collectionCount ${AppStrings.collectionsFolderSingular}'
+        : '$collectionCount ${AppStrings.collectionsFoldersPlural}';
+    final String itemsValue = itemCount == 1
+        ? '$itemCount ${AppStrings.collectionsItemSingular}'
+        : '$itemCount ${AppStrings.collectionsItemsCapSuffix}';
+
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: _StatCard(
+            icon: Icons.folder_outlined,
+            iconBg: c.thumbnailOliveBg,
+            iconFg: c.thumbnailOliveFg,
+            label: AppStrings.collectionsStatLabel,
+            value: foldersValue,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _StatCard(
+            icon: Icons.bookmark_border,
+            iconBg: c.thumbnailSandBg,
+            iconFg: c.thumbnailSandFg,
+            label: AppStrings.collectionsSavedItemsLabel,
+            value: itemsValue,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  const _StatCard({
+    required this.icon,
+    required this.iconBg,
+    required this.iconFg,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final Color iconBg;
+  final Color iconFg;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: c.surfaceAlt,
+        borderRadius: AppRadii.cardRadius,
+        border: appBorder(c.border),
+      ),
+      child: Row(
+        children: <Widget>[
+          Container(
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(
+              color: iconBg,
+              borderRadius: AppRadii.chipRadius,
+            ),
+            child: Icon(icon, size: 16, color: iconFg),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.uppercaseLabel.copyWith(
+                    color: c.textTertiary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.labelSm.copyWith(
+                    color: c.textPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

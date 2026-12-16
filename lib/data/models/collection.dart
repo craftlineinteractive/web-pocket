@@ -5,6 +5,7 @@ class Collection {
     required this.name,
     required this.iconKey,
     this.description,
+    this.updatedAtLabel = 'Recently',
   });
 
   final String id;
@@ -14,6 +15,7 @@ class Collection {
   /// collections_bookmark, palette (MOCKUP.md section 8).
   final String iconKey;
   final String? description;
+  final String updatedAtLabel;
 
   factory Collection.fromJson(Map<String, dynamic> json) {
     return Collection(
@@ -21,6 +23,7 @@ class Collection {
       name: json['name'] as String,
       iconKey: json['iconKey'] as String? ?? 'folder',
       description: json['description'] as String?,
+      updatedAtLabel: json['updatedAtLabel'] as String? ?? 'Recently',
     );
   }
 }

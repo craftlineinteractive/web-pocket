@@ -1,33 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_strings.dart';
 import '../../data/models/collection.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
-/// Maps a collection's `iconKey` to a Material icon.
-IconData collectionIcon(String iconKey) {
-  switch (iconKey) {
-    case 'auto_stories':
-      return Icons.auto_stories;
-    case 'collections_bookmark':
-      return Icons.collections_bookmark;
-    case 'smart_display':
-      return Icons.smart_display;
-    case 'work':
-      return Icons.work_outline;
-    case 'palette':
-      return Icons.palette_outlined;
-    case 'star':
-      return Icons.star_outline;
-    case 'image':
-      return Icons.image_outlined;
-    case 'folder':
-    default:
-      return Icons.folder_outlined;
-  }
-}
+/// Maps a collection's `iconKey` to a Material icon via [AppIcons].
+IconData collectionIcon(String iconKey) => AppIcons.forCollection(iconKey);
 
 /// Compact collection card used on S01: 40px icon tile, name, item count.
 ///
