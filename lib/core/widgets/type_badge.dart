@@ -18,6 +18,10 @@ class TypeBadge extends StatelessWidget {
   /// S01/S02 use the tinted variant; S07 results use the neutral one.
   final bool tinted;
 
+  /// Singular label used by S07 result badges ("IMAGE" rather than "Images").
+  static String shortLabelFor(ItemType type) =>
+      type == ItemType.image ? AppStrings.typeImageSingular : labelFor(type);
+
   static String labelFor(ItemType type) {
     switch (type) {
       case ItemType.website:

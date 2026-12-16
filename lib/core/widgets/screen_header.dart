@@ -13,12 +13,22 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.onProTap,
+    this.boldTitle = false,
+    this.largeSubtitle = false,
+    this.softProChip = false,
     super.key,
   });
 
   final String title;
   final String subtitle;
   final VoidCallback? onProTap;
+
+  /// S09 uses a 26px/700 title and a 13px subtitle (`text-[26px] font-bold`).
+  final bool boldTitle;
+  final bool largeSubtitle;
+
+  /// S09 uses the soft `surfaceAlt` ProChip variant.
+  final bool softProChip;
 
   @override
   Widget build(BuildContext context) {
@@ -36,24 +46,26 @@ class ScreenHeader extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: context.text.screenTitle.copyWith(
-                  color: c.textPrimary,
-                ),
+                style: (boldTitle
+                        ? context.text.screenTitleBold
+                        : context.text.screenTitle)
+                    .copyWith(color: c.textPrimary),
               ),
               const SizedBox(height: 2),
               Text(
                 subtitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: context.text.screenSubtitle.copyWith(
-                  color: c.textSecondary,
-                ),
+                style: (largeSubtitle
+                        ? context.text.screenSubtitleLarge
+                        : context.text.screenSubtitle)
+                    .copyWith(color: c.textSecondary),
               ),
             ],
           ),
         ),
         const SizedBox(width: 12),
-        ProChip(onTap: onProTap),
+        ProChip(onTap: onProTap, soft: softProChip),
       ],
     );
   }

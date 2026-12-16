@@ -47,6 +47,37 @@ abstract final class AppSpacing {
   static const double thumbnailSize = 56; // saved row thumbnail (w-14 h-14)
   static const double detailThumbnailSize = 48; // S04 saved row tile (w-12 h-12)
   static const double collectionTileSize = 40; // S01 collection icon tile
+
+  // B3 form, settings and paywall sizes
+
+  /// 28px - bottom padding inside scrolling form content.
+  static const double formBottomPadding = 28;
+
+  /// 52px - S06 Save to Library button and Save To Collection row.
+  static const double tallFieldHeight = 52;
+
+  /// 50px - S06 URL field.
+  static const double urlFieldHeight = 50;
+
+  /// 48px - standard form input / select row (S06, S07 search field).
+  static const double inputHeight = 48;
+
+  /// 40px - S07 result icon tile.
+  static const double resultTileSize = 40;
+
+  /// 36px - S09 settings row icon tile and S10 benefit tile.
+  static const double smallIconTileSize = 36;
+
+  /// 32px - S06 collection picker icon tile.
+  static const double pickerIconTileSize = 32;
+
+  /// 64px - S10 premium emblem.
+  static const double emblemSize = 64;
+
+  /// Switch tokens (MOCKUP.md 4.14).
+  static const double switchWidth = 48;
+  static const double switchHeight = 28;
+  static const double switchThumbSize = 22;
 }
 
 /// Corner radii from MOCKUP.md section 3.4.
