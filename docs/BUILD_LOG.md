@@ -381,3 +381,28 @@ from Dark.
   48x48 tap-target rule; text-only Cancel chosen over Dark's outlined Cancel
   (NEEDS DECISION, conflict row 8).
 - **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.
+
+---
+
+## B2 Commit 7 - `feat(item): build content details screen UI (S05)`
+
+- **Files**: `lib/features/library/presentation/content_details_screen.dart`,
+  `lib/features/library/presentation/widgets/content_preview_card.dart`,
+  `lib/features/library/presentation/widgets/content_organization_card.dart`,
+  `lib/features/library/presentation/widgets/content_more_info_card.dart`,
+  `lib/features/library/presentation/widgets/content_quick_actions.dart`,
+  `docs/BUILD_LOG.md`.
+- **Structure** [FROM HTML]: `AppBackHeader` (17-18px/600 title, 11px
+  subtitle); preview card (16:9 offline type placeholder with type badge
+  overlay, source + primary dot + "Saved <time>", 18px/700 title max 2 lines,
+  URL chip, description); action row ("Open Original", "Share", star, more);
+  Organization card (collection picker, tag chips + Edit, saved date); More
+  Information expandable card (Original URL, Content Type `(Auto-detected)`,
+  Date Added, Last Updated, Source); quick-actions row with Delete; bottom nav
+  with Saved active (as in mockup).
+- **Visual-only state**: More Information expand/collapse. Favorite, Share,
+  Open Original, collection/tag edit, Delete and `more_vert` are `TODO(logic)`
+  or the shared `ItemActionMenu`.
+- **Deviations**: hero image is drawn locally (no network image, airplane-mode
+  safe); header title uses `headlineSm` (18px/600) for both themes.
+- **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.

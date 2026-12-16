@@ -1,0 +1,203 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/type_badge.dart';
+import '../../../../core/widgets/type_thumbnail.dart';
+import '../../../../data/models/saved_item.dart';
+
+/// S05 preview card: offline 16:9 type placeholder with overlaid type badge,
+/// source + saved time, title, URL chip and description.
+class ContentPreviewCard extends StatelessWidget {
+  const ContentPreviewCard({required this.item, super.key});
+
+  final SavedItem item;
+
+  String _displayUrl(String url) {
+    String out = url;
+    if (out.startsWith(AppStrings.contentDetailsUrlScheme)) {
+      out = out.substring(AppStrings.contentDetailsUrlScheme.length);
+    }
+    if (out.endsWith('/')) {
+      out = out.substring(0, out.length - 1);
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors c = context.colors;
+    final bool sand = TypeThumbnail.usesSandTint(item.type);
+    final String typeLabel = TypeBadge.labelFor(item.type).toUpperCase();
+
+    return Container(
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: AppRadii.largeCardRadius,
+        border: appBorder(c.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Stack(
+              children: <Widget>[
+                Positioned.fill(
+                  child: ColoredBox(
+                    color: sand ? c.thumbnailSandBg : c.thumbnailOliveBg,
+                    child: Center(
+                      child: Icon(
+                        AppIcons.forItemType(item.type),
+                        size: 56,
+                        color: sand ? c.thumbnailSandFg : c.thumbnailOliveFg,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: AppSpacing.sm,
+                  left: AppSpacing.sm,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: c.surface.withValues(alpha: 0.92),
+                      borderRadius: AppRadii.pillRadius,
+                      border: appBorder(c.border.withValues(alpha: 0.8)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Icon(
+                          AppIcons.forItemType(item.type),
+                          size: 14,
+                          color: c.primary,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          typeLabel,
+                          maxLines: 1,
+                          style: context.text.overlineBadge.copyWith(
+                            color: c.textPrimary,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        item.source ?? AppStrings.contentDetailsValueDash,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.meta.copyWith(
+                          color: c.textSecondary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: c.primary,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${AppStrings.contentDetailsSavedPrefix} '
+                      '${item.savedAtLabel}',
+                      maxLines: 1,
+                      style: context.text.meta.copyWith(
+                        color: c.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  item.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.detailHeadline.copyWith(
+                    color: c.textPrimary,
+                    height: 1.3,
+                  ),
+                ),
+                if (item.url != null) ...<Widget>[
+                  const SizedBox(height: AppSpacing.sm),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: c.surfaceAlt,
+                      borderRadius: AppRadii.chipRadius,
+                      border: appBorder(c.border),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Icon(Icons.link, size: 15, color: c.primary),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            _displayUrl(item.url!),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.chip.copyWith(
+                              color: c.primary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Icon(
+                          Icons.open_in_new,
+                          size: 13,
+                          color: c.textTertiary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (item.description != null &&
+                    item.description!.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    item.description!,
+                    style: context.text.bodySm.copyWith(
+                      color: c.textSecondary,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
