@@ -362,3 +362,22 @@ from Dark.
   exists in the S04 mockup; cover card description uses the collection's stored
   description.
 - **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.
+
+---
+
+## B2 Commit 6 - `feat(collections): build create collection bottom sheet (S08)`
+
+- **Files**: `lib/features/collections/presentation/create_collection_sheet.dart`,
+  `docs/BUILD_LOG.md`.
+- **Structure** [FROM HTML Light]: `AppBottomSheet` with drag handle, 18px/700
+  title, 12px subtitle, close button; body capped at 65vh; "Collection Name *"
+  field (`surfaceAlt`, 44px, folder icon), "Description (optional)" 2-line field,
+  "Choose Collection Icon" 6-column picker (`AppIcons.collectionPickerKeys`,
+  selected = `primaryContainer` + 2px primary ring + filled icon); text-only
+  "Cancel" (Light) + primary "Create Collection".
+- **Visual-only state**: selected icon key; both actions close the sheet and
+  nothing is saved. Fields start empty; description placeholder from Light.
+- **Deviations**: icon picker buttons are 48px tall (mockup 44px) to keep the
+  48x48 tap-target rule; text-only Cancel chosen over Dark's outlined Cancel
+  (NEEDS DECISION, conflict row 8).
+- **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.
