@@ -457,3 +457,161 @@ from Dark.
   S03 showed no overflow.
 - **Final state**: `flutter analyze` -> No issues found; `flutter test` -> 14/14
   passed.
+---
+
+## Batch 3 - Save (S06), Search (S07), Settings (S09), Subscription (S10)
+
+### Pre-flight findings
+
+- `ui/b2-collections-details` was clean, merged into `main` with `--no-ff`
+  (`8c5c92b` `"merge: B2 collections, details and sheets UI"`), and branch
+  `ui/b3-save-search-settings-pro` was created from `main`.
+- `flutter analyze` (0 issues) and `flutter test` (14/14) passed before any
+  edits.
+- Screen IDs/names match `MOCKUP.md` section 2: S06 Save New Content, S07
+  Search, S09 Settings, S10 Subscription / "Go Pro".
+- `assets/web-pocket.png` is untracked, 1254x1254 RGB PNG, 817 KB (837,017
+  bytes). It shows a rounded yellow bookmark with a smile and a white/pink
+  chain link on a blue shadow: it looks like an app icon/logo, not a mockup
+  screen. It was not committed, moved or deleted.
+- Predictive back: `android/app/src/main/AndroidManifest.xml` already sets
+  `android:enableOnBackInvokedCallback="true"` (from B2 commit 1). New
+  screens are pushed with `MaterialPageRoute`, so the platform back gesture
+  and the system back button pop normally. No manifest change was needed.
+- S09 replaces the Settings tab placeholder; S07 is a pushed route with an
+  INVENTED back arrow (the mockup draws no entry or exit affordance).
+
+### Light/Dark conflicts (B3)
+
+Rule: use the more complete variant as the single structure for both themes,
+take copy from Light when only text differs, and add non-conflicting elements
+from Dark.
+
+| # | Screen | Light | Dark | Decision |
+|---|--------|-------|------|----------|
+| 1 | S06 header / Go Pro | header on page background, Go Pro `primaryContainer` + `primary` icon | header on page background, Go Pro `#2A3320` bg + `#E1B66E` icon | **Light base** via shared `ProChip` tokens (`primaryContainer` / `primary`). `#2A3320` is not in the token table and is not added. |
+| 2 | S06 segmented type selector | selected = `primary` fill + white label | selected = `primaryContainer` fill + `primary` border/label | **Light base**: selected segment = `primary` + `onPrimary` in both themes. |
+| 3 | S06 switch / tag chips | switch on = `primary` track + white thumb; chips `surfaceAlt` | dark switch on = `primaryContainer` track + `primary` thumb; chips `surfaceAlt` | **Shared `AppSwitch`** tokens: on = `primary` track + `onPrimary` thumb; off = `border` track + `surface` thumb. Tags use shared `TagChip`. |
+| 4 | S07 layout & chips | identical structure; selected "All" pill = olive fill | identical structure; selected pill = sage fill, dark label | **Theme tokens only** (`primary` + `onPrimary`). |
+| 5 | S09 header Go Pro | soft chip: `surfaceAlt` bg, `border`, 13px label | same HTML; dark PNG wraps label to two lines | **Single line enforced** with `soft: true` `ProChip` (`maxLines: 1`, `softWrap: false`). Dark wrap is a render bug, not copied. |
+| 6 | S09 subtitles | fuller copy ("Choose how the application looks.") | truncated in dark render ("Choose how the applic...") | **Light copy**, one-line with ellipsis in both themes. |
+| 7 | S09 bottom nav overlap | content ends above nav | nav overlaps the last section in the dark render | **Light behavior**: content has 80px bottom clearance. Dark overlap is a bug, not copied. |
+| 8 | S09 title/subtitle | title 26px/700, subtitle 13px | same | Both themes use `screenTitleBold` + `screenSubtitleLarge` on S09 only. |
+| 9 | S10 page frame | inside a rounded 32px device shell on `#ECEAE2` | nearly full-bleed on `#0D0F0C` | **Deviation**: device shell and page backdrop are presentation-only; the screen is full-bleed like every other screen. |
+| 10 | S10 selected plan card & accents | selected card `surface`; popular pill white text; Continue white text; benefit tiles `primaryContainer/70` | selected card `surfaceAlt`; popular/Continue `#171914` text | **Light base + tokens**: selected card `surface` with 2px `primary` border; pill/Continue use `onPrimary`; benefit tiles use `primaryContainer`. |
+| 11 | S10 hero emblem border | `primary/20` | `primary/30` | Use `primary/20` in both (Light base). |
+
+### NEEDS DECISION (B3)
+
+- **Free vs Pro limits are undefined.** The mockup only says "More Room for
+  Your Library" / "More flexibility"; no numbers exist anywhere. S10 shows
+  exactly the mockup copy; no limits were invented.
+- **Prices are dummy placeholders.** `DummyPricing` uses obviously fake
+  `X.XX` values (replacing the mockup's `[Yearly Price]` / `[Monthly Price]`
+  text) and is marked "DUMMY PRICES" — replace with Google Play Billing at
+  runtime.
+- **S09 footer copy.** The mockup footer says "Digital Content Vault • Build
+  142" while the app is "Web Pocket". Kept the exact mockup copy in
+  `SettingsSnapshot.footerLabel`; likely wants a rename decision.
+- **S06 exit affordance.** The navigation map lists "S06 -> back arrow ->
+  S01", but neither S06 render nor HTML draws a back arrow. Built without a
+  back arrow (system back and the Home tab exit); flagged for a decision.
+- **S07 scope.** `openSearch(scopeCollectionId:)` is accepted but ignored
+  visually: the mockup shows no scope indicator on S07.
+
+### INVENTED items/states (B3)
+
+- **S07 back arrow**: a 48px back button row above the search field (the
+  mockup has no route in or out).
+- **S07 filter accordion expand/collapse**: the HTML `<details>` is closed in
+  the PNG; built as an expandable visual-only reference (tap header or tune
+  icon to open). Selected filter chips inside are visual state only; Clear
+  and Apply are `TODO(logic)` stubs.
+- **S07 clear button**: clears the field text only (visual state); results
+  stay the static designed list.
+- **S06 Note/Custom segments**: switch selection only; the Link form stays.
+- **S06 tag removal**: updates the local chip list (visual state only).
+- **S09 notifications switch**: visual state only; not linked to the theme
+  and not persisted. Theme rows never change `ThemeMode` (stays `system`).
+- **S06/S07/S09/S10 loading**: the shared `FutureBuilder` spinner while dummy
+  JSON loads (same as B1/B2; not designed).
+
+### B3 Commit 1 - `fce2d9f` `feat(nav): add routes for save, search and subscription`
+
+- **Files**: `lib/app/navigation/app_navigator.dart`,
+  `lib/features/save/presentation/save_content_screen.dart` (stub),
+  `lib/features/search/presentation/search_screen.dart` (stub),
+  `lib/features/pro/presentation/subscription_screen.dart` (stub).
+- **Decisions**: added `openSaveContent(context, {preselectedCollectionId,
+  tabIndex})`, `openSearch(context, {scopeCollectionId, tabIndex})` and
+  `openSubscription(context)` as `MaterialPageRoute` pushes; optional
+  `tabIndex` follows the existing `openCollection`/`openItem` pattern so
+  pushed screens can switch shell tabs. Stub screens were added so the
+  routes compile before their screen commits.
+- **Verified**: analyze clean, tests 14/14, release APK installed on Pixel 6
+  Pro emulator, light and dark.
+
+### B3 Commit 2 - `bc39d31` `feat(data): add dummy data for search, settings and pricing`
+
+- **Files**: `lib/data/dummy/dummy_search.dart`,
+  `lib/data/dummy/settings_snapshot.dart`, `lib/data/dummy/dummy_pricing.dart`.
+- **Data**: `DummySearch` holds initial query `design`, recent searches,
+  suggested tag ids/types and result ids (`item-01`, `item-12`..`item-16`
+  from `items.json`); `SettingsSnapshot.dummy` holds the mockup's static
+  storage/version/footer strings; `DummyPricing` holds plan ids and fake
+  `X.XX` prices with the required "DUMMY PRICES" header comment. No counts
+  are stored; collection/item counts stay derived.
+- **Verified**: analyze clean, tests 14/14, release APK installed and run in
+  light and dark.
+
+### B3 Commit 3 - `722ee82` `feat(ui): add shared widgets for forms, settings and plan cards`
+
+- **Files**: `lib/core/constants/app_icons.dart`,
+  `lib/core/constants/app_strings.dart`, `lib/core/theme/app_typography.dart`,
+  `lib/core/theme/app_spacing.dart`, `lib/core/widgets/app_switch.dart`,
+  `lib/core/widgets/app_text_field.dart`, `lib/core/widgets/pro_chip.dart`,
+  `lib/core/widgets/app_back_header.dart`,
+  `lib/core/widgets/screen_header.dart`,
+  `lib/core/widgets/filter_chip_bar.dart`, `lib/core/widgets/type_badge.dart`.
+- **Decisions**: new icons mapped in `AppIcons` only (`folder_managed` ->
+  `Icons.folder_special`, `hard_drive` -> `Icons.sd_storage_outlined`);
+  added type/spacing tokens for all new sizes; `ProChip(soft: true)` for S09;
+  `AppBackHeader(showBack: false)` for S06; `ScreenHeader` bold/large
+  subtitle/soft chip flags for S09; `FilterChipBar` pill + check variant for
+  S07; `TypeBadge.shortLabelFor` for S07's singular "Image"; `AppSwitch` and
+  `AppTextField` as shared token-driven primitives.
+- **Verified**: analyze clean (after fixing two icon names), tests 14/14,
+  release APK installed and run in light and dark.
+
+### B3 Commit 4 - `feat(save): build save new content screen UI (S06)`
+
+- **Files**: `lib/features/save/presentation/save_content_screen.dart`,
+  `lib/features/save/presentation/widgets/save_type_selector.dart`,
+  `save_link_card.dart`, `save_content_type_section.dart`,
+  `save_details_section.dart`, `save_collection_section.dart`,
+  `save_options_card.dart`, `docs/BUILD_LOG.md`.
+- **Structure** [FROM HTML Light]: header (20/700 "Save Content", 12px
+  subtitle, Go Pro, page background, no back arrow); "WHAT WOULD YOU LIKE TO
+  SAVE?" + 3-segment Link/Note/Custom selector; "Add a Link" card
+  (`surface`, 16 radius, 16 padding) with URL field (`surfaceAlt`, 50px) and
+  Paste button, "Paste from Clipboard" + helper; Content Type select row
+  (`Automatic` + "Article / Guide" badge + caption); Additional Details
+  (TITLE input 48px, DESCRIPTION 2-line textarea); Save To Collection row
+  (52px, 32px `primaryContainer` folder tile, derived "N items saved",
+  `unfold_more`) + "+ Create Collection" opening S08; Additional Options card
+  (favorite switch ON, Tags chips `#Design` `#Tokens` + "Add Tag"); Save to
+  Library button (52px, `bookmark`); bottom nav with Home active. The form
+  starts populated with the mockup's values.
+- **States**: Link form populated; favorite ON; selected segment, switch and
+  removed tags are visual state only. "Save to Library" pops. All other taps
+  are `TODO(logic)`; "Create Collection" opens S08.
+- **Deviations**: segment buttons are 48px (mockup 40px) for the 48dp tap
+  target; Save button uses the shared 14/500 button label (mockup 15/700);
+  "items saved" count is derived (`3 items saved`, mockup says 14); subtitle
+  uses the shared 11px meta style (mockup 12px); tag chips use the shared
+  `TagChip` (12px mockup); header has no back arrow (see NEEDS DECISION).
+- **Keyboard**: `resizeToAvoidBottomInset` + scrollable body +
+  `keyboardDismissBehavior.onDrag`.
+- **Verified**: analyze clean, tests 14/14, release APK installed; S06
+  viewed on Pixel 6 Pro emulator in light and dark (top and bottom of the
+  scroll, derived count, tags, switch).
