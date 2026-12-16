@@ -288,3 +288,48 @@ from Dark.
 - **Verified**: `flutter analyze` clean, `flutter test` 4/4, verified on Pixel 6
   Pro emulator in light and dark modes (Home shows derived `12 items` on
   Reading List).
+
+---
+
+## B2 Commit 3 - `3c78314` `feat(ui): add shared widgets for collections, sheets and details`
+
+- **Files**: `lib/core/constants/app_icons.dart`,
+  `lib/core/constants/app_strings.dart`, `lib/core/theme/app_spacing.dart`,
+  `lib/core/theme/app_typography.dart`, `lib/core/widgets/app_back_header.dart`,
+  `lib/core/widgets/app_bottom_sheet.dart`,
+  `lib/core/widgets/collection_card.dart`,
+  `lib/core/widgets/collection_picker_row.dart`,
+  `lib/core/widgets/empty_state.dart`, `lib/core/widgets/item_action_menu.dart`,
+  `lib/core/widgets/primary_button.dart`,
+  `lib/core/widgets/saved_content_tile.dart`,
+  `lib/core/widgets/secondary_button.dart`, `lib/core/widgets/tag_chip.dart`,
+  `lib/core/widgets/type_thumbnail.dart`,
+  `lib/core/widgets/view_mode_toggle.dart`.
+- **Decisions**: centralized collection & item-type icon mapping in `AppIcons`;
+  extended `SavedContentTile` and `PrimaryButton` rather than duplicating
+  cards/buttons; built `ItemActionMenu` as an anchored viewport-clamped
+  popover dialog with 48dp minimum tap rows and `"ITEM OPTIONS"` header from
+  Light S04.
+- **Verified**: `flutter analyze` clean, `flutter test` 4/4, debug APK built and
+  installed on Pixel 6 Pro emulator.
+
+---
+
+## B2 Commit 4 - `feat(collections): build collections screen UI (S03)`
+
+- **Files**: `lib/features/collections/presentation/collections_screen.dart`,
+  `lib/features/collections/presentation/widgets/collection_grid_card.dart`,
+  `lib/features/collections/presentation/widgets/collection_stats_strip.dart`,
+  `lib/features/collections/presentation/widgets/collections_section_controls.dart`,
+  `lib/app/app_shell.dart`, `docs/BUILD_LOG.md`.
+- **Structure**: merged Light+Dark layout (conflict rows 1-4): header + search +
+  derived stats strip ("COLLECTIONS / N Folders", "SAVED ITEMS / N Items") +
+  "My Collections" with Dark count pill + Light sort dropdown + view toggle +
+  full-width "Create Collection" button; 2-column grid of collection cards
+  (96px cover from up to 2 preview item type tiles, derived count pill,
+  1-line description, divider, `schedule` relative time) with working grid/list
+  switch; list mode reuses the B1 compact `CollectionCard`.
+- **Deviations**: cover art is drawn from the first two items' type tiles (no
+  exported photos, offline-first); "+ New" pill from Dark omitted (NEEDS
+  DECISION, see conflict row 1); selected nav pill from 4.1 not added.
+- **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.

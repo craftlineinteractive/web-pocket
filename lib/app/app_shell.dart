@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_strings.dart';
 import '../core/widgets/app_bottom_nav.dart';
+import '../features/collections/presentation/collections_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/library/presentation/saved_screen.dart';
 import '../features/placeholders/tab_placeholder_screen.dart';
@@ -44,7 +45,7 @@ class _AppShellState extends State<AppShell> {
             children: <Widget>[
               HomeScreen(tabIndex: _tabIndex),
               SavedScreen(tabIndex: _tabIndex),
-              const TabPlaceholderScreen(title: AppStrings.navCollections),
+              CollectionsScreen(tabIndex: _tabIndex),
               const TabPlaceholderScreen(title: AppStrings.navSettings),
             ],
           ),
