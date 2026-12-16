@@ -327,6 +327,14 @@ class AppTypography {
         letterSpacing: 0.3,
       );
 
+  /// 15px / 500 - S07 editable search input text.
+  TextStyle get searchInput => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 15,
+        height: 1.3,
+        fontWeight: FontWeight.w500,
+      );
+
   /// 12px / 600 with tracking - S10 section captions (`tracking-wider`).
   TextStyle get sectionCaptionSm => const TextStyle(
         fontFamily: fontFamily,

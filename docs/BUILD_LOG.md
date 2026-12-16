@@ -615,3 +615,39 @@ from Dark.
 - **Verified**: analyze clean, tests 14/14, release APK installed; S06
   viewed on Pixel 6 Pro emulator in light and dark (top and bottom of the
   scroll, derived count, tags, switch).
+### B3 Commit 5 - `feat(search): build search screen UI (S07)`
+
+- **Files**: `lib/features/search/presentation/search_screen.dart`,
+  `lib/features/search/presentation/widgets/search_input_field.dart`,
+  `search_result_tile.dart`, `search_filter_accordion.dart`,
+  `lib/core/theme/app_typography.dart` (`searchInput` 15/500 token),
+  `docs/BUILD_LOG.md`.
+- **Structure** [FROM HTML Light]: INVENTED back arrow row; 48px search field
+  (`surface`, 12 radius, leading `search` 22px, editable text with initial
+  "design", clear `cancel` 18px, 1px 16px divider, tinted `tune` button on a
+  `primaryContainer` 8px square); pill chip row from the shared
+  `FilterChipBar` (pill, no icons, `check` on selected, edge-to-edge scroll
+  with 20px left inset) with 8 chips; six 12-radius result cards (40px
+  `surfaceAlt` tile, 22px type icon, 14/600 title, 10px uppercase
+  `primaryContainer` badge, 12px source) using the static
+  `DummySearch.resultItemIds` (`item-01`, `item-12`..`item-16`); divider and
+  "Filter Interaction Reference" accordion card (CONTENT TYPE, DATE SAVED,
+  COLLECTION chips; Clear/Apply) — the accordion content comes from the HTML
+  `<details>`.
+- **States**: active query "design" with six results and the accordion. The
+  accordion is INVENTED as an expandable visual state (closed in the PNG).
+  Chips in the header and inside the accordion hold visual selection only.
+  Clear clears the field text only; results do not change. Tapping a result
+  opens S05 (real). Clear/Apply are `TODO(logic)`.
+- **Scope**: `scopeCollectionId` is accepted but not rendered (no scope
+  indicator in the mockup).
+- **Deviations**: result 1 uses the existing dummy title "Minimal Workspace
+  Inspiration" (mockup says "Minimal Workspace Design Inspiration"); result
+  icons use the centralized `AppIcons.forItemType` approximations; search
+  field icon buttons are 40-44px inside the 48px field (mockup ~28-36px) for
+  tap targets; compact accordion chips and Clear/Apply keep the mockup's
+  compact height (below 48dp) so the card does not wrap differently; pill
+  chips are 32px (mockup ~30px).
+- **Verified**: analyze clean, tests 14/14, release APK installed; S07 viewed
+  on Pixel 6 Pro emulator in light and dark, collapsed and expanded
+  accordion; result tap opened S05.
