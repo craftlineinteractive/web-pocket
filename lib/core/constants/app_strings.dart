@@ -95,6 +95,10 @@ abstract final class AppStrings {
   static const String collectionDetailsOptionsTooltip = 'Collection options';
   static const String collectionDetailsNotFound = 'Collection not found';
   static const String backTooltip = 'Go back';
+  static const String metaSeparator = ' • ';
+  static const String contentDetailsSavedPrefix = 'Saved';
+  static const String contentDetailsValueDash = '-';
+  static const String contentDetailsUrlScheme = 'https://';
 
   // Item action menu (MOCKUP.md 4.16)
   static const String itemOptionsHeader = 'ITEM OPTIONS';

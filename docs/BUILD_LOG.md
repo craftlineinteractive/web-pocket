@@ -333,3 +333,32 @@ from Dark.
   exported photos, offline-first); "+ New" pill from Dark omitted (NEEDS
   DECISION, see conflict row 1); selected nav pill from 4.1 not added.
 - **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.
+
+---
+
+## B2 Commit 5 - `feat(collections): build collection details screen UI (S04)`
+
+- **Files**: `lib/features/collections/presentation/collection_details_screen.dart`,
+  `lib/features/collections/presentation/widgets/collection_cover_card.dart`,
+  `lib/features/collections/presentation/widgets/collection_items_toolbar.dart`,
+  `lib/core/constants/app_strings.dart`, `lib/core/theme/app_typography.dart`,
+  `docs/BUILD_LOG.md`.
+- **Structure** [FROM HTML]: `AppBackHeader` (20px/700 title, `"N saved items"`
+  derived subtitle, Go Pro) on `surface`; cover card (44px `primaryContainer`
+  icon tile, 18px/600 name, derived `"N items • Updated recently"`, `more_vert`,
+  description, divider, `"Add Content"` + `"Share"`); 12px-radius search field;
+  shared `FilterChipBar`; toolbar `"Collection Items"` + derived pill,
+  `"Recently Saved"`, grid/list toggle; 48px item rows with `TypeBadge` above
+  title and `"Source • Time"` (Light layout) opening the anchored
+  `ItemActionMenu` (`ITEM OPTIONS`) and highlighting the active row; bottom nav
+  with Collections active.
+- **Empty state**: `Flutter Notes` (0 items) shows the designed `EmptyState`
+  (`folder_off`, `"Your collection is empty"`, `"Add Content"`). The mockup's
+  collapsible "Empty State Reference Preview" wrapper is a design reference and
+  is not built.
+- **Deviations**: `AppSearchField` / `FilterChipBar` / `PrimaryButton` /
+  `SecondaryButton` reuse their shared label sizes (12px mockup buttons render
+  at 14px); grid toggle updates the selected state only because no grid layout
+  exists in the S04 mockup; cover card description uses the collection's stored
+  description.
+- **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.

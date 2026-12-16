@@ -219,6 +219,14 @@ class AppTypography {
         fontWeight: FontWeight.w700,
       );
 
+  /// 13px / 600 - form field label (S08 Create Collection).
+  TextStyle get fieldLabel => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 13,
+        height: 1.25,
+        fontWeight: FontWeight.w600,
+      );
+
   /// 11px / 600 - uppercase stat or section captions (S03, S05, ItemActionMenu).
   TextStyle get uppercaseLabel => const TextStyle(
         fontFamily: fontFamily,
