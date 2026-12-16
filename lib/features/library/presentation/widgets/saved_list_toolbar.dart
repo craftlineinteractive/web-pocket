@@ -87,7 +87,7 @@ class SavedListToolbar extends StatelessWidget {
         ),
         IconButton(
           onPressed: onViewModeTap,
-          tooltip: AppStrings.savedSortLabel,
+          tooltip: AppStrings.collectionsListViewTooltip,
           iconSize: 20,
           icon: Icon(Icons.view_list, color: c.primary),
         ),

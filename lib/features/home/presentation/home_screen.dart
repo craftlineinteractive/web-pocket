@@ -1,16 +1,20 @@
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/navigation/app_navigator.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../core/widgets/collection_card.dart';
 import '../../../core/widgets/filter_chip_bar.dart';
+import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/saved_content_tile.dart';
 import '../../../core/widgets/screen_header.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../data/dummy/library_loader.dart';
 import '../../../data/dummy/library_snapshot.dart';
+import '../../../data/models/collection.dart';
+import '../../../data/models/saved_item.dart';
 import 'widgets/home_save_card.dart';
 
 /// S01 - Home ("Your Library").
@@ -51,6 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
             data: data,
             selectedFilter: _selectedFilter,
             onFilterSelected: _onFilterSelected,
+            tabIndex: widget.tabIndex,
           );
         },
       ),
@@ -63,11 +68,13 @@ class _HomeBody extends StatelessWidget {
     required this.data,
     required this.selectedFilter,
     required this.onFilterSelected,
+    this.tabIndex,
   });
 
   final LibrarySnapshot data;
   final int selectedFilter;
   final ValueChanged<int> onFilterSelected;
+  final ValueNotifier<int>? tabIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -110,8 +117,11 @@ class _HomeBody extends StatelessWidget {
               SectionHeader(
                 title: AppStrings.homeRecentlySaved,
                 actionLabel: AppStrings.seeAll,
-                // TODO(logic): switch to the Saved tab (S02).
-                onActionTap: () {},
+                onActionTap: () => AppNavigator.switchTab(
+                  context,
+                  tabIndex,
+                  AppNavigator.savedTab,
+                ),
               ),
             ]),
           ),
@@ -128,13 +138,19 @@ class _HomeBody extends StatelessWidget {
             separatorBuilder: (_, _) =>
                 const SizedBox(height: AppSpacing.listGap),
             itemBuilder: (BuildContext context, int index) {
-              final item = data.previewItems()[index];
+              final SavedItem item = data.previewItems()[index];
               return SavedContentTile(
                 item: item,
-                // TODO(logic): open Content Details (S05) for this item.
-                onTap: () {},
-                // TODO(logic): open the item action menu.
-                onMoreTap: () {},
+                onTap: () => AppNavigator.openItem(
+                  context,
+                  item.id,
+                  tabIndex: tabIndex,
+                ),
+                onMorePressed: (BuildContext anchor) =>
+                    ItemActionMenu.show(
+                  anchor,
+                  showRemoveFromCollection: false,
+                ),
               );
             },
           ),
@@ -151,8 +167,11 @@ class _HomeBody extends StatelessWidget {
               SectionHeader(
                 title: AppStrings.homeMyCollections,
                 actionLabel: AppStrings.seeAll,
-                // TODO(logic): switch to the Collections tab (S03).
-                onActionTap: () {},
+                onActionTap: () => AppNavigator.switchTab(
+                  context,
+                  tabIndex,
+                  AppNavigator.collectionsTab,
+                ),
               ),
             ]),
           ),
@@ -169,11 +188,14 @@ class _HomeBody extends StatelessWidget {
               final List<Widget> cards = data
                   .previewCollections()
                   .map(
-                    (collection) => CollectionCard(
+                    (Collection collection) => CollectionCard(
                       collection: collection,
                       itemCount: data.countInCollection(collection.id),
-                      // TODO(logic): open Collection Details (S04).
-                      onTap: () {},
+                      onTap: () => AppNavigator.openCollection(
+                        context,
+                        collection.id,
+                        tabIndex: tabIndex,
+                      ),
                     ),
                   )
                   .toList();

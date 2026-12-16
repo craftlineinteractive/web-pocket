@@ -406,3 +406,25 @@ from Dark.
 - **Deviations**: hero image is drawn locally (no network image, airplane-mode
   safe); header title uses `headlineSm` (18px/600) for both themes.
 - **Verified**: `flutter analyze` clean, `flutter test` 4/4 passed.
+
+---
+
+## B2 Commit 8 - `feat(nav): wire S01/S02/S03 to S04, S05 and S08`
+
+- **Files**: `lib/app/navigation/app_navigator.dart`,
+  `lib/features/home/presentation/home_screen.dart`,
+  `lib/features/library/presentation/saved_screen.dart`,
+  `lib/features/library/presentation/widgets/saved_list_toolbar.dart`,
+  `docs/BUILD_LOG.md`.
+- **Real transitions**: `AppNavigator.openCollection` -> S04,
+  `openItem` -> S05, `showCreateCollectionSheet` -> S08 modal sheet,
+  `switchTab` -> pop to shell + select tab. Wired S01 (item row -> S05,
+  collection card -> S04, both "See All" buttons -> Saved/Collections tabs,
+  row `more_vert` -> `ItemActionMenu`), S02 (row -> S05, row `more_vert` ->
+  `ItemActionMenu`), S03 (collection cards -> S04, "Create Collection" -> S08).
+- **Still TODO(logic)**: Go Pro (S10), search (S07), filter button, sort
+  menus, Home "Save New Content" (S06), S02 view-mode switch, S03 collection
+  `more_vert`, S04 cover `more_vert` / "Add Content" / "Share".
+- **Copy fix**: S02 view-toggle tooltip said "Recently Saved"; now uses
+  `collectionsListViewTooltip` ("List view").
+- **Verified**: `flutter analyze` clean, `flutter test` 14/14 passed.

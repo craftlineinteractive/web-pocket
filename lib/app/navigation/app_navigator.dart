@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_strings.dart';
-import '../../features/placeholders/tab_placeholder_screen.dart';
+import '../../features/collections/presentation/collection_details_screen.dart';
+import '../../features/collections/presentation/create_collection_sheet.dart';
+import '../../features/library/presentation/content_details_screen.dart';
 
 /// Centralized imperative navigation helpers for the UI-only phase.
 ///
@@ -20,11 +21,12 @@ abstract final class AppNavigator {
     String collectionId, {
     ValueNotifier<int>? tabIndex,
   }) {
-    // TODO(b2-s04): replace placeholder with CollectionDetailsScreen.
     return Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            const TabPlaceholderScreen(title: AppStrings.navCollections),
+        builder: (_) => CollectionDetailsScreen(
+          collectionId: collectionId,
+          tabIndex: tabIndex,
+        ),
       ),
     );
   }
@@ -35,22 +37,23 @@ abstract final class AppNavigator {
     String itemId, {
     ValueNotifier<int>? tabIndex,
   }) {
-    // TODO(b2-s05): replace placeholder with ContentDetailsScreen.
     return Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) => const TabPlaceholderScreen(title: AppStrings.appTitle),
+        builder: (_) => ContentDetailsScreen(
+          itemId: itemId,
+          tabIndex: tabIndex,
+        ),
       ),
     );
   }
 
   /// Shows S08 Create Collection as a modal bottom sheet.
   static Future<void> showCreateCollectionSheet(BuildContext context) {
-    // TODO(b2-s08): replace placeholder with CreateCollectionSheet.
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (BuildContext sheetContext) => const SizedBox(height: 160),
+      builder: (_) => const CreateCollectionSheet(),
     );
   }
 

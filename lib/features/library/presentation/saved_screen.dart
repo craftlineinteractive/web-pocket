@@ -1,15 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/navigation/app_navigator.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../core/widgets/filter_chip_bar.dart';
+import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/saved_content_tile.dart';
 import '../../../core/widgets/screen_header.dart';
 import '../../../data/dummy/library_loader.dart';
 import '../../../data/dummy/library_snapshot.dart';
+import '../../../data/models/saved_item.dart';
 import 'widgets/saved_list_toolbar.dart';
 
 /// S02 - Saved ("Everything you've collected.").
@@ -44,6 +47,7 @@ class _SavedScreenState extends State<SavedScreen> {
           return _SavedBody(
             data: data,
             selectedFilter: _selectedFilter,
+            tabIndex: widget.tabIndex,
             onFilterSelected: (int index) {
               setState(() => _selectedFilter = index);
             },
@@ -59,11 +63,13 @@ class _SavedBody extends StatelessWidget {
     required this.data,
     required this.selectedFilter,
     required this.onFilterSelected,
+    this.tabIndex,
   });
 
   final LibrarySnapshot data;
   final int selectedFilter;
   final ValueChanged<int> onFilterSelected;
+  final ValueNotifier<int>? tabIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -137,12 +143,19 @@ class _SavedBody extends StatelessWidget {
               separatorBuilder: (_, _) =>
                   const SizedBox(height: AppSpacing.listGap),
               itemBuilder: (BuildContext context, int index) {
+                final SavedItem item = data.items[index];
                 return SavedContentTile(
-                  item: data.items[index],
-                  // TODO(logic): open Content Details (S05) for this item.
-                  onTap: () {},
-                  // TODO(logic): open the item action menu.
-                  onMoreTap: () {},
+                  item: item,
+                  onTap: () => AppNavigator.openItem(
+                    context,
+                    item.id,
+                    tabIndex: tabIndex,
+                  ),
+                  onMorePressed: (BuildContext anchor) =>
+                      ItemActionMenu.show(
+                    anchor,
+                    showRemoveFromCollection: item.collectionId != null,
+                  ),
                 );
               },
             ),
