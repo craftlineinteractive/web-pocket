@@ -651,3 +651,34 @@ from Dark.
 - **Verified**: analyze clean, tests 14/14, release APK installed; S07 viewed
   on Pixel 6 Pro emulator in light and dark, collapsed and expanded
   accordion; result tap opened S05.
+### B3 Commit 6 - `feat(settings): build settings screen UI (S09)`
+
+- **Files**: `lib/features/settings/presentation/settings_screen.dart`,
+  `lib/features/settings/presentation/widgets/settings_tile.dart`,
+  `lib/features/settings/presentation/widgets/settings_section.dart`,
+  `lib/app/app_shell.dart`, `test/widget_test.dart` (tab-switch assertion
+  updated from "Coming soon" to "Customize your experience."),
+  deleted `lib/features/placeholders/tab_placeholder_screen.dart` (no other
+  references), `docs/BUILD_LOG.md`.
+- **Structure** [FROM HTML Light]: 26/700 "Settings" + 13px "Customize your
+  experience." + soft `surfaceAlt` Go Pro chip (single-line; opens S10);
+  sections APPEARANCE (Theme with "System Default", App Appearance), DATA &
+  STORAGE (Backup & Restore, Import Content, Export Content, Storage
+  Management "38.4 MB", Clear Cache "14.2 MB"), PRIVACY & SECURITY (Privacy,
+  Permissions, Data Management), NOTIFICATIONS (Notifications + switch ON),
+  SUPPORT & INFORMATION (Help & Support, Send Feedback, Rate This App, About
+  "Version 1.0.0"); centered footer "Digital Content Vault • Build 142" from
+  `SettingsSnapshot.dummy`. Grouped 16px-radius `surface` cards with hairline
+  dividers, 36px `surfaceAlt` icon tiles, 14/600 titles, 12px truncated
+  subtitles, trailing values and `chevron_right`.
+- **Visual state**: notification switch only. Theme rows are `TODO(logic)`
+  and never touch `ThemeMode.system`.
+- **Deviations**: icon approximations via `AppIcons` (`mop` ->
+  `Icons.cleaning_services_outlined`, `hard_drive` ->
+  `Icons.sd_storage_outlined`, `database` -> `Icons.storage_outlined`,
+  `drive_file_move` -> `Icons.drive_file_move`, `support_agent`/`chat`/
+  `star`/`info` outlined approximations); some long subtitles ellipsize at
+  411dp (same as the dark render; copy stays the full Light copy).
+- **Verified**: analyze clean, tests 14/14, release APK installed; Settings
+  tab viewed on Pixel 6 Pro emulator in light and dark (top and bottom
+  sections, switch visual state, footer, single-line Go Pro chip).

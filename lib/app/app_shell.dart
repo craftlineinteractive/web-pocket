@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/constants/app_strings.dart';
 import '../core/widgets/app_bottom_nav.dart';
 import '../features/collections/presentation/collections_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/library/presentation/saved_screen.dart';
-import '../features/placeholders/tab_placeholder_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
 
 /// App shell: four tabs kept alive in an [IndexedStack] with the fixed bottom
 /// navigation bar. Tab state (selected chip, scroll offset) survives switching.
@@ -46,7 +45,7 @@ class _AppShellState extends State<AppShell> {
               HomeScreen(tabIndex: _tabIndex),
               SavedScreen(tabIndex: _tabIndex),
               CollectionsScreen(tabIndex: _tabIndex),
-              const TabPlaceholderScreen(title: AppStrings.navSettings),
+              SettingsScreen(tabIndex: _tabIndex),
             ],
           ),
           bottomNavigationBar: AppBottomNav(

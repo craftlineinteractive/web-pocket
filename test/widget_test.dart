@@ -103,7 +103,7 @@ void main() {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Coming soon'), findsOneWidget);
+    expect(find.text('Customize your experience.'), findsOneWidget);
     // IndexedStack keeps Home mounted while Settings is shown.
     expect(find.text('Your Library', skipOffstage: false), findsOneWidget);
   });
