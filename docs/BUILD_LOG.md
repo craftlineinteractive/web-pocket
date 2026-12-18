@@ -979,3 +979,45 @@ from Dark.
   - 360dp scale 1.0: single-line. S03 title truncates to "My Coll…" and
     S04 to "Collect…" because sort + toggle + copy do not fit 320dp.
     Deviation logged: the mockup does not show truncated toolbar titles.
+### B4 Commit 8 - `feat(theme): add palette candidates and preview harness`
+
+- **Files**: `lib/core/theme/palettes/app_palette.dart`,
+  `lib/core/theme/palettes/candidate_a_colors.dart`,
+  `lib/core/theme/palettes/candidate_b_colors.dart`,
+  `lib/core/theme/palettes/candidate_c_colors.dart`,
+  `lib/core/theme/app_colors.dart`, `lib/core/theme/app_theme.dart`,
+  `lib/core/widgets/type_badge.dart`,
+  `docs/restyle_previews/contrast_check.py`,
+  `docs/restyle_previews/contrast_report.txt`,
+  `docs/restyle_previews/CONTACT_SHEET.md`,
+  `docs/restyle_previews/candidate_a|b|c/` (30 PNGs), `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `AppColors` now carries 14 per-type badge colors (7 item types, bg+fg)
+    for light and dark; current palette values are a 1:1 visual match to the
+    previous two-tint badge logic in structure, but each type now has its own
+    pair. `TypeBadge` switched from `olive/sand` to the per-type tokens.
+  - `AppPalette.active` is the single selector constant. Default is
+    `AppPaletteId.current` (olive/sand). `AppTheme.light/dark` read
+    `AppPalette.light()/dark()`. Preview-only override:
+    `--dart-define=APP_PALETTE=candidate_a|b|c`; not used at runtime by
+    default.
+  - Three complete light+dark candidates built with `copyWith` on the
+    existing token names: A indigo/violet, B iOS-style blue, C warm
+    coral/terracotta. Neutrals are non-green; dark themes use near-black
+    backgrounds with lighter elevated surfaces; seven type badge pairs per
+    theme.
+  - `contrast_check.py` parses the Dart sources (current + 3 candidates) and
+    prints WCAG ratios to `contrast_report.txt`. All candidate pairs pass
+    (4.5:1 small text). The CURRENT light palette has two pre-existing
+    failures: secondary text on background 4.26, chip text on chip bg 4.04.
+    Current colors were NOT changed (default stays pixel-stable; listed under
+    risks).
+- **Preview captures**: `candidate_a/`, `candidate_b/`, `candidate_c/` each
+  10 PNGs (S01, S03, S05, S06, S10 x light/dark) at 1440x3120 @ 560 dpi,
+  release APK built with the dart-define, same emulator. Inspected: A S01
+  light, S03 dark, S06 light; B S01 light, S10 dark; C S01 light, S05 dark.
+  `CONTACT_SHEET.md` lists every image with a one-line description.
+- **Verification**: `flutter analyze` clean, `flutter test` pass before
+  candidate builds; each candidate release APK installed and captured. The
+  app's default build (`AppPalette.active = current`) is unchanged from
+  commit 7.

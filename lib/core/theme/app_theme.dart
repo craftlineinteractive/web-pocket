@@ -1,3 +1,4 @@
+import 'palettes/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,8 +11,8 @@ import 'app_typography.dart';
 /// Nothing in this file invents a value: colors come from [AppColors], text from
 /// [AppTypography], spacing/radii from [AppSpacing] and [AppRadii].
 abstract final class AppTheme {
-  static ThemeData get light => _build(Brightness.light, AppColors.light);
-  static ThemeData get dark => _build(Brightness.dark, AppColors.dark);
+  static ThemeData get light => _build(Brightness.light, AppPalette.light());
+  static ThemeData get dark => _build(Brightness.dark, AppPalette.dark());
 
   static ThemeData _build(Brightness brightness, AppColors c) {
     final ColorScheme scheme = ColorScheme(
@@ -46,25 +47,26 @@ abstract final class AppTheme {
     );
 
     const AppTypography t = AppTypography();
-    final TextTheme textTheme = TextTheme(
-      displayLarge: t.displayLg,
-      headlineLarge: t.headlineLg,
-      headlineMedium: t.headlineMd,
-      headlineSmall: t.headlineSm,
-      titleLarge: t.headlineMd,
-      titleMedium: t.sectionTitle,
-      titleSmall: t.itemTitle,
-      bodyLarge: t.bodyLg,
-      bodyMedium: t.bodyMd,
-      bodySmall: t.bodySm,
-      labelLarge: t.labelLg,
-      labelMedium: t.labelSm,
-      labelSmall: t.badge,
-    ).apply(
-      bodyColor: c.textPrimary,
-      displayColor: c.textPrimary,
-      fontFamily: AppTypography.fontFamily,
-    );
+    final TextTheme textTheme =
+        TextTheme(
+          displayLarge: t.displayLg,
+          headlineLarge: t.headlineLg,
+          headlineMedium: t.headlineMd,
+          headlineSmall: t.headlineSm,
+          titleLarge: t.headlineMd,
+          titleMedium: t.sectionTitle,
+          titleSmall: t.itemTitle,
+          bodyLarge: t.bodyLg,
+          bodyMedium: t.bodyMd,
+          bodySmall: t.bodySm,
+          labelLarge: t.labelLg,
+          labelMedium: t.labelSm,
+          labelSmall: t.badge,
+        ).apply(
+          bodyColor: c.textPrimary,
+          displayColor: c.textPrimary,
+          fontFamily: AppTypography.fontFamily,
+        );
 
     return ThemeData(
       useMaterial3: true,
@@ -116,8 +118,10 @@ abstract final class AppTheme {
         filled: true,
         fillColor: c.surfaceAlt,
         isDense: true,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
+        ),
         hintStyle: t.searchHint.copyWith(color: c.textTertiary),
         border: const OutlineInputBorder(
           borderRadius: AppRadii.inputRadius,
@@ -207,9 +211,7 @@ abstract final class AppTheme {
         backgroundColor: c.surface,
         surfaceTintColor: Colors.transparent,
         modalBackgroundColor: c.surface,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadii.sheetRadius,
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheetRadius),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: c.primary),
     );

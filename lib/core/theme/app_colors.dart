@@ -32,6 +32,20 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.thumbnailOliveFg,
     required this.thumbnailSandBg,
     required this.thumbnailSandFg,
+    required this.typeWebsiteBg,
+    required this.typeWebsiteFg,
+    required this.typeSocialBg,
+    required this.typeSocialFg,
+    required this.typeVideoBg,
+    required this.typeVideoFg,
+    required this.typeImageBg,
+    required this.typeImageFg,
+    required this.typeArticleBg,
+    required this.typeArticleFg,
+    required this.typeNoteBg,
+    required this.typeNoteFg,
+    required this.typeCustomBg,
+    required this.typeCustomFg,
   });
 
   final Color primary;
@@ -59,6 +73,22 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color thumbnailSandBg;
   final Color thumbnailSandFg;
 
+  /// Per-type badge colors (7 item types, distinguishable in both themes).
+  final Color typeWebsiteBg;
+  final Color typeWebsiteFg;
+  final Color typeSocialBg;
+  final Color typeSocialFg;
+  final Color typeVideoBg;
+  final Color typeVideoFg;
+  final Color typeImageBg;
+  final Color typeImageFg;
+  final Color typeArticleBg;
+  final Color typeArticleFg;
+  final Color typeNoteBg;
+  final Color typeNoteFg;
+  final Color typeCustomBg;
+  final Color typeCustomFg;
+
   static const AppColors light = AppColors(
     primary: Color(0xFF687747),
     primaryHover: Color(0xFF5B693E),
@@ -82,6 +112,20 @@ class AppColors extends ThemeExtension<AppColors> {
     thumbnailOliveFg: Color(0xFF687747),
     thumbnailSandBg: Color(0xFFF0EFE7),
     thumbnailSandFg: Color(0xFF9A7659),
+    typeWebsiteBg: Color(0xFFE8ECD9),
+    typeWebsiteFg: Color(0xFF4F5B33),
+    typeSocialBg: Color(0xFFDCE9E4),
+    typeSocialFg: Color(0xFF245548),
+    typeVideoBg: Color(0xFFF0EFE7),
+    typeVideoFg: Color(0xFF7A5636),
+    typeImageBg: Color(0xFFF3E6D6),
+    typeImageFg: Color(0xFF7A4A1F),
+    typeArticleBg: Color(0xFFEFEDE2),
+    typeArticleFg: Color(0xFF5F4A32),
+    typeNoteBg: Color(0xFFE6EAD8),
+    typeNoteFg: Color(0xFF44522A),
+    typeCustomBg: Color(0xFFECEBE3),
+    typeCustomFg: Color(0xFF4C4E44),
   );
 
   static const AppColors dark = AppColors(
@@ -107,6 +151,20 @@ class AppColors extends ThemeExtension<AppColors> {
     thumbnailOliveFg: Color(0xFFB7C38C),
     thumbnailSandBg: Color(0xFF292D24),
     thumbnailSandFg: Color(0xFFD0A987),
+    typeWebsiteBg: Color(0xFF3B442D),
+    typeWebsiteFg: Color(0xFFC7D29E),
+    typeSocialBg: Color(0xFF243D35),
+    typeSocialFg: Color(0xFF8FCDB6),
+    typeVideoBg: Color(0xFF3B3A2E),
+    typeVideoFg: Color(0xFFE0B283),
+    typeImageBg: Color(0xFF4A3A28),
+    typeImageFg: Color(0xFFF0C090),
+    typeArticleBg: Color(0xFF3B3829),
+    typeArticleFg: Color(0xFFD6B48F),
+    typeNoteBg: Color(0xFF38422A),
+    typeNoteFg: Color(0xFFC0D08F),
+    typeCustomBg: Color(0xFF343830),
+    typeCustomFg: Color(0xFFB8BCAA),
   );
 
   @override
@@ -133,6 +191,20 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? thumbnailOliveFg,
     Color? thumbnailSandBg,
     Color? thumbnailSandFg,
+    Color? typeWebsiteBg,
+    Color? typeWebsiteFg,
+    Color? typeSocialBg,
+    Color? typeSocialFg,
+    Color? typeVideoBg,
+    Color? typeVideoFg,
+    Color? typeImageBg,
+    Color? typeImageFg,
+    Color? typeArticleBg,
+    Color? typeArticleFg,
+    Color? typeNoteBg,
+    Color? typeNoteFg,
+    Color? typeCustomBg,
+    Color? typeCustomFg,
   }) {
     return AppColors(
       primary: primary ?? this.primary,
@@ -157,6 +229,20 @@ class AppColors extends ThemeExtension<AppColors> {
       thumbnailOliveFg: thumbnailOliveFg ?? this.thumbnailOliveFg,
       thumbnailSandBg: thumbnailSandBg ?? this.thumbnailSandBg,
       thumbnailSandFg: thumbnailSandFg ?? this.thumbnailSandFg,
+      typeWebsiteBg: typeWebsiteBg ?? this.typeWebsiteBg,
+      typeWebsiteFg: typeWebsiteFg ?? this.typeWebsiteFg,
+      typeSocialBg: typeSocialBg ?? this.typeSocialBg,
+      typeSocialFg: typeSocialFg ?? this.typeSocialFg,
+      typeVideoBg: typeVideoBg ?? this.typeVideoBg,
+      typeVideoFg: typeVideoFg ?? this.typeVideoFg,
+      typeImageBg: typeImageBg ?? this.typeImageBg,
+      typeImageFg: typeImageFg ?? this.typeImageFg,
+      typeArticleBg: typeArticleBg ?? this.typeArticleBg,
+      typeArticleFg: typeArticleFg ?? this.typeArticleFg,
+      typeNoteBg: typeNoteBg ?? this.typeNoteBg,
+      typeNoteFg: typeNoteFg ?? this.typeNoteFg,
+      typeCustomBg: typeCustomBg ?? this.typeCustomBg,
+      typeCustomFg: typeCustomFg ?? this.typeCustomFg,
     );
   }
 
@@ -187,6 +273,20 @@ class AppColors extends ThemeExtension<AppColors> {
       thumbnailOliveFg: c(thumbnailOliveFg, other.thumbnailOliveFg),
       thumbnailSandBg: c(thumbnailSandBg, other.thumbnailSandBg),
       thumbnailSandFg: c(thumbnailSandFg, other.thumbnailSandFg),
+      typeWebsiteBg: c(typeWebsiteBg, other.typeWebsiteBg),
+      typeWebsiteFg: c(typeWebsiteFg, other.typeWebsiteFg),
+      typeSocialBg: c(typeSocialBg, other.typeSocialBg),
+      typeSocialFg: c(typeSocialFg, other.typeSocialFg),
+      typeVideoBg: c(typeVideoBg, other.typeVideoBg),
+      typeVideoFg: c(typeVideoFg, other.typeVideoFg),
+      typeImageBg: c(typeImageBg, other.typeImageBg),
+      typeImageFg: c(typeImageFg, other.typeImageFg),
+      typeArticleBg: c(typeArticleBg, other.typeArticleBg),
+      typeArticleFg: c(typeArticleFg, other.typeArticleFg),
+      typeNoteBg: c(typeNoteBg, other.typeNoteBg),
+      typeNoteFg: c(typeNoteFg, other.typeNoteFg),
+      typeCustomBg: c(typeCustomBg, other.typeCustomBg),
+      typeCustomFg: c(typeCustomFg, other.typeCustomFg),
     );
   }
 }

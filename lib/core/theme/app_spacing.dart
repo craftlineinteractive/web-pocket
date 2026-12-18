@@ -67,7 +67,8 @@ abstract final class AppSpacing {
 
   // Tile sizes
   static const double thumbnailSize = 56; // saved row thumbnail (w-14 h-14)
-  static const double detailThumbnailSize = 48; // S04 saved row tile (w-12 h-12)
+  static const double detailThumbnailSize =
+      48; // S04 saved row tile (w-12 h-12)
   static const double collectionTileSize = 40; // S01 collection icon tile
 
   // B3 form, settings and paywall sizes
@@ -115,18 +116,23 @@ abstract final class AppRadii {
   static const double pill = 999; // fully rounded pills
 
   static const BorderRadius chipRadius = BorderRadius.all(Radius.circular(sm));
-  static const BorderRadius inputRadius =
-      BorderRadius.all(Radius.circular(input));
+  static const BorderRadius inputRadius = BorderRadius.all(
+    Radius.circular(input),
+  );
   static const BorderRadius cardRadius = BorderRadius.all(Radius.circular(md));
-  static const BorderRadius largeCardRadius =
-      BorderRadius.all(Radius.circular(lg));
-  static const BorderRadius pillRadius =
-      BorderRadius.all(Radius.circular(pill));
-  static const BorderRadius tinyRadius =
-      BorderRadius.all(Radius.circular(tiny));
+  static const BorderRadius largeCardRadius = BorderRadius.all(
+    Radius.circular(lg),
+  );
+  static const BorderRadius pillRadius = BorderRadius.all(
+    Radius.circular(pill),
+  );
+  static const BorderRadius tinyRadius = BorderRadius.all(
+    Radius.circular(tiny),
+  );
   static const BorderRadius xsRadius = BorderRadius.all(Radius.circular(xs));
-  static const BorderRadius sheetRadius =
-      BorderRadius.vertical(top: Radius.circular(sheet));
+  static const BorderRadius sheetRadius = BorderRadius.vertical(
+    top: Radius.circular(sheet),
+  );
 
   /// Wraps a radius value passed in by a caller.
   static BorderRadius all(double value) =>
