@@ -104,8 +104,7 @@ abstract final class AppStrings {
   static const String itemOptionsHeader = 'ITEM OPTIONS';
   static const String itemActionOpen = 'Open Content';
   static const String itemActionEdit = 'Edit Details';
-  static const String itemActionRemoveFromCollection =
-      'Remove from Collection';
+  static const String itemActionRemoveFromCollection = 'Remove from Collection';
   static const String itemActionAddFavorite = 'Add to Favorites';
   static const String itemActionShare = 'Share';
   static const String itemActionDelete = 'Delete Content';
@@ -201,7 +200,8 @@ abstract final class AppStrings {
   // S07 Search
   static const String searchHint = 'Search anything...';
   static const String searchInitialQuery = 'design';
-  static const String searchFilterReferenceTitle = 'Filter Interaction Reference';
+  static const String searchFilterReferenceTitle =
+      'Filter Interaction Reference';
   static const String searchFilterContentType = 'CONTENT TYPE';
   static const String searchFilterDateSaved = 'DATE SAVED';
   static const String searchFilterCollection = 'COLLECTION';

@@ -46,20 +46,22 @@ class ScreenHeader extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: (boldTitle
-                        ? context.text.screenTitleBold
-                        : context.text.screenTitle)
-                    .copyWith(color: c.textPrimary),
+                style:
+                    (boldTitle
+                            ? context.text.screenTitleBold
+                            : context.text.screenTitle)
+                        .copyWith(color: c.textPrimary),
               ),
               const SizedBox(height: 2),
               Text(
                 subtitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: (largeSubtitle
-                        ? context.text.screenSubtitleLarge
-                        : context.text.screenSubtitle)
-                    .copyWith(color: c.textSecondary),
+                style:
+                    (largeSubtitle
+                            ? context.text.screenSubtitleLarge
+                            : context.text.screenSubtitle)
+                        .copyWith(color: c.textSecondary),
               ),
             ],
           ),

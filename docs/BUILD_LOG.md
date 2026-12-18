@@ -1113,3 +1113,27 @@ from Dark.
   bar icons dark on light / light on dark; navigation bar background and
   icons follow the palette in both themes.
 - **Deviation**: none.
+### B5 Commit 2 - `refactor(theme): rename legacy color fields and remove preview switch`
+
+- **Files**: `lib/core/theme/app_colors.dart`,
+  `lib/core/widgets/collection_card.dart`, `lib/core/widgets/type_badge.dart`,
+  `lib/core/widgets/type_thumbnail.dart`,
+  `lib/features/collections/presentation/widgets/collection_grid_card.dart`,
+  `lib/features/collections/presentation/widgets/collection_stats_strip.dart`,
+  `lib/features/library/presentation/widgets/content_preview_card.dart`,
+  `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `thumbnailOliveBg/Fg` -> `thumbnailPrimaryBg/Fg`;
+    `thumbnailSandBg/Fg` -> `thumbnailNeutralBg/Fg`.
+  - `TypeThumbnail.usesSandTint` -> `usesNeutralTint`; local flags
+    `sand` -> `neutral` in the thumbnail/card widgets; comments updated.
+  - Preview switch: already removed in commit 1 (no `AppPalette`,
+    `APP_PALETTE`, `candidate` ids left).
+- **Search result**: `grep -rniE "olive|sand|candidate_?a|b|c|AppPalette|APP_PALETTE"`
+  over `lib/` and `test/` Dart files: **0 matches**. Repo-wide (excluding
+  `docs/restyle_previews/`, `docs/BUILD_LOG.md`, `web pocket mockups/`,
+  `build/`): 0 matches.
+- **Verification**: `flutter analyze` clean, 21/21 tests pass,
+  `contrast_check.py` exit 0. Emulator S01 light and dark before/after pixel
+  diff (crop 0,140..1440,2940): IDENTICAL both themes (pure rename).
+- **Deviation**: none.

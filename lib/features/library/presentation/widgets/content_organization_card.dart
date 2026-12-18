@@ -33,10 +33,7 @@ class ContentOrganizationCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: appCardDecoration(
-        context,
-        radius: AppRadii.largeCardRadius,
-      ),
+      decoration: appCardDecoration(context, radius: AppRadii.largeCardRadius),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -150,11 +147,7 @@ class ContentOrganizationCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: <Widget>[
-              Icon(
-                AppIcons.calendarToday,
-                size: 18,
-                color: c.textTertiary,
-              ),
+              Icon(AppIcons.calendarToday, size: 18, color: c.textTertiary),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
@@ -171,9 +164,7 @@ class ContentOrganizationCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.end,
-                  style: context.text.labelSm.copyWith(
-                    color: c.textPrimary,
-                  ),
+                  style: context.text.labelSm.copyWith(color: c.textPrimary),
                 ),
               ),
             ],

@@ -123,8 +123,7 @@ class _TypeButton extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: context.text.fieldLabel.copyWith(
                       color: foreground,
-                      fontWeight:
-                          selected ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                     ),
                   ),
                 ),

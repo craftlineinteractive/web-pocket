@@ -48,8 +48,7 @@ class AppSwitch extends StatelessWidget {
               child: AnimatedAlign(
                 duration: AppMotion.fast,
                 curve: AppMotion.easeOut,
-                alignment:
-                    value ? Alignment.centerRight : Alignment.centerLeft,
+                alignment: value ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
                   width: AppSpacing.switchThumbSize,
                   height: AppSpacing.switchThumbSize,

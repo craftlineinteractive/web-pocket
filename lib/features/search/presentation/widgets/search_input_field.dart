@@ -51,8 +51,9 @@ class SearchInputField extends StatelessWidget {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: AppStrings.searchHint,
-                hintStyle:
-                    context.text.searchHint.copyWith(color: c.textTertiary),
+                hintStyle: context.text.searchHint.copyWith(
+                  color: c.textTertiary,
+                ),
                 filled: false,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -79,10 +80,7 @@ class SearchInputField extends StatelessWidget {
           ),
           Container(width: 1, height: 16, color: AppColors.transparent),
           const SizedBox(width: 4),
-          _FilterButton(
-            active: filtersExpanded,
-            onTap: onFilterTap,
-          ),
+          _FilterButton(active: filtersExpanded, onTap: onFilterTap),
           const SizedBox(width: 2),
         ],
       ),

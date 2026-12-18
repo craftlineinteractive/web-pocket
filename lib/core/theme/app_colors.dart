@@ -28,10 +28,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.success,
     required this.warning,
     required this.statusBarContent,
-    required this.thumbnailOliveBg,
-    required this.thumbnailOliveFg,
-    required this.thumbnailSandBg,
-    required this.thumbnailSandFg,
+    required this.thumbnailPrimaryBg,
+    required this.thumbnailPrimaryFg,
+    required this.thumbnailNeutralBg,
+    required this.thumbnailNeutralFg,
     required this.typeWebsiteBg,
     required this.typeWebsiteFg,
     required this.typeSocialBg,
@@ -68,10 +68,10 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color statusBarContent;
 
   /// Thumbnail placeholder tints: primary pair and neutral pair.
-  final Color thumbnailOliveBg;
-  final Color thumbnailOliveFg;
-  final Color thumbnailSandBg;
-  final Color thumbnailSandFg;
+  final Color thumbnailPrimaryBg;
+  final Color thumbnailPrimaryFg;
+  final Color thumbnailNeutralBg;
+  final Color thumbnailNeutralFg;
 
   /// Per-type badge colors (7 item types, distinguishable in both themes).
   final Color typeWebsiteBg;
@@ -108,10 +108,10 @@ class AppColors extends ThemeExtension<AppColors> {
     success: Color(0xFF248A3D),
     warning: Color(0xFF8F5500),
     statusBarContent: Color(0xFF55555E),
-    thumbnailOliveBg: Color(0xFFE5F1FF),
-    thumbnailOliveFg: Color(0xFF0066CC),
-    thumbnailSandBg: Color(0xFFEFEEF4),
-    thumbnailSandFg: Color(0xFF5A5A66),
+    thumbnailPrimaryBg: Color(0xFFE5F1FF),
+    thumbnailPrimaryFg: Color(0xFF0066CC),
+    thumbnailNeutralBg: Color(0xFFEFEEF4),
+    thumbnailNeutralFg: Color(0xFF5A5A66),
     typeWebsiteBg: Color(0xFFE3EEFF),
     typeWebsiteFg: Color(0xFF0B4A99),
     typeSocialBg: Color(0xFFD7F3EF),
@@ -147,10 +147,10 @@ class AppColors extends ThemeExtension<AppColors> {
     success: Color(0xFF6FD08C),
     warning: Color(0xFFF0C36A),
     statusBarContent: Color(0xFFF5F5F7),
-    thumbnailOliveBg: Color(0xFF173A5E),
-    thumbnailOliveFg: Color(0xFF6CB4FF),
-    thumbnailSandBg: Color(0xFF222226),
-    thumbnailSandFg: Color(0xFFB0B0BC),
+    thumbnailPrimaryBg: Color(0xFF173A5E),
+    thumbnailPrimaryFg: Color(0xFF6CB4FF),
+    thumbnailNeutralBg: Color(0xFF222226),
+    thumbnailNeutralFg: Color(0xFFB0B0BC),
     typeWebsiteBg: Color(0xFF1F335A),
     typeWebsiteFg: Color(0xFFBDD9FF),
     typeSocialBg: Color(0xFF1B3836),
@@ -187,10 +187,10 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? success,
     Color? warning,
     Color? statusBarContent,
-    Color? thumbnailOliveBg,
-    Color? thumbnailOliveFg,
-    Color? thumbnailSandBg,
-    Color? thumbnailSandFg,
+    Color? thumbnailPrimaryBg,
+    Color? thumbnailPrimaryFg,
+    Color? thumbnailNeutralBg,
+    Color? thumbnailNeutralFg,
     Color? typeWebsiteBg,
     Color? typeWebsiteFg,
     Color? typeSocialBg,
@@ -225,10 +225,10 @@ class AppColors extends ThemeExtension<AppColors> {
       success: success ?? this.success,
       warning: warning ?? this.warning,
       statusBarContent: statusBarContent ?? this.statusBarContent,
-      thumbnailOliveBg: thumbnailOliveBg ?? this.thumbnailOliveBg,
-      thumbnailOliveFg: thumbnailOliveFg ?? this.thumbnailOliveFg,
-      thumbnailSandBg: thumbnailSandBg ?? this.thumbnailSandBg,
-      thumbnailSandFg: thumbnailSandFg ?? this.thumbnailSandFg,
+      thumbnailPrimaryBg: thumbnailPrimaryBg ?? this.thumbnailPrimaryBg,
+      thumbnailPrimaryFg: thumbnailPrimaryFg ?? this.thumbnailPrimaryFg,
+      thumbnailNeutralBg: thumbnailNeutralBg ?? this.thumbnailNeutralBg,
+      thumbnailNeutralFg: thumbnailNeutralFg ?? this.thumbnailNeutralFg,
       typeWebsiteBg: typeWebsiteBg ?? this.typeWebsiteBg,
       typeWebsiteFg: typeWebsiteFg ?? this.typeWebsiteFg,
       typeSocialBg: typeSocialBg ?? this.typeSocialBg,
@@ -269,10 +269,10 @@ class AppColors extends ThemeExtension<AppColors> {
       success: c(success, other.success),
       warning: c(warning, other.warning),
       statusBarContent: c(statusBarContent, other.statusBarContent),
-      thumbnailOliveBg: c(thumbnailOliveBg, other.thumbnailOliveBg),
-      thumbnailOliveFg: c(thumbnailOliveFg, other.thumbnailOliveFg),
-      thumbnailSandBg: c(thumbnailSandBg, other.thumbnailSandBg),
-      thumbnailSandFg: c(thumbnailSandFg, other.thumbnailSandFg),
+      thumbnailPrimaryBg: c(thumbnailPrimaryBg, other.thumbnailPrimaryBg),
+      thumbnailPrimaryFg: c(thumbnailPrimaryFg, other.thumbnailPrimaryFg),
+      thumbnailNeutralBg: c(thumbnailNeutralBg, other.thumbnailNeutralBg),
+      thumbnailNeutralFg: c(thumbnailNeutralFg, other.thumbnailNeutralFg),
       typeWebsiteBg: c(typeWebsiteBg, other.typeWebsiteBg),
       typeWebsiteFg: c(typeWebsiteFg, other.typeWebsiteFg),
       typeSocialBg: c(typeSocialBg, other.typeSocialBg),

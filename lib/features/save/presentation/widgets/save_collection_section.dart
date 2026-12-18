@@ -55,9 +55,7 @@ class SaveCollectionSection extends StatelessWidget {
                   horizontal: AppSpacing.x14,
                   vertical: AppSpacing.xs,
                 ),
-                decoration: BoxDecoration(
-                  borderRadius: AppRadii.inputRadius,
-                ),
+                decoration: BoxDecoration(borderRadius: AppRadii.inputRadius),
                 child: Row(
                   children: <Widget>[
                     Container(
@@ -68,11 +66,7 @@ class SaveCollectionSection extends StatelessWidget {
                         borderRadius: AppRadii.chipRadius,
                         border: appBorder(c.border),
                       ),
-                      child: Icon(
-                        AppIcons.folder,
-                        size: 18,
-                        color: c.primary,
-                      ),
+                      child: Icon(AppIcons.folder, size: 18, color: c.primary),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -85,19 +79,21 @@ class SaveCollectionSection extends StatelessWidget {
                                 AppStrings.saveCollectionEmptyTitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.text.labelMediumStrong
-                                .copyWith(color: c.textPrimary),
+                            style: context.text.labelMediumStrong.copyWith(
+                              color: c.textPrimary,
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             collectionName == null
                                 ? AppStrings.saveCollectionEmptySubtitle
                                 : '$itemCount '
-                                    '${AppStrings.saveItemsSavedSuffix}',
+                                      '${AppStrings.saveItemsSavedSuffix}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.text.meta
-                                .copyWith(color: c.textTertiary),
+                            style: context.text.meta.copyWith(
+                              color: c.textTertiary,
+                            ),
                           ),
                         ],
                       ),

@@ -8,11 +8,7 @@ import '../theme/app_typography.dart';
 /// Compact collection selector pill/row (MOCKUP.md 4.18), showing the current
 /// collection name and an `unfold_more` affordance.
 class CollectionPickerRow extends StatelessWidget {
-  const CollectionPickerRow({
-    required this.label,
-    this.onTap,
-    super.key,
-  });
+  const CollectionPickerRow({required this.label, this.onTap, super.key});
 
   final String label;
   final VoidCallback? onTap;
@@ -36,9 +32,7 @@ class CollectionPickerRow extends StatelessWidget {
               horizontal: AppSpacing.sm,
               vertical: AppSpacing.x6,
             ),
-            decoration: const BoxDecoration(
-              borderRadius: AppRadii.pillRadius,
-            ),
+            decoration: const BoxDecoration(borderRadius: AppRadii.pillRadius),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -47,9 +41,7 @@ class CollectionPickerRow extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: context.text.labelSm.copyWith(
-                      color: c.textPrimary,
-                    ),
+                    style: context.text.labelSm.copyWith(color: c.textPrimary),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.x6),

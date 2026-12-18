@@ -18,8 +18,7 @@ class SearchResultTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final String badgeLabel =
-        TypeBadge.shortLabelFor(item.type).toUpperCase();
+    final String badgeLabel = TypeBadge.shortLabelFor(item.type).toUpperCase();
 
     return Semantics(
       button: true,
@@ -58,8 +57,9 @@ class SearchResultTile extends StatelessWidget {
                         item.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: context.text.resultTitle
-                            .copyWith(color: c.textPrimary),
+                        style: context.text.resultTitle.copyWith(
+                          color: c.textPrimary,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Row(
@@ -77,8 +77,9 @@ class SearchResultTile extends StatelessWidget {
                               badgeLabel,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: context.text.overlineBadge
-                                  .copyWith(color: c.primary),
+                              style: context.text.overlineBadge.copyWith(
+                                color: c.primary,
+                              ),
                             ),
                           ),
                           const SizedBox(width: AppSpacing.xs),
@@ -87,8 +88,9 @@ class SearchResultTile extends StatelessWidget {
                               item.source ?? '',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: context.text.bodySm
-                                  .copyWith(color: c.textSecondary),
+                              style: context.text.bodySm.copyWith(
+                                color: c.textSecondary,
+                              ),
                             ),
                           ),
                         ],

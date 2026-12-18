@@ -48,8 +48,9 @@ class SaveOptionsCard extends StatelessWidget {
                   AppStrings.saveAddToFavorites,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: context.text.labelMediumStrong
-                      .copyWith(color: c.textPrimary),
+                  style: context.text.labelMediumStrong.copyWith(
+                    color: c.textPrimary,
+                  ),
                 ),
               ),
               AppSwitch(
@@ -80,10 +81,7 @@ class SaveOptionsCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
               for (final Tag tag in tags)
-                TagChip(
-                  label: tag.name,
-                  onRemove: () => onRemoveTag(tag),
-                ),
+                TagChip(label: tag.name, onRemove: () => onRemoveTag(tag)),
               _AddTagChip(onTap: onAddTagTap),
             ],
           ),

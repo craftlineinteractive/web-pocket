@@ -7,11 +7,7 @@ import '../theme/app_typography.dart';
 
 /// Read-only or removable tag chip (MOCKUP.md 4.9) used in S05 and S06.
 class TagChip extends StatelessWidget {
-  const TagChip({
-    required this.label,
-    this.onRemove,
-    super.key,
-  });
+  const TagChip({required this.label, this.onRemove, super.key});
 
   final String label;
   final VoidCallback? onRemove;

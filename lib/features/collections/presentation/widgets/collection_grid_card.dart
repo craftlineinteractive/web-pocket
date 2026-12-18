@@ -32,7 +32,8 @@ class CollectionGridCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final bool sand = collection.iconKey == 'palette' ||
+    final bool neutral =
+        collection.iconKey == 'palette' ||
         collection.iconKey == 'smart_display';
     final String countText = itemCount == 1
         ? '$itemCount ${AppStrings.collectionsItemSingular}'
@@ -60,7 +61,7 @@ class CollectionGridCard extends StatelessWidget {
                   collection: collection,
                   previewItems: previewItems,
                   countText: countText,
-                  sand: sand,
+                  neutral: neutral,
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -95,9 +96,7 @@ class CollectionGridCard extends StatelessWidget {
                     collection.description!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: context.text.bodySm.copyWith(
-                      color: c.textSecondary,
-                    ),
+                    style: context.text.bodySm.copyWith(color: c.textSecondary),
                   ),
                 const Spacer(),
                 Divider(height: 1, thickness: 1, color: c.divider),
@@ -132,19 +131,19 @@ class _CoverPreview extends StatelessWidget {
     required this.collection,
     required this.previewItems,
     required this.countText,
-    required this.sand,
+    required this.neutral,
   });
 
   final Collection collection;
   final List<SavedItem> previewItems;
   final String countText;
-  final bool sand;
+  final bool neutral;
 
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final Color pillBg = sand ? c.thumbnailSandBg : c.primaryContainer;
-    final Color pillFg = sand ? c.thumbnailSandFg : c.primary;
+    final Color pillBg = neutral ? c.thumbnailNeutralBg : c.primaryContainer;
+    final Color pillFg = neutral ? c.thumbnailNeutralFg : c.primary;
 
     return Container(
       height: 88,
@@ -183,7 +182,9 @@ class _CoverPreview extends StatelessWidget {
                     child: Icon(
                       AppIcons.forCollection(collection.iconKey),
                       size: 22,
-                      color: sand ? c.thumbnailSandFg : c.thumbnailOliveFg,
+                      color: neutral
+                          ? c.thumbnailNeutralFg
+                          : c.thumbnailPrimaryFg,
                     ),
                   ),
           ),

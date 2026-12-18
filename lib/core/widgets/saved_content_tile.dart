@@ -73,20 +73,15 @@ class SavedContentTile extends StatelessWidget {
                   type: item.type,
                   size: thumbnailSize,
                   radius: thumbnailRadius,
-                  badgeIcon:
-                      showThumbnailBadge ? TypeThumbnail.iconFor(item.type) : null,
+                  badgeIcon: showThumbnailBadge
+                      ? TypeThumbnail.iconFor(item.type)
+                      : null,
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: badgeAboveTitle
-                      ? _S04TextColumn(
-                          item: item,
-                          metaText: metaText,
-                        )
-                      : _DefaultTextColumn(
-                          item: item,
-                          metaText: metaText,
-                        ),
+                      ? _S04TextColumn(item: item, metaText: metaText)
+                      : _DefaultTextColumn(item: item, metaText: metaText),
                 ),
                 const SizedBox(width: 4),
                 Builder(

@@ -9,8 +9,8 @@ import '../theme/app_spacing.dart';
 ///
 /// The mockups draw SVG glyphs for every thumbnail (only one real photo exists
 /// in the whole export), and this app is offline-first, so nothing is fetched.
-/// Colors follow MOCKUP.md 3.1: olive tiles for article/note/social/image,
-/// sand tiles for website/video.
+/// Two placeholder tints: a primary tint for website/social/image/note
+/// items and a neutral tint for article/video items.
 class TypeThumbnail extends StatelessWidget {
   const TypeThumbnail({
     required this.type,
@@ -34,20 +34,25 @@ class TypeThumbnail extends StatelessWidget {
   /// Delegates to the centralized [AppIcons.forItemType] mapping.
   static IconData iconFor(ItemType type) => AppIcons.forItemType(type);
 
-  /// Types drawn on the sand tint.
+  /// Types drawn on the neutral tint.
   ///
-  /// The S01/S02 HTML uses sand for article and video, and olive for website,
-  /// social, image and note (MOCKUP.md 3.1 records that the export is not
-  /// consistent about this; the S01/S02 pair is the one being built).
-  static bool usesSandTint(ItemType type) =>
+  /// The S01/S02 HTML uses the neutral tint for article and video, and the
+  /// primary tint for website, social, image and note (MOCKUP.md 3.1 records
+  /// that the export is not consistent about this; the S01/S02 pair is the one
+  /// being built).
+  static bool usesNeutralTint(ItemType type) =>
       type == ItemType.article || type == ItemType.video;
 
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final bool sand = usesSandTint(type);
-    final Color background = sand ? c.thumbnailSandBg : c.thumbnailOliveBg;
-    final Color foreground = sand ? c.thumbnailSandFg : c.thumbnailOliveFg;
+    final bool neutral = usesNeutralTint(type);
+    final Color background = neutral
+        ? c.thumbnailNeutralBg
+        : c.thumbnailPrimaryBg;
+    final Color foreground = neutral
+        ? c.thumbnailNeutralFg
+        : c.thumbnailPrimaryFg;
 
     return SizedBox(
       width: size,
@@ -78,11 +83,7 @@ class TypeThumbnail extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.x2),
-                  child: Icon(
-                    badgeIcon,
-                    size: badgeIconSize,
-                    color: c.surface,
-                  ),
+                  child: Icon(badgeIcon, size: badgeIconSize, color: c.surface),
                 ),
               ),
             ),

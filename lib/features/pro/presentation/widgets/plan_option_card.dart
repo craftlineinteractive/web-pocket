@@ -40,13 +40,8 @@ class PlanOptionCard extends StatelessWidget {
         clipBehavior: Clip.none,
         children: <Widget>[
           Container(
-            decoration: appCardDecoration(
-              context,
-              radius: radius,
-            ).copyWith(
-              border: selected
-                  ? Border.all(color: c.primary, width: 2)
-                  : null,
+            decoration: appCardDecoration(context, radius: radius).copyWith(
+              border: selected ? Border.all(color: c.primary, width: 2) : null,
             ),
             child: Material(
               color: AppColors.transparent,
@@ -94,8 +89,9 @@ class PlanOptionCard extends StatelessWidget {
                                     title,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: context.text.planTitle
-                                        .copyWith(color: c.textPrimary),
+                                    style: context.text.planTitle.copyWith(
+                                      color: c.textPrimary,
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
@@ -116,8 +112,9 @@ class PlanOptionCard extends StatelessWidget {
                               billed,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: context.text.bodySm
-                                  .copyWith(color: c.textSecondary),
+                              style: context.text.bodySm.copyWith(
+                                color: c.textSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -130,15 +127,17 @@ class PlanOptionCard extends StatelessWidget {
                           Text(
                             price,
                             maxLines: 1,
-                            style: context.text.planTitle
-                                .copyWith(color: c.textPrimary),
+                            style: context.text.planTitle.copyWith(
+                              color: c.textPrimary,
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             AppStrings.proGooglePlay,
                             maxLines: 1,
-                            style: context.text.meta
-                                .copyWith(color: c.textTertiary),
+                            style: context.text.meta.copyWith(
+                              color: c.textTertiary,
+                            ),
                           ),
                         ],
                       ),
@@ -164,8 +163,9 @@ class PlanOptionCard extends StatelessWidget {
                 child: Text(
                   AppStrings.proPopular,
                   maxLines: 1,
-                  style: context.text.overlineBadge
-                      .copyWith(color: c.onPrimary),
+                  style: context.text.overlineBadge.copyWith(
+                    color: c.onPrimary,
+                  ),
                 ),
               ),
             ),

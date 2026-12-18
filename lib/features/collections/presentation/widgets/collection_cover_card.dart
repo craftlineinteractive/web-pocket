@@ -34,15 +34,13 @@ class CollectionCoverCard extends StatelessWidget {
     final String countLabel = itemCount == 1
         ? '$itemCount ${AppStrings.collectionDetailsSavedItemSingular}'
         : '$itemCount ${AppStrings.collectionDetailsSavedItemsSuffix}';
-    final String meta = '$countLabel${AppStrings.metaSeparator}'
+    final String meta =
+        '$countLabel${AppStrings.metaSeparator}'
         '${AppStrings.collectionDetailsUpdatedRecently}';
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: appCardDecoration(
-        context,
-        radius: AppRadii.largeCardRadius,
-      ),
+      decoration: appCardDecoration(context, radius: AppRadii.largeCardRadius),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

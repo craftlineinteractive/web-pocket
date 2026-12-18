@@ -34,9 +34,8 @@ class LibrarySnapshot {
       items.where((SavedItem i) => i.collectionId == null).length;
 
   /// Tags resolved from ids, used by cards that show tag chips.
-  List<Tag> tagsFor(SavedItem item) => tags
-      .where((Tag t) => item.tagIds.contains(t.id))
-      .toList(growable: false);
+  List<Tag> tagsFor(SavedItem item) =>
+      tags.where((Tag t) => item.tagIds.contains(t.id)).toList(growable: false);
 
   /// Most recent items first, using the dummy preformatted label ordering as-is
   /// (the JSON is already authored newest-first).
@@ -54,10 +53,9 @@ class LibrarySnapshot {
       items.take(count).toList(growable: false);
 
   /// Items filtered by a content type, or all items when [type] is null.
-  List<SavedItem> itemsOfType(ItemType? type) =>
-      type == null
-          ? items
-          : items.where((SavedItem i) => i.type == type).toList(growable: false);
+  List<SavedItem> itemsOfType(ItemType? type) => type == null
+      ? items
+      : items.where((SavedItem i) => i.type == type).toList(growable: false);
 
   /// Finds a collection by [collectionId], or returns `null`.
   Collection? collectionById(String? collectionId) {
@@ -82,6 +80,8 @@ class LibrarySnapshot {
       .toList(growable: false);
 
   /// Up to [count] items in [collectionId] for collection card cover previews.
-  List<SavedItem> previewItemsInCollection(String collectionId, {int count = 2}) =>
-      itemsInCollection(collectionId).take(count).toList(growable: false);
+  List<SavedItem> previewItemsInCollection(
+    String collectionId, {
+    int count = 2,
+  }) => itemsInCollection(collectionId).take(count).toList(growable: false);
 }

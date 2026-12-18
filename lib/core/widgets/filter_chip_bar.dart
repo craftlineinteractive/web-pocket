@@ -26,27 +26,40 @@ class FilterOption {
 const List<FilterOption> kFilterOptions = <FilterOption>[
   FilterOption(label: AppStrings.filterAll, icon: AppIcons.gridView),
   FilterOption(
-      label: AppStrings.filterLinks, icon: AppIcons.link, type: ItemType.website),
+    label: AppStrings.filterLinks,
+    icon: AppIcons.link,
+    type: ItemType.website,
+  ),
   FilterOption(
-      label: AppStrings.filterSocial,
-      icon: AppIcons.chatBubbleOutline,
-      type: ItemType.social),
+    label: AppStrings.filterSocial,
+    icon: AppIcons.chatBubbleOutline,
+    type: ItemType.social,
+  ),
   FilterOption(
-      label: AppStrings.filterVideos,
-      icon: AppIcons.playCircleOutline,
-      type: ItemType.video),
+    label: AppStrings.filterVideos,
+    icon: AppIcons.playCircleOutline,
+    type: ItemType.video,
+  ),
   FilterOption(
-      label: AppStrings.filterImages, icon: AppIcons.image, type: ItemType.image),
+    label: AppStrings.filterImages,
+    icon: AppIcons.image,
+    type: ItemType.image,
+  ),
   FilterOption(
-      label: AppStrings.filterArticles,
-      icon: AppIcons.article,
-      type: ItemType.article),
+    label: AppStrings.filterArticles,
+    icon: AppIcons.article,
+    type: ItemType.article,
+  ),
   FilterOption(
-      label: AppStrings.filterNotes, icon: AppIcons.description, type: ItemType.note),
+    label: AppStrings.filterNotes,
+    icon: AppIcons.description,
+    type: ItemType.note,
+  ),
   FilterOption(
-      label: AppStrings.filterOther,
-      icon: AppIcons.moreHoriz,
-      type: ItemType.custom),
+    label: AppStrings.filterOther,
+    icon: AppIcons.moreHoriz,
+    type: ItemType.custom,
+  ),
 ];
 
 /// Horizontally scrolling filter chips (MOCKUP.md 4.5).
@@ -145,10 +158,7 @@ class _FilterChip extends StatelessWidget {
             padding: EdgeInsets.symmetric(
               horizontal: pill && !selected ? 12 : 14,
             ),
-            decoration: BoxDecoration(
-              color: background,
-              borderRadius: radius,
-            ),
+            decoration: BoxDecoration(color: background, borderRadius: radius),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[

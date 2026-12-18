@@ -46,13 +46,11 @@ class SavedItem {
       url: json['url'] as String?,
       source: json['source'] as String?,
       description: json['description'] as String?,
-      tagIds: (json['tagIds'] as List<dynamic>? ?? <dynamic>[])
-          .cast<String>(),
+      tagIds: (json['tagIds'] as List<dynamic>? ?? <dynamic>[]).cast<String>(),
       collectionId: json['collectionId'] as String?,
       isFavorite: json['isFavorite'] as bool? ?? false,
       thumbnailKey: json['thumbnailKey'] as String?,
-      savedDateLabel:
-          json['savedDateLabel'] as String? ?? 'November 28, 2026',
+      savedDateLabel: json['savedDateLabel'] as String? ?? 'November 28, 2026',
       dateAddedLabel:
           json['dateAddedLabel'] as String? ?? 'Nov 28, 2026 · 14:22',
     );

@@ -18,10 +18,7 @@ class ContentQuickActions extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: appCardDecoration(
-        context,
-        color: c.surfaceAlt,
-      ),
+      decoration: appCardDecoration(context, color: c.surfaceAlt),
       child: Row(
         children: <Widget>[
           Icon(AppIcons.tune, size: 16, color: c.primary),
@@ -39,9 +36,7 @@ class ContentQuickActions extends StatelessWidget {
             onPressed: onDeleteTap,
             style: TextButton.styleFrom(
               foregroundColor: c.error,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.xxs,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
               minimumSize: const Size(
                 AppSpacing.minTapTarget,
                 AppSpacing.minTapTarget,

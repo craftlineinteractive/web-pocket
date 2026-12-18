@@ -94,10 +94,8 @@ class _SavedBody extends StatelessWidget {
               const SizedBox(height: 14),
               AppSearchField(
                 hint: AppStrings.savedSearchHint,
-                onTap: () => AppNavigator.openSearch(
-                  context,
-                  tabIndex: tabIndex,
-                ),
+                onTap: () =>
+                    AppNavigator.openSearch(context, tabIndex: tabIndex),
                 // TODO(logic): open the search filters sheet.
                 onFilterTap: () {},
               ),
@@ -152,8 +150,7 @@ class _SavedBody extends StatelessWidget {
                     item.id,
                     tabIndex: tabIndex,
                   ),
-                  onMorePressed: (BuildContext anchor) =>
-                      ItemActionMenu.show(
+                  onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
                     anchor,
                     showRemoveFromCollection: item.collectionId != null,
                   ),

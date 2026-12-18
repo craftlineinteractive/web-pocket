@@ -97,19 +97,15 @@ class _HomeBody extends StatelessWidget {
               const SizedBox(height: 14),
               AppSearchField(
                 hint: AppStrings.homeSearchHint,
-                onTap: () => AppNavigator.openSearch(
-                  context,
-                  tabIndex: tabIndex,
-                ),
+                onTap: () =>
+                    AppNavigator.openSearch(context, tabIndex: tabIndex),
                 // TODO(logic): open the search filters sheet.
                 onFilterTap: () {},
               ),
               const SizedBox(height: 14),
               HomeSaveCard(
-                onSaveTap: () => AppNavigator.openSaveContent(
-                  context,
-                  tabIndex: tabIndex,
-                ),
+                onSaveTap: () =>
+                    AppNavigator.openSaveContent(context, tabIndex: tabIndex),
               ),
               const SizedBox(height: 14),
               FilterChipBar(
@@ -144,13 +140,9 @@ class _HomeBody extends StatelessWidget {
               final SavedItem item = data.previewItems()[index];
               return SavedContentTile(
                 item: item,
-                onTap: () => AppNavigator.openItem(
-                  context,
-                  item.id,
-                  tabIndex: tabIndex,
-                ),
-                onMorePressed: (BuildContext anchor) =>
-                    ItemActionMenu.show(
+                onTap: () =>
+                    AppNavigator.openItem(context, item.id, tabIndex: tabIndex),
+                onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
                   anchor,
                   showRemoveFromCollection: false,
                 ),

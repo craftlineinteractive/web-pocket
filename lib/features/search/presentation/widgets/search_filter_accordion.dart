@@ -46,8 +46,9 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final List<String> typeOptions =
-        kFilterOptions.map((FilterOption o) => o.label).toList(growable: false);
+    final List<String> typeOptions = kFilterOptions
+        .map((FilterOption o) => o.label)
+        .toList(growable: false);
     final List<String> collectionOptions = <String>[
       AppStrings.searchAllCollections,
       ...widget.collectionNames,
@@ -66,9 +67,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
               onTap: widget.onToggle,
               borderRadius: AppRadii.chipRadius,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: AppSpacing.xxs,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
                 child: Row(
                   children: <Widget>[
                     Icon(AppIcons.tune, size: 16, color: c.primary),

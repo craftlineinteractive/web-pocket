@@ -83,8 +83,9 @@ class _SaveContentScreenState extends State<SaveContentScreen> {
         }
 
         // No default preselection: only S04 "Add Content" passes a collection.
-        final Collection? preselected =
-            data.collectionById(widget.preselectedCollectionId);
+        final Collection? preselected = data.collectionById(
+          widget.preselectedCollectionId,
+        );
         final List<Tag> tags = data.tags
             .where((Tag tag) => _tagIds.contains(tag.id))
             .toList(growable: false);

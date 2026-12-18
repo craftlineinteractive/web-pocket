@@ -71,10 +71,9 @@ class _AppTextFieldState extends State<AppTextField> {
 
   InputDecoration _decoration(BuildContext context) {
     final AppColors c = context.colors;
-    final TextStyle hintStyle = (widget.multiline
-            ? context.text.bodyCompact
-            : context.text.bodyMd)
-        .copyWith(color: c.textTertiary);
+    final TextStyle hintStyle =
+        (widget.multiline ? context.text.bodyCompact : context.text.bodyMd)
+            .copyWith(color: c.textTertiary);
     return InputDecoration(
       hintText: widget.hint,
       hintStyle: hintStyle,
@@ -94,10 +93,9 @@ class _AppTextFieldState extends State<AppTextField> {
     final AppColors c = context.colors;
     final Color background =
         widget.fillColor ?? widget.backgroundColor ?? c.surfaceAlt;
-    final TextStyle textStyle = (widget.multiline
-            ? context.text.bodyCompact
-            : context.text.bodyMd)
-        .copyWith(color: c.textPrimary);
+    final TextStyle textStyle =
+        (widget.multiline ? context.text.bodyCompact : context.text.bodyMd)
+            .copyWith(color: c.textPrimary);
 
     final Widget field = TextField(
       controller: widget.controller,

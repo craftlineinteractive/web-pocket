@@ -94,10 +94,8 @@ class _CollectionsBody extends StatelessWidget {
               AppSearchField(
                 hint: AppStrings.collectionsSearchHint,
                 radius: AppRadii.lg,
-                onTap: () => AppNavigator.openSearch(
-                  context,
-                  tabIndex: tabIndex,
-                ),
+                onTap: () =>
+                    AppNavigator.openSearch(context, tabIndex: tabIndex),
                 // TODO(logic): open collection filters.
                 onFilterTap: () {},
               ),
@@ -135,25 +133,26 @@ class _CollectionsBody extends StatelessWidget {
                     crossAxisSpacing: AppSpacing.gridGap,
                     mainAxisExtent: cardExtent,
                   ),
-                  delegate: SliverChildBuilderDelegate(
-                    (BuildContext context, int index) {
-                      final Collection collection = data.collections[index];
-                      return CollectionGridCard(
-                        collection: collection,
-                        itemCount: data.countInCollection(collection.id),
-                        previewItems:
-                            data.previewItemsInCollection(collection.id),
-                        onTap: () => AppNavigator.openCollection(
-                          context,
-                          collection.id,
-                          tabIndex: tabIndex,
-                        ),
-                        // TODO(logic): open collection options menu.
-                        onMoreTap: () {},
-                      );
-                    },
-                    childCount: data.collections.length,
-                  ),
+                  delegate: SliverChildBuilderDelegate((
+                    BuildContext context,
+                    int index,
+                  ) {
+                    final Collection collection = data.collections[index];
+                    return CollectionGridCard(
+                      collection: collection,
+                      itemCount: data.countInCollection(collection.id),
+                      previewItems: data.previewItemsInCollection(
+                        collection.id,
+                      ),
+                      onTap: () => AppNavigator.openCollection(
+                        context,
+                        collection.id,
+                        tabIndex: tabIndex,
+                      ),
+                      // TODO(logic): open collection options menu.
+                      onMoreTap: () {},
+                    );
+                  }, childCount: data.collections.length),
                 )
               : SliverList.separated(
                   itemCount: data.collections.length,

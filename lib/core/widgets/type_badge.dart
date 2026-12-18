@@ -10,7 +10,7 @@ import '../theme/app_typography.dart';
 /// ("Social Post", "Article", "Website"...).
 ///
 /// MOCKUP.md 4.8: 11px medium, 6px horizontal padding, 4px radius, either a
-/// neutral surfaceAlt pair or a tinted olive/sand pair.
+/// neutral surfaceAlt pair or a per-type tinted pair (see AppColors).
 class TypeBadge extends StatelessWidget {
   const TypeBadge({required this.type, this.tinted = true, super.key});
 

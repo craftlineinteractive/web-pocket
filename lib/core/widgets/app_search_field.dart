@@ -51,9 +51,7 @@ class AppSearchField extends StatelessWidget {
               left: AppSpacing.x14,
               right: AppSpacing.xxs,
             ),
-            decoration: BoxDecoration(
-              borderRadius: borderRadius,
-            ),
+            decoration: BoxDecoration(borderRadius: borderRadius),
             child: Row(
               children: <Widget>[
                 Icon(AppIcons.search, size: 20, color: c.textSecondary),

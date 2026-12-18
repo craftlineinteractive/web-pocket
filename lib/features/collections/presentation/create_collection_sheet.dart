@@ -41,9 +41,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
               children: <Widget>[
                 Text(
                   AppStrings.createCollectionNameLabel,
-                  style: context.text.fieldLabel.copyWith(
-                    color: c.textPrimary,
-                  ),
+                  style: context.text.fieldLabel.copyWith(color: c.textPrimary),
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -70,9 +68,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: TextField(
-                      style: context.text.bodyMd.copyWith(
-                        color: c.textPrimary,
-                      ),
+                      style: context.text.bodyMd.copyWith(color: c.textPrimary),
                       cursorColor: c.primary,
                       textInputAction: TextInputAction.next,
                       decoration: _fieldDecoration(
@@ -104,9 +100,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
-                    style: context.text.bodySm.copyWith(
-                      color: c.textTertiary,
-                    ),
+                    style: context.text.bodySm.copyWith(color: c.textTertiary),
                   ),
                 ),
               ],
@@ -141,8 +135,8 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
             const SizedBox(height: AppSpacing.xs),
             Row(
               children: <Widget>[
-                for (final String key in AppIcons.collectionPickerKeys) ...<
-                    Widget>[
+                for (final String key
+                    in AppIcons.collectionPickerKeys) ...<Widget>[
                   if (key != AppIcons.collectionPickerKeys.first)
                     const SizedBox(width: AppSpacing.xs),
                   Expanded(
