@@ -33,7 +33,7 @@ class AppSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final BorderRadius borderRadius = BorderRadius.circular(radius);
+    final BorderRadius borderRadius = AppRadii.all(radius);
 
     return Semantics(
       button: true,
@@ -46,7 +46,10 @@ class AppSearchField extends StatelessWidget {
           borderRadius: borderRadius,
           child: Container(
             height: AppSpacing.searchFieldHeight,
-            padding: const EdgeInsets.only(left: 14, right: 4),
+            padding: const EdgeInsets.only(
+              left: AppSpacing.x14,
+              right: AppSpacing.xxs,
+            ),
             decoration: BoxDecoration(
               borderRadius: borderRadius,
               border: Border.all(color: c.border),

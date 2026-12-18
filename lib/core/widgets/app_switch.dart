@@ -39,7 +39,7 @@ class AppSwitch extends StatelessWidget {
             child: Container(
               width: AppSpacing.switchWidth,
               height: AppSpacing.switchHeight,
-              padding: const EdgeInsets.all(3),
+              padding: const EdgeInsets.all(AppSpacing.x3),
               decoration: BoxDecoration(
                 color: track,
                 borderRadius: AppRadii.pillRadius,

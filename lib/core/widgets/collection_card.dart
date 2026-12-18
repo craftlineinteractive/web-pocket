@@ -42,7 +42,7 @@ class CollectionCard extends StatelessWidget {
           onTap: onTap,
           borderRadius: AppRadii.cardRadius,
           child: Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
               borderRadius: AppRadii.cardRadius,
               border: Border.all(color: c.border),
@@ -54,7 +54,7 @@ class CollectionCard extends StatelessWidget {
                   height: AppSpacing.collectionTileSize,
                   decoration: BoxDecoration(
                     color: sand ? c.thumbnailSandBg : c.thumbnailOliveBg,
-                    borderRadius: BorderRadius.circular(AppRadii.sm),
+                    borderRadius: AppRadii.chipRadius,
                   ),
                   child: Icon(
                     collectionIcon(collection.iconKey),

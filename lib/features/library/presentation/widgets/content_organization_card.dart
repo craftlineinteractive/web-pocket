@@ -105,7 +105,9 @@ class ContentOrganizationCard extends StatelessWidget {
               TextButton(
                 onPressed: onEditTagsTap,
                 style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xxs,
+                  ),
                   minimumSize: const Size(
                     AppSpacing.minTapTarget,
                     AppSpacing.minTapTarget,
@@ -129,7 +131,7 @@ class ContentOrganizationCard extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 26),
+            padding: const EdgeInsets.only(left: AppSpacing.x26),
             child: tags.isEmpty
                 ? Text(
                     AppStrings.contentDetailsNoTags,

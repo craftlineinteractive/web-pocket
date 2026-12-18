@@ -113,7 +113,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
     if (widget.multiline) {
       return Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
           color: background,
           borderRadius: AppRadii.cardRadius,
@@ -125,7 +125,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
     return Container(
       height: widget.height ?? AppSpacing.inputHeight,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
       decoration: BoxDecoration(
         color: background,
         borderRadius: AppRadii.cardRadius,

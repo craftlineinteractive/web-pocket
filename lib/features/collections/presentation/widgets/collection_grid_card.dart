@@ -192,7 +192,10 @@ class _CoverPreview extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.x6,
+                vertical: AppSpacing.x2,
+              ),
               decoration: BoxDecoration(
                 color: pillBg,
                 borderRadius: AppRadii.pillRadius,

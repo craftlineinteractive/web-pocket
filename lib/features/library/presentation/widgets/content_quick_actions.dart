@@ -39,7 +39,9 @@ class ContentQuickActions extends StatelessWidget {
             onPressed: onDeleteTap,
             style: TextButton.styleFrom(
               foregroundColor: c.error,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.xxs,
+              ),
               minimumSize: const Size(
                 AppSpacing.minTapTarget,
                 AppSpacing.minTapTarget,

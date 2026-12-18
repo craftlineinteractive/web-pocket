@@ -37,7 +37,9 @@ class SaveContentTypeSection extends StatelessWidget {
               borderRadius: AppRadii.cardRadius,
               child: Container(
                 height: AppSpacing.inputHeight,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.x14,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: AppRadii.cardRadius,
                   border: appBorder(c.border),
@@ -61,12 +63,12 @@ class SaveContentTypeSection extends StatelessWidget {
                     Flexible(
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
+                          horizontal: AppSpacing.xs,
+                          vertical: AppSpacing.x2,
                         ),
                         decoration: BoxDecoration(
                           color: c.surfaceAlt,
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: AppRadii.tinyRadius,
                           border: appBorder(c.border),
                         ),
                         child: Text(
@@ -88,7 +90,7 @@ class SaveContentTypeSection extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
           child: Text(
             AppStrings.saveContentTypeHelper,
             style: context.text.bodySm.copyWith(color: c.textTertiary),

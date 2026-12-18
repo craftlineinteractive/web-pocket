@@ -810,3 +810,43 @@ from Dark.
   subscription_screen 5, collection_details_screen 4, collections_screen 3,
   saved_screen 3, home_screen 1, search_screen 2, create_collection_sheet 1,
   save widget files 3, search_filter_accordion 1).
+## B4 - Tokens and restyle prep (branch `ui/b4-tokens-restyle-prep`)
+
+### Step 0 - pre-flight
+
+- B3 branch clean (only untracked `assets/web-pocket.png`). Merged into
+  `main` with `--no-ff`: `00399b1` "merge: B3 save, search, settings and
+  subscription UI". Branch `ui/b4-tokens-restyle-prep` created from `main`.
+- Baseline: `flutter analyze` clean, 20/20 tests pass.
+- Baseline screenshots: 18 views (S01-S07, S09, S10 in light and dark) at
+  1440x3120 @ 560dpi (411dp), saved in `docs/restyle_previews/baseline/`
+  (4.9 MB, under the 5 MB limit, committed).
+- S10 header fix re-checked at 360x640dp, font scale 1.3: "Restore
+  Purchases" fits on one line, no overflow. Emulator reset afterwards.
+- Pixel diff method: Python + Pillow (installed in the user site, outside
+  the repo). Compares the app area only (crop y 140..2940) so the status
+  bar clock and the system navigation bar are excluded.
+
+### B4 Commit 0 - `docs(previews): add restyle baseline screenshots`
+
+- **Files**: `docs/restyle_previews/baseline/*.png` (18 images),
+  `docs/BUILD_LOG.md`.
+- **Note**: baseline images are the "before" reference for the pixel diffs
+  of commits 1 and 2.
+
+### B4 Commit 1 - `refactor(theme): tokenize remaining radius and spacing literals`
+
+- **Files**: `lib/core/theme/app_spacing.dart`, `lib/core/theme/app_colors.dart`,
+  `lib/core/widgets/*.dart`, `lib/features/**` (30 files), `docs/BUILD_LOG.md`.
+- **Tokens added (exact values, no visual change)**:
+  - `AppSpacing`: `x2=2, x3=3, x5=5, x6=6, x10=10, x14=14, x26=26`.
+  - `AppRadii`: `tiny=4, xs=6, sheet=28` plus `tinyRadius`, `xsRadius`,
+    `sheetRadius` and `all(value)` for caller-passed radii.
+  - `AppColors.transparent = Color(0x00000000)` replaces the 5
+    `Colors.transparent` uses (all are Material widget style/barrier values).
+  - `AppElevation.menuShadow = Color(0x28000000)` replaces the raw shadow
+    color in `item_action_menu.dart`.
+- **Result**: 52 numeric `EdgeInsets` and 12 `Radius.circular` literals
+  outside `lib/core/theme/` now use tokens.
+- **Pixel diff**: 18/18 views IDENTICAL (Pillow, app area crop).
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark.

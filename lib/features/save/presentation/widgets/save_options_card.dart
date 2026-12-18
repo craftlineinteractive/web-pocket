@@ -34,7 +34,7 @@ class SaveOptionsCard extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AppSpacing.x14),
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: AppRadii.cardRadius,
@@ -116,7 +116,10 @@ class _AddTagChip extends StatelessWidget {
           onTap: onTap,
           borderRadius: AppRadii.chipRadius,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x10,
+              vertical: AppSpacing.x5,
+            ),
             decoration: BoxDecoration(
               borderRadius: AppRadii.chipRadius,
               border: appBorder(c.border),

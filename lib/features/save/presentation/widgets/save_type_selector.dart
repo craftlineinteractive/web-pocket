@@ -33,7 +33,7 @@ class SaveTypeSelector extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Container(
-          padding: const EdgeInsets.all(4),
+          padding: const EdgeInsets.all(AppSpacing.xxs),
           decoration: BoxDecoration(
             color: c.surfaceAlt,
             borderRadius: AppRadii.cardRadius,
@@ -98,18 +98,18 @@ class _TypeButton extends StatelessWidget {
       selected: selected,
       label: label,
       child: Material(
-        color: selected ? c.primary : Colors.transparent,
+        color: selected ? c.primary : AppColors.transparent,
         borderRadius: AppRadii.chipRadius,
         child: InkWell(
           onTap: onTap,
           borderRadius: AppRadii.chipRadius,
           child: Container(
             height: AppSpacing.minTapTarget,
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
             decoration: BoxDecoration(
               borderRadius: AppRadii.chipRadius,
               border: Border.all(
-                color: selected ? c.primary : Colors.transparent,
+                color: selected ? c.primary : AppColors.transparent,
               ),
             ),
             child: Row(

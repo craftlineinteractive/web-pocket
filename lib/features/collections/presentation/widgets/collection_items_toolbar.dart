@@ -45,7 +45,10 @@ class CollectionItemsToolbar extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.xs),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.xs,
+                vertical: AppSpacing.x2,
+              ),
               decoration: BoxDecoration(
                 color: c.surfaceAlt,
                 borderRadius: AppRadii.pillRadius,
@@ -68,7 +71,9 @@ class CollectionItemsToolbar extends StatelessWidget {
               child: TextButton(
                 onPressed: onSortTap,
                 style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.x6,
+                  ),
                   minimumSize: const Size(0, AppSpacing.minTapTarget),
                 ),
                 child: Row(
@@ -84,7 +89,7 @@ class CollectionItemsToolbar extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 2),
+                    const SizedBox(width: AppSpacing.x2),
                     Icon(Icons.expand_more, size: 16, color: c.textSecondary),
                   ],
                 ),

@@ -21,7 +21,7 @@ class ViewModeToggle extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Container(
-      padding: const EdgeInsets.all(2),
+      padding: const EdgeInsets.all(AppSpacing.x2),
       decoration: BoxDecoration(
         color: c.surfaceAlt,
         borderRadius: AppRadii.chipRadius,
@@ -75,9 +75,9 @@ class _ModeButton extends StatelessWidget {
       ),
       padding: EdgeInsets.zero,
       style: IconButton.styleFrom(
-        backgroundColor: selected ? c.surface : Colors.transparent,
+        backgroundColor: selected ? c.surface : AppColors.transparent,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(6)),
+          borderRadius: AppRadii.xsRadius,
         ),
       ),
       icon: Icon(

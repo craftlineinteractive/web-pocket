@@ -32,7 +32,7 @@ class SecondaryButton extends StatelessWidget {
           foregroundColor: c.textPrimary,
           side: BorderSide(color: c.border),
           minimumSize: Size(AppSpacing.minTapTarget, height),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
           shape: const RoundedRectangleBorder(
             borderRadius: AppRadii.cardRadius,
           ),
@@ -44,7 +44,7 @@ class SecondaryButton extends StatelessWidget {
           children: <Widget>[
             if (icon != null) ...<Widget>[
               Icon(icon, size: 18, color: c.textSecondary),
-              const SizedBox(width: 6),
+              const SizedBox(width: AppSpacing.x6),
             ],
             Flexible(
               child: Text(

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
 /// The "Go Pro" pill in every screen header (MOCKUP.md 4.3).
@@ -42,7 +43,7 @@ class ProChip extends StatelessWidget {
           customBorder: const StadiumBorder(),
           child: Container(
             height: 32,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             alignment: Alignment.center,
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -52,7 +53,7 @@ class ProChip extends StatelessWidget {
                   size: soft ? 17 : 16,
                   color: c.primary,
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppSpacing.x6),
                 Text(
                   AppStrings.goPro,
                   maxLines: 1,

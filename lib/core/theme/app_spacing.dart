@@ -13,6 +13,15 @@ abstract final class AppSpacing {
   static const double lg = 24; // space-lg
   static const double xl = 32; // space-xl
 
+  // Exact leftover values (B4 tokenization; numbers unchanged)
+  static const double x2 = 2;
+  static const double x3 = 3;
+  static const double x5 = 5;
+  static const double x6 = 6;
+  static const double x10 = 10;
+  static const double x14 = 14;
+  static const double x26 = 26;
+
   // Role values
   /// 20px - horizontal padding on every scrolling screen (`px-5`).
   static const double screenPadding = 20;
@@ -82,6 +91,11 @@ abstract final class AppSpacing {
 
 /// Corner radii from MOCKUP.md section 3.4.
 abstract final class AppRadii {
+  // Exact leftover values (B4 tokenization; numbers unchanged)
+  static const double tiny = 4; // type badges and small labels
+  static const double xs = 6; // tag chips, toggle segment
+  static const double sheet = 28; // bottom sheet and dialog corners
+
   static const double sm = 8; // chips, small icon tiles (`rounded-lg`)
   static const double md = 12; // cards, search field, buttons (`rounded-xl`)
   static const double lg = 16; // large cards (`rounded-2xl`)
@@ -93,10 +107,22 @@ abstract final class AppRadii {
       BorderRadius.all(Radius.circular(lg));
   static const BorderRadius pillRadius =
       BorderRadius.all(Radius.circular(pill));
+  static const BorderRadius tinyRadius =
+      BorderRadius.all(Radius.circular(tiny));
+  static const BorderRadius xsRadius = BorderRadius.all(Radius.circular(xs));
+  static const BorderRadius sheetRadius =
+      BorderRadius.vertical(top: Radius.circular(sheet));
+
+  /// Wraps a radius value passed in by a caller.
+  static BorderRadius all(double value) =>
+      BorderRadius.all(Radius.circular(value));
 }
 
 /// Elevations / shadows from MOCKUP.md section 3.5.
 abstract final class AppElevation {
+  /// Shadow color for the anchored item action menu (exact `0x28000000`).
+  static const Color menuShadow = Color(0x28000000);
+
   /// `0 1px 3px rgba(0,0,0,0.02)` - saved item rows on S01/S02.
   static const List<BoxShadow> card = <BoxShadow>[
     BoxShadow(color: Color(0x05000000), offset: Offset(0, 1), blurRadius: 3),

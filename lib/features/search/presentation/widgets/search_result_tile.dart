@@ -31,7 +31,7 @@ class SearchResultTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: AppRadii.cardRadius,
           child: Container(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(AppSpacing.x14),
             decoration: BoxDecoration(
               borderRadius: AppRadii.cardRadius,
               border: appBorder(c.border),
@@ -69,12 +69,12 @@ class SearchResultTile extends StatelessWidget {
                         children: <Widget>[
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
+                              horizontal: AppSpacing.x6,
+                              vertical: AppSpacing.x2,
                             ),
                             decoration: BoxDecoration(
                               color: c.primaryContainer,
-                              borderRadius: BorderRadius.circular(4),
+                              borderRadius: AppRadii.tinyRadius,
                             ),
                             child: Text(
                               badgeLabel,

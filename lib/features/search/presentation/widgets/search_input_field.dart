@@ -31,7 +31,10 @@ class SearchInputField extends StatelessWidget {
 
     return Container(
       height: AppSpacing.inputHeight,
-      padding: const EdgeInsets.only(left: 14, right: 2),
+      padding: const EdgeInsets.only(
+        left: AppSpacing.x14,
+        right: AppSpacing.x2,
+      ),
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: AppRadii.cardRadius,

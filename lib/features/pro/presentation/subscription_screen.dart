@@ -56,7 +56,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         style: TextButton.styleFrom(
                           minimumSize:
                               const Size(AppSpacing.minTapTarget, 44),
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.xs,
+                          ),
                           foregroundColor: c.primary,
                         ),
                         // TODO(logic): restore purchases through Google Play.
@@ -92,7 +94,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     _SectionHeader(label: AppStrings.proBenefitsHeader),
                     const SizedBox(height: AppSpacing.xs),
                     Container(
-                      padding: const EdgeInsets.all(14),
+                      padding: const EdgeInsets.all(AppSpacing.x14),
                       decoration: BoxDecoration(
                         color: c.surface,
                         borderRadius: AppRadii.largeCardRadius,
@@ -172,7 +174,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           minimumSize: const Size.fromHeight(
                             AppSpacing.primaryButtonHeight,
                           ),
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.md,
+                          ),
                           textStyle: context.text.buttonLarge,
                           shape: const RoundedRectangleBorder(
                             borderRadius: AppRadii.largeCardRadius,
@@ -342,7 +346,7 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 4),
+      padding: const EdgeInsets.only(left: AppSpacing.xxs),
       child: Text(
         label,
         style: context.text.sectionCaptionSm.copyWith(
@@ -367,7 +371,7 @@ class _LegalLink extends StatelessWidget {
       onPressed: onTap,
       style: TextButton.styleFrom(
         minimumSize: const Size(44, 40),
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
         foregroundColor: c.textSecondary,
       ),
       child: Text(

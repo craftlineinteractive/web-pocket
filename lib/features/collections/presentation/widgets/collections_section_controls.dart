@@ -55,8 +55,8 @@ class CollectionsSectionControls extends StatelessWidget {
                 const SizedBox(width: AppSpacing.xs),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
+                    horizontal: AppSpacing.xs,
+                    vertical: AppSpacing.x2,
                   ),
                   decoration: BoxDecoration(
                     color: c.surface,
@@ -81,7 +81,9 @@ class CollectionsSectionControls extends StatelessWidget {
                   child: TextButton(
                     onPressed: onSortTap,
                     style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.x6,
+                      ),
                       minimumSize: const Size(0, AppSpacing.minTapTarget),
                     ),
                     child: Row(
@@ -97,7 +99,7 @@ class CollectionsSectionControls extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 2),
+                        const SizedBox(width: AppSpacing.x2),
                         Icon(
                           Icons.keyboard_arrow_down,
                           size: 18,

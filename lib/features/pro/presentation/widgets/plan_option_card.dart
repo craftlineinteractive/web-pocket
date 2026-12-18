@@ -49,7 +49,7 @@ class PlanOptionCard extends StatelessWidget {
               ),
             ),
             child: Material(
-              color: Colors.transparent,
+              color: AppColors.transparent,
               borderRadius: radius,
               child: InkWell(
                 onTap: onTap,
@@ -154,8 +154,8 @@ class PlanOptionCard extends StatelessWidget {
               right: AppSpacing.md,
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 2,
+                  horizontal: AppSpacing.x10,
+                  vertical: AppSpacing.x2,
                 ),
                 decoration: BoxDecoration(
                   color: c.primary,

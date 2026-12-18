@@ -6,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 /// value. Values are exact Tailwind tokens lifted from the Stitch HTML.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
+  /// Fully transparent color for Material surfaces and barriers.
+  static const Color transparent = Color(0x00000000);
+
   const AppColors({
     required this.primary,
     required this.primaryHover,

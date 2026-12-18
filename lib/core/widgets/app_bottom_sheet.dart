@@ -31,7 +31,7 @@ class AppBottomSheet extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: c.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          borderRadius: AppRadii.sheetRadius,
           border: Border(top: BorderSide(color: c.border)),
         ),
         child: SafeArea(
@@ -44,7 +44,10 @@ class AppBottomSheet extends StatelessWidget {
               children: <Widget>[
                 Center(
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 12, bottom: 6),
+                    padding: const EdgeInsets.only(
+                      top: AppSpacing.sm,
+                      bottom: AppSpacing.x6,
+                    ),
                     child: Container(
                       width: 40,
                       height: 4,
@@ -67,7 +70,7 @@ class AppBottomSheet extends StatelessWidget {
                     children: <Widget>[
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.only(top: 4),
+                          padding: const EdgeInsets.only(top: AppSpacing.xxs),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,

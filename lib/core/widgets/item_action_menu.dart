@@ -38,7 +38,7 @@ class ItemActionMenu extends StatelessWidget {
       context: anchorContext,
       barrierDismissible: true,
       barrierLabel: MaterialLocalizations.of(anchorContext).modalBarrierDismissLabel,
-      barrierColor: Colors.transparent,
+      barrierColor: AppColors.transparent,
       transitionDuration: const Duration(milliseconds: 140),
       pageBuilder: (BuildContext dialogContext, _, _) {
         return _AnchoredMenuOverlay(
@@ -77,7 +77,7 @@ class ItemActionMenu extends StatelessWidget {
     return Material(
       color: c.surface,
       elevation: 8,
-      shadowColor: const Color(0x28000000),
+      shadowColor: AppElevation.menuShadow,
       borderRadius: AppRadii.cardRadius,
       child: Container(
         width: 224,
@@ -93,7 +93,12 @@ class ItemActionMenu extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Padding(
-                padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.x14,
+                  AppSpacing.x10,
+                  AppSpacing.x14,
+                  AppSpacing.xs,
+                ),
                 child: Text(
                   AppStrings.itemOptionsHeader,
                   maxLines: 1,
@@ -255,7 +260,10 @@ class _MenuRow extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppSpacing.minTapTarget),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x14,
+              vertical: AppSpacing.x10,
+            ),
             child: Row(
               children: <Widget>[
                 Icon(icon, size: 18, color: iconColor),

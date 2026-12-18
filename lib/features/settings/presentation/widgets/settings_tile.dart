@@ -54,7 +54,12 @@ class SettingsTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.x14,
+            AppSpacing.sm,
+            AppSpacing.x10,
+            AppSpacing.sm,
+          ),
           child: Row(
             children: <Widget>[
               Container(
@@ -66,7 +71,7 @@ class SettingsTile extends StatelessWidget {
                 ),
                 child: Icon(icon, size: 21, color: c.textSecondary),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AppSpacing.x14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

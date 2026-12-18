@@ -20,10 +20,13 @@ class TagChip extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xxs,
+      ),
       decoration: BoxDecoration(
         color: c.surfaceAlt,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: AppRadii.xsRadius,
         border: appBorder(c.border),
       ),
       child: Row(
@@ -36,7 +39,7 @@ class TagChip extends StatelessWidget {
             style: context.text.badge.copyWith(color: c.textPrimary),
           ),
           if (onRemove != null) ...<Widget>[
-            const SizedBox(width: 4),
+            const SizedBox(width: AppSpacing.xxs),
             GestureDetector(
               onTap: onRemove,
               child: Icon(Icons.close, size: 14, color: c.textSecondary),

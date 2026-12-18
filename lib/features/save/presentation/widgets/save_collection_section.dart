@@ -50,7 +50,7 @@ class SaveCollectionSection extends StatelessWidget {
                   minHeight: AppSpacing.tallFieldHeight,
                 ),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
+                  horizontal: AppSpacing.x14,
                   vertical: AppSpacing.xs,
                 ),
                 decoration: BoxDecoration(
@@ -110,7 +110,7 @@ class SaveCollectionSection extends StatelessWidget {
           onPressed: onCreateCollectionTap,
           style: TextButton.styleFrom(
             minimumSize: const Size(AppSpacing.minTapTarget, 44),
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
             foregroundColor: c.primary,
           ),
           icon: const Icon(AppIcons.add, size: 15),

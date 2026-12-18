@@ -58,7 +58,7 @@ class TypeThumbnail extends StatelessWidget {
           DecoratedBox(
             decoration: BoxDecoration(
               color: background,
-              borderRadius: BorderRadius.circular(radius),
+              borderRadius: AppRadii.all(radius),
               border: Border.all(color: c.border.withValues(alpha: 0.5)),
             ),
             child: SizedBox(
@@ -69,15 +69,15 @@ class TypeThumbnail extends StatelessWidget {
           ),
           if (badgeIcon != null)
             Positioned(
-              right: 4,
-              bottom: 4,
+              right: AppSpacing.xxs,
+              bottom: AppSpacing.xxs,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: foreground,
                   shape: BoxShape.circle,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(2),
+                  padding: const EdgeInsets.all(AppSpacing.x2),
                   child: Icon(
                     badgeIcon,
                     size: badgeIconSize,

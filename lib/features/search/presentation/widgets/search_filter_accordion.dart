@@ -54,7 +54,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
     ];
 
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: AppRadii.cardRadius,
@@ -70,7 +70,9 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
               onTap: widget.onToggle,
               borderRadius: AppRadii.chipRadius,
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  vertical: AppSpacing.xxs,
+                ),
                 child: Row(
                   children: <Widget>[
                     Icon(AppIcons.tune, size: 16, color: c.primary),
@@ -133,7 +135,9 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                   onPressed: widget.onClear,
                   style: TextButton.styleFrom(
                     minimumSize: const Size(44, 40),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                    ),
                     foregroundColor: c.textSecondary,
                   ),
                   child: Text(
@@ -153,7 +157,9 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                     borderRadius: AppRadii.chipRadius,
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 40),
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.x14,
+                      ),
                       alignment: Alignment.center,
                       child: Text(
                         AppStrings.searchApplyAction,
@@ -238,12 +244,15 @@ class _SmallChip extends StatelessWidget {
       label: label,
       child: Material(
         color: selected ? c.primary : c.surfaceAlt,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.tinyRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: AppRadii.tinyRadius,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.xs,
+              vertical: AppSpacing.xxs,
+            ),
             child: Text(
               label,
               maxLines: 1,

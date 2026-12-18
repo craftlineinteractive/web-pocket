@@ -31,7 +31,10 @@ class CollectionPickerRow extends StatelessWidget {
           borderRadius: AppRadii.chipRadius,
           child: Container(
             constraints: const BoxConstraints(minHeight: 36),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x10,
+              vertical: AppSpacing.x6,
+            ),
             decoration: BoxDecoration(
               borderRadius: AppRadii.chipRadius,
               border: appBorder(c.border),
@@ -49,7 +52,7 @@ class CollectionPickerRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppSpacing.x6),
                 Icon(Icons.unfold_more, size: 16, color: c.textTertiary),
               ],
             ),

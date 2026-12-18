@@ -76,7 +76,10 @@ class _StatCard extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.x10,
+      ),
       decoration: BoxDecoration(
         color: c.surfaceAlt,
         borderRadius: AppRadii.cardRadius,

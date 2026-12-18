@@ -42,15 +42,17 @@ class SavedListToolbar extends StatelessWidget {
                       context.text.sectionTitle.copyWith(color: c.textPrimary),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.xs),
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: c.surfaceAlt,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: AppRadii.pillRadius,
                 ),
                 child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                    vertical: AppSpacing.x2,
+                  ),
                   child: Text(
                     '$itemCount ${AppStrings.savedItemsSuffix}',
                     maxLines: 1,
@@ -67,7 +69,7 @@ class SavedListToolbar extends StatelessWidget {
         TextButton(
           onPressed: onSortTap,
           style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
             minimumSize: const Size(0, AppSpacing.minTapTarget),
             tapTargetSize: MaterialTapTargetSize.padded,
           ),
