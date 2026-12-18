@@ -1021,3 +1021,16 @@ from Dark.
   candidate builds; each candidate release APK installed and captured. The
   app's default build (`AppPalette.active = current`) is unchanged from
   commit 7.
+### B4 Commit 8b - `fix(ui): single-line S02 toolbar with capped count pill and sort control`
+
+- **Files**: `lib/features/library/presentation/widgets/saved_list_toolbar.dart`.
+- **Why**: the new all-screens overflow matrix (commit 9) found the S02
+  toolbar still used the pre-B4 unconstrained sort `TextButton` and a
+  non-shrinking count pill; with the wide test font it overflowed by 33px on
+  the right at 360x640.
+- **Fix**: same pattern as S03/S04: `ConstrainedBox` on the sort button
+  (`AppSpacing.sortControlMaxWidth = 132`) with ellipsizing label, the count
+  pill capped at `AppSpacing.countPillMaxWidth = 72` with ellipsis.
+- **Verification**: matrix test passes; emulator at 360x640 shows
+  "All Saved 30 items  Recently Saved v  [list icon]" on one line with full
+  copy and no truncation (`/tmp/c9_s02_360_air.png`, airplane mode on).
