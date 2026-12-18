@@ -9,6 +9,10 @@ import 'package:webpocket/features/collections/presentation/collection_details_s
 import 'package:webpocket/features/collections/presentation/collections_screen.dart';
 import 'package:webpocket/features/collections/presentation/create_collection_sheet.dart';
 import 'package:webpocket/features/library/presentation/content_details_screen.dart';
+import 'package:webpocket/features/pro/presentation/subscription_screen.dart';
+import 'package:webpocket/features/save/presentation/save_content_screen.dart';
+import 'package:webpocket/features/search/presentation/search_screen.dart';
+import 'package:webpocket/features/settings/presentation/settings_screen.dart';
 
 /// Smoke + B2 screen tests.
 ///
@@ -103,7 +107,7 @@ void main() {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Coming soon'), findsOneWidget);
+    expect(find.text('Customize your experience.'), findsOneWidget);
     // IndexedStack keeps Home mounted while Settings is shown.
     expect(find.text('Your Library', skipOffstage: false), findsOneWidget);
   });
@@ -260,6 +264,177 @@ void main() {
       const ContentDetailsScreen(itemId: 'item-02'),
       const ContentDetailsScreen(itemId: 'item-29'),
       const CreateCollectionSheet(),
+    ];
+
+    for (final Size size in sizes) {
+      for (final double scale in <double>[1.0, 1.3]) {
+        for (final Widget screen in screens) {
+          await pumpScreen(
+            tester,
+            screen,
+            size: size,
+            textScale: scale,
+          );
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'overflow for ${screen.runtimeType} at $size scale $scale',
+          );
+        }
+      }
+    }
+  });
+
+  testWidgets('B3 screens build in light and dark',
+      (WidgetTester tester) async {
+    final List<(Widget, String)> screens = <(Widget, String)>[
+      (const SaveContentScreen(), 'Save Content'),
+      (const SearchScreen(), 'Filter Interaction Reference'),
+      (const SettingsScreen(), 'Customize your experience.'),
+      (const SubscriptionScreen(), 'Get More From Your Library'),
+    ];
+
+    for (final (Widget screen, String marker) in screens) {
+      for (final Brightness b in Brightness.values) {
+        await pumpScreen(tester, screen, brightness: b);
+        expect(find.text(marker), findsWidgets);
+        expect(tester.takeException(), isNull);
+      }
+    }
+  });
+
+  testWidgets('S06 opens from S01 and S04 with the collection preselected',
+      (WidgetTester tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Save New Content'));
+    await tester.pumpAndSettle();
+    expect(find.text('Save Content'), findsOneWidget);
+    expect(find.text('Work Resources'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Save to Library'));
+    await tester.tap(find.text('Save to Library'));
+    await tester.pumpAndSettle();
+    expect(find.text('Save Content'), findsNothing);
+
+    await tester.tap(find.text('Collections'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reading List').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add Content').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Save Content'), findsOneWidget);
+    expect(find.text('Reading List'), findsOneWidget);
+    expect(find.text('12 items saved'), findsOneWidget);
+  });
+
+  testWidgets('S07 opens from S01, S02 and S03', (WidgetTester tester) async {
+    await pumpApp(tester);
+
+    await tester.tap(find.text('Search saved content...'));
+    await tester.pumpAndSettle();
+    expect(find.text('Filter Interaction Reference'), findsOneWidget);
+    await tester.tap(find.byTooltip('Go back'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Search your saved content...'));
+    await tester.pumpAndSettle();
+    expect(find.text('Filter Interaction Reference'), findsOneWidget);
+    await tester.tap(find.byTooltip('Go back'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Collections'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Search collections...'));
+    await tester.pumpAndSettle();
+    expect(find.text('Filter Interaction Reference'), findsOneWidget);
+    await tester.tap(find.byTooltip('Go back'));
+    await tester.pumpAndSettle();
+    expect(find.text('My Collections'), findsOneWidget);
+  });
+
+  testWidgets('every Go Pro chip opens S10 and back returns',
+      (WidgetTester tester) async {
+    Future<void> expectProOpensS10() async {
+      await tester.tap(find.text('Go Pro').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Get More From Your Library'), findsOneWidget);
+      await tester.tap(find.byTooltip('Go back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get More From Your Library'), findsNothing);
+    }
+
+    await pumpApp(tester);
+    await expectProOpensS10(); // S01
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    await expectProOpensS10(); // S02
+
+    await tester.tap(find.text('Collections'));
+    await tester.pumpAndSettle();
+    await expectProOpensS10(); // S03
+
+    await tester.tap(find.text('Reading List').first);
+    await tester.pumpAndSettle();
+    await expectProOpensS10(); // S04
+    await tester.tap(find.byTooltip('Go back'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await expectProOpensS10(); // S09
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Minimal Workspace Inspiration'));
+    await tester.pumpAndSettle();
+    await expectProOpensS10(); // S05
+    await tester.tap(find.byTooltip('Go back'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Save New Content'));
+    await tester.pumpAndSettle();
+    await expectProOpensS10(); // S06
+  });
+
+  testWidgets('S07 filter accordion expands and S10 plan selection changes',
+      (WidgetTester tester) async {
+    await pumpScreen(tester, const SearchScreen());
+    expect(find.text('CONTENT TYPE'), findsNothing);
+    await tester.ensureVisible(find.text('Filter Interaction Reference'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Filter Interaction Reference'));
+    await tester.pumpAndSettle();
+    expect(find.text('CONTENT TYPE'), findsOneWidget);
+    await tester.ensureVisible(find.text('Today'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Today'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await pumpScreen(tester, const SubscriptionScreen());
+    await tester.ensureVisible(find.text('Monthly'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Monthly'));
+    await tester.pumpAndSettle();
+    expect(find.text('Monthly'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('B3 screens do not overflow at required sizes and text scales',
+      (WidgetTester tester) async {
+    const List<Size> sizes = <Size>[
+      Size(360, 640),
+      Size(412, 915),
+      Size(411, 851),
+    ];
+    final List<Widget> screens = <Widget>[
+      const SaveContentScreen(),
+      const SearchScreen(),
+      const SettingsScreen(),
+      const SubscriptionScreen(),
     ];
 
     for (final Size size in sizes) {

@@ -152,4 +152,148 @@ abstract final class AppStrings {
       'Quick actions available under More menu';
   static const String contentDetailsDelete = 'Delete';
   static const String contentDetailsNotFound = 'Content not found';
+
+  // Shared B3
+  static const String clearSearchTooltip = 'Clear search';
+  static const String typeImageSingular = 'Image';
+
+  // S06 Save New Content
+  static const String saveTitle = 'Save Content';
+  static const String saveSubtitle = 'Keep anything worth saving.';
+  static const String saveTypePrompt = 'What would you like to save?';
+  static const String saveTypeLink = 'Link';
+  static const String saveTypeNote = 'Note';
+  static const String saveTypeCustom = 'Custom';
+  static const String saveAddLinkTitle = 'Add a Link';
+  static const String saveAddLinkHelper =
+      'Paste a link from any website or social platform.';
+  static const String saveUrlHint = 'Paste your URL here...';
+  static const String saveUrlInitial = 'https://designsystems.io/foundations';
+  static const String savePaste = 'Paste';
+  static const String savePasteClipboard = 'Paste from Clipboard';
+  static const String savePasteHelper = 'Websites, posts, articles & more';
+  static const String saveContentTypeLabel = 'Content Type';
+  static const String saveContentTypeAutomatic = 'Automatic';
+  static const String saveContentTypeBadge = 'Article / Guide';
+  static const String saveContentTypeHelper =
+      'Automatically classified into Website, Social, Video, Image, '
+      'Article, or Other.';
+  static const String saveAdditionalDetails = 'Additional Details';
+  static const String saveTitleLabel = 'Title';
+  static const String saveTitleHint = 'Enter content title';
+  static const String saveTitleInitial = 'Color Tokens & Semantic Palettes';
+  static const String saveDescriptionLabel = 'Description';
+  static const String saveDescriptionHint =
+      'Add a short description (optional)';
+  static const String saveDescriptionInitial =
+      'Practical architecture for multi-theme digital utilities.';
+  static const String saveToCollection = 'Save To Collection';
+  static const String saveItemsSavedSuffix = 'items saved';
+  static const String saveCreateCollection = 'Create Collection';
+  static const String saveAddToFavorites = 'Add to Favorites';
+  static const String saveTagsLabel = 'Tags';
+  static const String saveAddTag = 'Add Tag';
+  static const String saveToLibrary = 'Save to Library';
+  static const String saveFavoriteTooltip = 'Add to Favorites';
+
+  // S07 Search
+  static const String searchHint = 'Search anything...';
+  static const String searchInitialQuery = 'design';
+  static const String searchFilterReferenceTitle = 'Filter Interaction Reference';
+  static const String searchFilterContentType = 'CONTENT TYPE';
+  static const String searchFilterDateSaved = 'DATE SAVED';
+  static const String searchFilterCollection = 'COLLECTION';
+  static const String searchAllCollections = 'All Collections';
+  static const String searchDateAnyTime = 'Any Time';
+  static const String searchDateToday = 'Today';
+  static const String searchDateLast7Days = 'Last 7 Days';
+  static const String searchDateLast30Days = 'Last 30 Days';
+  static const String searchClearAction = 'Clear';
+  static const String searchApplyAction = 'Apply';
+
+  // S09 Settings
+  static const String settingsSubtitle = 'Customize your experience.';
+  static const String settingsSectionAppearance = 'APPEARANCE';
+  static const String settingsSectionDataStorage = 'DATA & STORAGE';
+  static const String settingsSectionPrivacy = 'PRIVACY & SECURITY';
+  static const String settingsSectionNotifications = 'NOTIFICATIONS';
+  static const String settingsSectionSupport = 'SUPPORT & INFORMATION';
+  static const String settingsTheme = 'Theme';
+  static const String settingsThemeSubtitle =
+      'Choose how the application looks.';
+  static const String settingsAppAppearance = 'App Appearance';
+  static const String settingsAppAppearanceSubtitle =
+      'Customize your visual experience.';
+  static const String settingsBackup = 'Backup & Restore';
+  static const String settingsBackupSubtitle =
+      'Back up and restore your saved content.';
+  static const String settingsImport = 'Import Content';
+  static const String settingsImportSubtitle =
+      'Import previously saved content.';
+  static const String settingsExport = 'Export Content';
+  static const String settingsExportSubtitle = 'Export your saved content.';
+  static const String settingsStorage = 'Storage Management';
+  static const String settingsStorageSubtitle =
+      'View and manage application storage.';
+  static const String settingsClearCache = 'Clear Cache';
+  static const String settingsClearCacheSubtitle =
+      'Remove temporary cached files.';
+  static const String settingsPrivacy = 'Privacy';
+  static const String settingsPrivacySubtitle = 'Manage privacy preferences.';
+  static const String settingsPermissions = 'Permissions';
+  static const String settingsPermissionsSubtitle =
+      'Manage application permissions.';
+  static const String settingsDataManagement = 'Data Management';
+  static const String settingsDataManagementSubtitle =
+      'Manage your locally stored content.';
+  static const String settingsNotificationsRow = 'Notifications';
+  static const String settingsNotificationsSubtitle =
+      'Manage application notifications.';
+  static const String settingsHelp = 'Help & Support';
+  static const String settingsHelpSubtitle =
+      'Get help with using the application.';
+  static const String settingsFeedback = 'Send Feedback';
+  static const String settingsFeedbackSubtitle =
+      'Share suggestions or report a problem.';
+  static const String settingsRate = 'Rate This App';
+  static const String settingsRateSubtitle = 'Share your experience.';
+  static const String settingsAbout = 'About';
+  static const String settingsAboutSubtitle =
+      'Application information and version details.';
+
+  // S10 Subscription
+  static const String proRestorePurchases = 'Restore Purchases';
+  static const String proHeroTitle = 'Get More From Your Library';
+  static const String proHeroSubtitle =
+      'Enjoy more flexibility and better ways to save and organize your '
+      'favorite content.';
+  static const String proBenefitsHeader = 'YOUR PRO BENEFITS';
+  static const String proBenefitRoomTitle = 'More Room for Your Library';
+  static const String proBenefitRoomDesc =
+      'More flexibility for keeping saved content organized.';
+  static const String proBenefitOrgTitle = 'Better Content Organization';
+  static const String proBenefitOrgDesc =
+      'More ways to manage your saved information.';
+  static const String proBenefitToolsTitle = 'Additional Library Tools';
+  static const String proBenefitToolsDesc =
+      'More control over managing your personal collection.';
+  static const String proChoosePlan = 'CHOOSE YOUR PLAN';
+  static const String proCancelAnytime = 'Cancel anytime';
+  static const String proPopular = 'POPULAR';
+  static const String proYearlyTitle = 'Yearly';
+  static const String proBullet = '•';
+  static const String proYearlyPeriod = 'Every year';
+  static const String proYearlyBilled = 'Billed annually';
+  static const String proMonthlyTitle = 'Monthly';
+  static const String proMonthlyPeriod = 'Every month';
+  static const String proMonthlyBilled = 'Billed monthly';
+  static const String proGooglePlay = 'Google Play';
+  static const String proContinue = 'Continue';
+  static const String proBillingNote =
+      'Subscription billing is handled through Google Play.';
+  static const String proRenewalNote =
+      'Subscription renews automatically unless cancelled according to the '
+      'applicable subscription terms.';
+  static const String proTerms = 'Terms of Service';
+  static const String proPrivacy = 'Privacy Policy';
 }

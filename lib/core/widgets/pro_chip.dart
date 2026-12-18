@@ -12,20 +12,31 @@ import '../theme/app_typography.dart';
 /// MOCKUP.md records that the dark S09 render wraps this label onto two lines,
 /// so the label is pinned to a single line here.
 class ProChip extends StatelessWidget {
-  const ProChip({this.onTap, super.key});
+  const ProChip({this.onTap, this.soft = false, super.key});
 
   final VoidCallback? onTap;
+
+  /// S09 variant: `surfaceAlt` background, `border` outline and 13px label
+  /// (MOCKUP.md S09 HTML). Still single-line.
+  final bool soft;
 
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
+    final Color background = soft ? c.surfaceAlt : c.primaryContainer;
+    final Color border = soft
+        ? c.border
+        : c.primary.withValues(alpha: 0.2);
+    final TextStyle labelStyle =
+        (soft ? context.text.proChipLarge : context.text.proChip)
+            .copyWith(color: c.primary);
 
     return Semantics(
       button: true,
       label: AppStrings.goPro,
       child: Material(
-        color: c.primaryContainer,
-        shape: StadiumBorder(side: BorderSide(color: c.primary.withValues(alpha: 0.2))),
+        color: background,
+        shape: StadiumBorder(side: BorderSide(color: border)),
         child: InkWell(
           onTap: onTap,
           customBorder: const StadiumBorder(),
@@ -38,7 +49,7 @@ class ProChip extends StatelessWidget {
               children: <Widget>[
                 Icon(
                   Icons.workspace_premium,
-                  size: 16,
+                  size: soft ? 17 : 16,
                   color: c.primary,
                 ),
                 const SizedBox(width: 6),
@@ -47,7 +58,7 @@ class ProChip extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   overflow: TextOverflow.visible,
-                  style: context.text.proChip.copyWith(color: c.primary),
+                  style: labelStyle,
                 ),
               ],
             ),

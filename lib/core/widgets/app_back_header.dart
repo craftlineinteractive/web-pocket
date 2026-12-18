@@ -19,6 +19,7 @@ class AppBackHeader extends StatelessWidget {
     this.onProTap,
     this.backgroundColor,
     this.largeTitle = true,
+    this.showBack = true,
     super.key,
   });
 
@@ -30,6 +31,9 @@ class AppBackHeader extends StatelessWidget {
 
   /// S04 uses 20px bold (`backHeaderTitle`); S05 uses 17-18px semibold.
   final bool largeTitle;
+
+  /// S06 draws no back arrow in the mockup; its header is title + Go Pro only.
+  final bool showBack;
 
   @override
   Widget build(BuildContext context) {
@@ -43,21 +47,23 @@ class AppBackHeader extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.sm,
+          padding: EdgeInsets.fromLTRB(
+            showBack ? AppSpacing.sm : AppSpacing.screenPadding,
             AppSpacing.xs,
             AppSpacing.screenPadding,
             AppSpacing.xs,
           ),
           child: Row(
             children: <Widget>[
-              IconButton(
-                onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-                tooltip: AppStrings.backTooltip,
-                iconSize: 22,
-                icon: Icon(Icons.arrow_back, color: c.textPrimary),
-              ),
-              const SizedBox(width: AppSpacing.xxs),
+              if (showBack) ...<Widget>[
+                IconButton(
+                  onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+                  tooltip: AppStrings.backTooltip,
+                  iconSize: 22,
+                  icon: Icon(Icons.arrow_back, color: c.textPrimary),
+                ),
+                const SizedBox(width: AppSpacing.xxs),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

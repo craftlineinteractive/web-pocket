@@ -88,15 +88,16 @@ class _CollectionsBody extends StatelessWidget {
               ScreenHeader(
                 title: AppStrings.collectionsTitle,
                 subtitle: AppStrings.collectionsSubtitle,
-                // TODO(logic): open the subscription screen (S10).
-                onProTap: () {},
+                onProTap: () => AppNavigator.openSubscription(context),
               ),
               const SizedBox(height: 14),
               AppSearchField(
                 hint: AppStrings.collectionsSearchHint,
                 radius: AppRadii.lg,
-                // TODO(logic): open collection search / S07.
-                onTap: () {},
+                onTap: () => AppNavigator.openSearch(
+                  context,
+                  tabIndex: tabIndex,
+                ),
                 // TODO(logic): open collection filters.
                 onFilterTap: () {},
               ),

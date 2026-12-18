@@ -56,12 +56,22 @@ class FilterChipBar extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelected,
     this.options = kFilterOptions,
+    this.pill = false,
+    this.showIcons = true,
+    this.showCheckOnSelected = false,
     super.key,
   });
 
   final int selectedIndex;
   final ValueChanged<int> onSelected;
   final List<FilterOption> options;
+
+  /// S07 variant: fully rounded pill chips with 12px labels, no icons.
+  final bool pill;
+
+  /// S07 draws only a check icon on the selected chip (MOCKUP.md 4.5).
+  final bool showIcons;
+  final bool showCheckOnSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -79,6 +89,9 @@ class FilterChipBar extends StatelessWidget {
           return _FilterChip(
             option: option,
             selected: selected,
+            pill: pill,
+            showIcons: showIcons,
+            showCheckOnSelected: showCheckOnSelected,
             onTap: () => onSelected(index),
           );
         },
@@ -91,11 +104,17 @@ class _FilterChip extends StatelessWidget {
   const _FilterChip({
     required this.option,
     required this.selected,
+    required this.pill,
+    required this.showIcons,
+    required this.showCheckOnSelected,
     required this.onTap,
   });
 
   final FilterOption option;
   final bool selected;
+  final bool pill;
+  final bool showIcons;
+  final bool showCheckOnSelected;
   final VoidCallback onTap;
 
   @override
@@ -103,6 +122,9 @@ class _FilterChip extends StatelessWidget {
     final AppColors c = context.colors;
     final Color background = selected ? c.primary : c.surface;
     final Color foreground = selected ? c.onPrimary : c.textSecondary;
+    final BorderRadius radius =
+        pill ? AppRadii.pillRadius : AppRadii.chipRadius;
+    final bool showCheck = showCheckOnSelected && selected;
 
     return Semantics(
       button: true,
@@ -110,15 +132,17 @@ class _FilterChip extends StatelessWidget {
       label: option.label,
       child: Material(
         color: background,
-        borderRadius: AppRadii.chipRadius,
+        borderRadius: radius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: AppRadii.chipRadius,
+          borderRadius: radius,
           child: Container(
             height: AppSpacing.chipHeight,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            padding: EdgeInsets.symmetric(
+              horizontal: pill && !selected ? 12 : 14,
+            ),
             decoration: BoxDecoration(
-              borderRadius: AppRadii.chipRadius,
+              borderRadius: radius,
               border: Border.all(
                 color: selected ? c.primary : c.border,
               ),
@@ -126,12 +150,23 @@ class _FilterChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Icon(option.icon, size: 16, color: foreground),
-                const SizedBox(width: 6),
+                if (showCheck) ...<Widget>[
+                  Icon(Icons.check, size: 16, color: foreground),
+                  const SizedBox(width: 6),
+                ],
+                if (showIcons) ...<Widget>[
+                  Icon(option.icon, size: 16, color: foreground),
+                  const SizedBox(width: 6),
+                ],
                 Text(
                   option.label,
                   maxLines: 1,
-                  style: context.text.chip.copyWith(color: foreground),
+                  style: context.text.chip.copyWith(
+                    color: foreground,
+                    fontWeight: selected && pill
+                        ? FontWeight.w600
+                        : FontWeight.w500,
+                  ),
                 ),
               ],
             ),

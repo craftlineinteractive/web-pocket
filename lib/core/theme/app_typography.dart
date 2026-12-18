@@ -235,6 +235,114 @@ class AppTypography {
         fontWeight: FontWeight.w600,
         letterSpacing: 0.6,
       );
+
+  /// 26px / 700 - S09 "Settings" title.
+  TextStyle get screenTitleBold => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 26,
+        height: 1.15,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+      );
+
+  /// 13px / 400 - S09 header subtitle and form helper copy.
+  TextStyle get screenSubtitleLarge => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 13,
+        height: 1.4,
+        fontWeight: FontWeight.w400,
+      );
+
+  /// 13px / 400 - form helper text and descriptions.
+  TextStyle get bodyCompact => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 13,
+        height: 1.45,
+        fontWeight: FontWeight.w400,
+      );
+
+  /// 17px / 700 - S06 "Add a Link" card heading.
+  TextStyle get cardHeading => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 17,
+        height: 1.2,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// 13px / 500 - form row labels and collection picker names.
+  TextStyle get labelMediumStrong => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 13,
+        height: 1.3,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// 14px / 600 - S07 search result title.
+  TextStyle get resultTitle => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 14,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+      );
+
+  /// 24px / 700 - S10 paywall hero title.
+  TextStyle get heroTitle => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 24,
+        height: 1.25,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+      );
+
+  /// 16px / 700 - S10 plan title and price.
+  TextStyle get planTitle => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 16,
+        height: 1.25,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// 16px / 600 - S10 Continue button label.
+  TextStyle get buttonLarge => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 16,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+      );
+
+  /// 13px / 600 - S09 soft Go Pro chip label.
+  TextStyle get proChipLarge => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 13,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+      );
+
+  /// 13px / 600 with tracking - S09 section captions (`tracking-wide`).
+  TextStyle get sectionCaption => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 13,
+        height: 1.25,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.3,
+      );
+
+  /// 15px / 500 - S07 editable search input text.
+  TextStyle get searchInput => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 15,
+        height: 1.3,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// 12px / 600 with tracking - S10 section captions (`tracking-wider`).
+  TextStyle get sectionCaptionSm => const TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 12,
+        height: 1.25,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.6,
+      );
 }
 
 /// `context.text` shorthand for the typography tokens.

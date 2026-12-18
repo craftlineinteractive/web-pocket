@@ -9,6 +9,47 @@ import '../../data/models/item_type.dart';
 /// approximated icon is mapped here in one place rather than scattered across
 /// screens or widgets.
 abstract final class AppIcons {
+  // --- B3 shared icon approximations (Material Symbols Rounded -> Material) ---
+  static const IconData link = Icons.link;
+  static const IconData editNote = Icons.edit_note;
+  static const IconData addCircle = Icons.add_circle_outline;
+  static const IconData add = Icons.add;
+  static const IconData close = Icons.close;
+  static const IconData autoAwesome = Icons.auto_awesome;
+  static const IconData expandMore = Icons.expand_more;
+  static const IconData unfoldMore = Icons.unfold_more;
+  static const IconData contentPaste = Icons.content_paste;
+  static const IconData contentPasteGo = Icons.content_paste_go;
+  static const IconData label = Icons.label_outline;
+  static const IconData bookmark = Icons.bookmark;
+  static const IconData search = Icons.search;
+  static const IconData cancel = Icons.cancel;
+  static const IconData tune = Icons.tune;
+  static const IconData check = Icons.check;
+  static const IconData arrowBack = Icons.arrow_back;
+  static const IconData arrowForward = Icons.arrow_forward;
+  static const IconData folder = Icons.folder_outlined;
+  static const IconData folderManaged = Icons.folder_special;
+  static const IconData star = Icons.star;
+  static const IconData starOutline = Icons.star_outline;
+  static const IconData workspacePremium = Icons.workspace_premium;
+  static const IconData verifiedUser = Icons.verified_user_outlined;
+  static const IconData palette = Icons.palette_outlined;
+  static const IconData cloudUpload = Icons.cloud_upload_outlined;
+  static const IconData download = Icons.download_outlined;
+  static const IconData driveFileMove = Icons.drive_file_move;
+  static const IconData hardDrive = Icons.sd_storage_outlined;
+  static const IconData clearCache = Icons.cleaning_services_outlined;
+  static const IconData shield = Icons.shield_outlined;
+  static const IconData database = Icons.storage_outlined;
+  static const IconData notifications = Icons.notifications_outlined;
+  static const IconData supportAgent = Icons.support_agent;
+  static const IconData feedback = Icons.chat_bubble_outline;
+  static const IconData info = Icons.info_outline;
+  static const IconData chevronRight = Icons.chevron_right;
+  static const IconData autoStories = Icons.auto_stories_outlined;
+  static const IconData handyman = Icons.handyman;
+
   /// Ordered icon keys displayed in the S08 Create Collection icon picker.
   static const List<String> collectionPickerKeys = <String>[
     'folder',

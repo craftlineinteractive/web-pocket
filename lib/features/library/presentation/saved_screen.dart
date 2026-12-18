@@ -89,14 +89,15 @@ class _SavedBody extends StatelessWidget {
               ScreenHeader(
                 title: AppStrings.savedTitle,
                 subtitle: AppStrings.savedSubtitle,
-                // TODO(logic): open the subscription screen (S10).
-                onProTap: () {},
+                onProTap: () => AppNavigator.openSubscription(context),
               ),
               const SizedBox(height: 14),
               AppSearchField(
                 hint: AppStrings.savedSearchHint,
-                // TODO(logic): open the search screen (S07).
-                onTap: () {},
+                onTap: () => AppNavigator.openSearch(
+                  context,
+                  tabIndex: tabIndex,
+                ),
                 // TODO(logic): open the search filters sheet.
                 onFilterTap: () {},
               ),

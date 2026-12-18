@@ -92,21 +92,24 @@ class _HomeBody extends StatelessWidget {
               ScreenHeader(
                 title: AppStrings.homeTitle,
                 subtitle: AppStrings.homeSubtitle,
-                // TODO(logic): open the subscription screen (S10).
-                onProTap: () {},
+                onProTap: () => AppNavigator.openSubscription(context),
               ),
               const SizedBox(height: 14),
               AppSearchField(
                 hint: AppStrings.homeSearchHint,
-                // TODO(logic): open the search screen (S07).
-                onTap: () {},
+                onTap: () => AppNavigator.openSearch(
+                  context,
+                  tabIndex: tabIndex,
+                ),
                 // TODO(logic): open the search filters sheet.
                 onFilterTap: () {},
               ),
               const SizedBox(height: 14),
               HomeSaveCard(
-                // TODO(logic): open Save New Content (S06).
-                onSaveTap: () {},
+                onSaveTap: () => AppNavigator.openSaveContent(
+                  context,
+                  tabIndex: tabIndex,
+                ),
               ),
               const SizedBox(height: 14),
               FilterChipBar(
