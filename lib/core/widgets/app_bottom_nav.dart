@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
@@ -23,32 +25,33 @@ class NavDestination {
 const List<NavDestination> kNavDestinations = <NavDestination>[
   NavDestination(
     label: AppStrings.navHome,
-    icon: Icons.home_outlined,
-    selectedIcon: Icons.home,
+    icon: AppIcons.home,
+    selectedIcon: AppIcons.homeFilled,
   ),
   NavDestination(
     label: AppStrings.navSaved,
-    icon: Icons.bookmark_border,
-    selectedIcon: Icons.bookmark,
+    icon: AppIcons.bookmarkBorder,
+    selectedIcon: AppIcons.bookmark,
   ),
   NavDestination(
     label: AppStrings.navCollections,
-    icon: Icons.folder_outlined,
-    selectedIcon: Icons.folder,
+    icon: AppIcons.folder,
+    selectedIcon: AppIcons.folderFilled,
   ),
   NavDestination(
     label: AppStrings.navSettings,
-    icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
+    icon: AppIcons.settingsOutlined,
+    selectedIcon: AppIcons.settings,
   ),
 ];
 
 /// Fixed 4-destination bottom bar (MOCKUP.md 4.1).
 ///
-/// 68px tall on the surface color with a 1px top divider. S01/S02 show no pill
-/// behind the selected icon, so the selected state is a filled icon plus a
-/// primary-colored 600-weight label. Rebuilt (not Material NavigationBar) to
-/// match the mockup's exact label size and 68px height.
+/// 68px tall on the surface color with a 1px top divider. B4 shape: a rounded
+/// primaryContainer indicator pill sits behind the selected icon (token
+/// driven: navIndicatorWidth/Height), with a filled icon and a primary 600
+/// label. Rebuilt (not Material NavigationBar) to keep the mockup label size
+/// and 68px height.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
     required this.selectedIndex,
@@ -116,10 +119,21 @@ class _NavItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Icon(
-              selected ? destination.selectedIcon : destination.icon,
-              size: 22,
-              color: color,
+            AnimatedContainer(
+              duration: AppMotion.fast,
+              curve: AppMotion.easeOut,
+              width: AppSpacing.navIndicatorWidth,
+              height: AppSpacing.navIndicatorHeight,
+              decoration: BoxDecoration(
+                color: selected ? c.primaryContainer : AppColors.transparent,
+                borderRadius: AppRadii.pillRadius,
+              ),
+              alignment: Alignment.center,
+              child: Icon(
+                selected ? destination.selectedIcon : destination.icon,
+                size: AppSpacing.iconDefault,
+                color: color,
+              ),
             ),
             const SizedBox(height: 2),
             Text(

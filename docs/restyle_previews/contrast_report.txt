@@ -1,0 +1,132 @@
+
+=== Current / light ===
+pair                   fg       bg        ratio  min  ok
+text/background        #292B24  #F7F6F0   13.24  4.5  PASS
+secondary/background   #74766C  #F7F6F0    4.26  4.5  FAIL
+text/surface           #292B24  #FFFFFF   14.33  4.5  PASS
+secondary/surface      #74766C  #FFFFFF    4.61  4.5  PASS
+onPrimary/primary      #FFFFFF  #687747    4.86  4.5  PASS
+chip text/chip bg      #687747  #E8ECD9    4.04  4.5  FAIL
+badge Website          #4F5B33  #E8ECD9    6.06  4.5  PASS
+badge Social           #245548  #DCE9E4    6.81  4.5  PASS
+badge Video            #7A5636  #F0EFE7    5.67  4.5  PASS
+badge Image            #7A4A1F  #F3E6D6    6.05  4.5  PASS
+badge Article          #5F4A32  #EFEDE2    7.12  4.5  PASS
+badge Note             #44522A  #E6EAD8    6.89  4.5  PASS
+badge Custom           #4C4E44  #ECEBE3    7.08  4.5  PASS
+
+=== Current / dark ===
+pair                   fg       bg        ratio  min  ok
+text/background        #F1F0E8  #171914   15.49  4.5  PASS
+secondary/background   #B8B9AA  #171914    8.91  4.5  PASS
+text/surface           #F1F0E8  #20231D   13.92  4.5  PASS
+secondary/surface      #B8B9AA  #20231D    8.00  4.5  PASS
+onPrimary/primary      #171914  #B7C38C    9.45  4.5  PASS
+chip text/chip bg      #B7C38C  #3B442D    5.46  4.5  PASS
+badge Website          #C7D29E  #3B442D    6.41  4.5  PASS
+badge Social           #8FCDB6  #243D35    6.45  4.5  PASS
+badge Video            #E0B283  #3B3A2E    5.94  4.5  PASS
+badge Image            #F0C090  #4A3A28    6.56  4.5  PASS
+badge Article          #D6B48F  #3B3829    6.05  4.5  PASS
+badge Note             #C0D08F  #38422A    6.39  4.5  PASS
+badge Custom           #B8BCAA  #343830    6.16  4.5  PASS
+
+=== Candidate A / light ===
+pair                   fg       bg        ratio  min  ok
+text/background        #17171C  #F8F8FA   16.84  4.5  PASS
+secondary/background   #55555F  #F8F8FA    6.94  4.5  PASS
+text/surface           #17171C  #FFFFFF   17.86  4.5  PASS
+secondary/surface      #55555F  #FFFFFF    7.37  4.5  PASS
+onPrimary/primary      #FFFFFF  #4F46E5    6.29  4.5  PASS
+chip text/chip bg      #4F46E5  #ECEAFE    5.32  4.5  PASS
+badge Website          #3730A3  #E7E9FE    8.27  4.5  PASS
+badge Social           #0F5C55  #D9F2EF    6.67  4.5  PASS
+badge Video            #991B1B  #FDE7E7    7.03  4.5  PASS
+badge Image            #8A3B12  #FCE9D9    6.55  4.5  PASS
+badge Article          #4C1D95  #E9E6F7    8.93  4.5  PASS
+badge Note             #6B4A00  #FFF3D6    7.31  4.5  PASS
+badge Custom           #3A3A46  #EDEDF2    9.61  4.5  PASS
+
+=== Candidate A / dark ===
+pair                   fg       bg        ratio  min  ok
+text/background        #F2F2F7  #111114   16.89  4.5  PASS
+secondary/background   #B6B6C2  #111114    9.39  4.5  PASS
+text/surface           #F2F2F7  #1A1A20   15.52  4.5  PASS
+secondary/surface      #B6B6C2  #1A1A20    8.63  4.5  PASS
+onPrimary/primary      #1B1A33  #B4B0FF    8.53  4.5  PASS
+chip text/chip bg      #B4B0FF  #2E2B52    6.69  4.5  PASS
+badge Website          #C7CBFF  #262A55    8.68  4.5  PASS
+badge Social           #9FE3DA  #1E3B38    8.33  4.5  PASS
+badge Video            #FFB4AE  #48262A    7.81  4.5  PASS
+badge Image            #FFC79E  #4A2F1E    8.11  4.5  PASS
+badge Article          #D6C2FF  #35264E    8.46  4.5  PASS
+badge Note             #F5D27A  #463A1C    7.64  4.5  PASS
+badge Custom           #C9C9D6  #2E2E38    8.19  4.5  PASS
+
+=== Candidate B / light ===
+pair                   fg       bg        ratio  min  ok
+text/background        #1C1C1E  #F7F7F9   15.90  4.5  PASS
+secondary/background   #55555E  #F7F7F9    6.89  4.5  PASS
+text/surface           #1C1C1E  #FFFFFF   17.01  4.5  PASS
+secondary/surface      #55555E  #FFFFFF    7.38  4.5  PASS
+onPrimary/primary      #FFFFFF  #0066CC    5.57  4.5  PASS
+chip text/chip bg      #0066CC  #E5F1FF    4.87  4.5  PASS
+badge Website          #0B4A99  #E3EEFF    7.31  4.5  PASS
+badge Social           #0E5A52  #D7F3EF    6.90  4.5  PASS
+badge Video            #9B1C1C  #FDE7E7    6.89  4.5  PASS
+badge Image            #8A4500  #FDECD9    6.20  4.5  PASS
+badge Article          #4A2A9E  #EAE6FB    8.13  4.5  PASS
+badge Note             #6A4A00  #FFF4D1    7.37  4.5  PASS
+badge Custom           #3B3B46  #ECECF1    9.39  4.5  PASS
+
+=== Candidate B / dark ===
+pair                   fg       bg        ratio  min  ok
+text/background        #F5F5F7  #0E0E10   17.71  4.5  PASS
+secondary/background   #B4B4BC  #0E0E10    9.36  4.5  PASS
+text/surface           #F5F5F7  #17171A   16.43  4.5  PASS
+secondary/surface      #B4B4BC  #17171A    8.68  4.5  PASS
+onPrimary/primary      #0B1C33  #6CB4FF    7.82  4.5  PASS
+chip text/chip bg      #6CB4FF  #173A5E    5.33  4.5  PASS
+badge Website          #BDD9FF  #1F335A    8.65  4.5  PASS
+badge Social           #9BE0D6  #1B3836    8.42  4.5  PASS
+badge Video            #FFB3AE  #4A2426    7.83  4.5  PASS
+badge Image            #FFC797  #472D1B    8.36  4.5  PASS
+badge Article          #D2C2FF  #30264F    8.51  4.5  PASS
+badge Note             #F4D27E  #443817    7.88  4.5  PASS
+badge Custom           #C6C6D2  #2A2A31    8.42  4.5  PASS
+
+=== Candidate C / light ===
+pair                   fg       bg        ratio  min  ok
+text/background        #201A18  #FAF8F6   16.22  4.5  PASS
+secondary/background   #5F544F  #FAF8F6    6.91  4.5  PASS
+text/surface           #201A18  #FFFFFF   17.18  4.5  PASS
+secondary/surface      #5F544F  #FFFFFF    7.32  4.5  PASS
+onPrimary/primary      #FFFFFF  #B5432A    5.52  4.5  PASS
+chip text/chip bg      #B5432A  #FBE9E2    4.70  4.5  PASS
+badge Website          #B23A1E  #FCE7DC    5.01  4.5  PASS
+badge Social           #0F5C55  #D9F2EF    6.67  4.5  PASS
+badge Video            #2F3F9E  #E7E8FA    7.45  4.5  PASS
+badge Image            #8A3B12  #FCE9D9    6.55  4.5  PASS
+badge Article          #6E2A66  #F3E6F1    7.96  4.5  PASS
+badge Note             #6B4A00  #FFF3D6    7.31  4.5  PASS
+badge Custom           #3A3A46  #EDEDF2    9.61  4.5  PASS
+
+=== Candidate C / dark ===
+pair                   fg       bg        ratio  min  ok
+text/background        #F7F2EF  #12100F   17.08  4.5  PASS
+secondary/background   #C6B8B2  #12100F    9.85  4.5  PASS
+text/surface           #F7F2EF  #1C1817   15.85  4.5  PASS
+secondary/surface      #C6B8B2  #1C1817    9.14  4.5  PASS
+onPrimary/primary      #451A0C  #FFB4A1    8.74  4.5  PASS
+chip text/chip bg      #FFB4A1  #5A2A1D    6.89  4.5  PASS
+badge Website          #FFC1AE  #5A2A1D    7.56  4.5  PASS
+badge Social           #9FE3DA  #1E3B38    8.33  4.5  PASS
+badge Video            #C7CBFF  #262C5C    8.40  4.5  PASS
+badge Image            #FFC79E  #4A2F1E    8.11  4.5  PASS
+badge Article          #E8B8E0  #3F2440    8.04  4.5  PASS
+badge Note             #F5D27A  #463A1C    7.64  4.5  PASS
+badge Custom           #C9C9D6  #2E2E38    8.19  4.5  PASS
+
+FAILURES:
+ - Current light: secondary/background 4.26 < 4.5
+ - Current light: chip text/chip bg 4.04 < 4.5

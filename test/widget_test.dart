@@ -8,7 +8,9 @@ import 'package:webpocket/data/dummy/library_snapshot.dart';
 import 'package:webpocket/features/collections/presentation/collection_details_screen.dart';
 import 'package:webpocket/features/collections/presentation/collections_screen.dart';
 import 'package:webpocket/features/collections/presentation/create_collection_sheet.dart';
+import 'package:webpocket/features/home/presentation/home_screen.dart';
 import 'package:webpocket/features/library/presentation/content_details_screen.dart';
+import 'package:webpocket/features/library/presentation/saved_screen.dart';
 import 'package:webpocket/features/pro/presentation/subscription_screen.dart';
 import 'package:webpocket/features/save/presentation/save_content_screen.dart';
 import 'package:webpocket/features/search/presentation/search_screen.dart';
@@ -65,9 +67,8 @@ void main() {
             ? ThemeMode.dark
             : ThemeMode.light,
         builder: (BuildContext context, Widget? child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(textScale),
-          ),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: child ?? const SizedBox.shrink(),
         ),
         home: Scaffold(body: screen),
@@ -78,8 +79,9 @@ void main() {
 
   setUp(LibraryLoader.reset);
 
-  testWidgets('builds in light and shows the bottom navigation',
-      (WidgetTester tester) async {
+  testWidgets('builds in light and shows the bottom navigation', (
+    WidgetTester tester,
+  ) async {
     await pumpApp(tester);
 
     expect(find.text('Home'), findsOneWidget);
@@ -100,8 +102,9 @@ void main() {
     expect(find.text('Your Library'), findsOneWidget);
   });
 
-  testWidgets('switching tabs keeps the shell and Home mounted',
-      (WidgetTester tester) async {
+  testWidgets('switching tabs keeps the shell and Home mounted', (
+    WidgetTester tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('Settings'));
@@ -123,8 +126,9 @@ void main() {
     expect(find.text('Create Collection'), findsOneWidget);
   });
 
-  testWidgets('S03 Collections builds in light and dark',
-      (WidgetTester tester) async {
+  testWidgets('S03 Collections builds in light and dark', (
+    WidgetTester tester,
+  ) async {
     for (final Brightness b in Brightness.values) {
       await pumpScreen(tester, const CollectionsScreen(), brightness: b);
       expect(find.text('My Collections'), findsOneWidget);
@@ -148,8 +152,9 @@ void main() {
     }
   });
 
-  testWidgets('S04 shows the empty state for the empty collection',
-      (WidgetTester tester) async {
+  testWidgets('S04 shows the empty state for the empty collection', (
+    WidgetTester tester,
+  ) async {
     for (final Brightness b in Brightness.values) {
       await pumpScreen(
         tester,
@@ -163,8 +168,9 @@ void main() {
     }
   });
 
-  testWidgets('S08 Create Collection sheet builds in light and dark',
-      (WidgetTester tester) async {
+  testWidgets('S08 Create Collection sheet builds in light and dark', (
+    WidgetTester tester,
+  ) async {
     for (final Brightness b in Brightness.values) {
       await pumpScreen(tester, const CreateCollectionSheet(), brightness: b);
       expect(find.text('Collection Name'), findsOneWidget);
@@ -174,8 +180,9 @@ void main() {
     }
   });
 
-  testWidgets('S05 Content Details builds in light and dark',
-      (WidgetTester tester) async {
+  testWidgets('S05 Content Details builds in light and dark', (
+    WidgetTester tester,
+  ) async {
     for (final Brightness b in Brightness.values) {
       await pumpScreen(
         tester,
@@ -210,8 +217,9 @@ void main() {
     expect(find.text('ORGANIZATION'), findsOneWidget);
   });
 
-  testWidgets('creating from S03 opens S08 and Create closes it',
-      (WidgetTester tester) async {
+  testWidgets('creating from S03 opens S08 and Create closes it', (
+    WidgetTester tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('Collections'));
@@ -225,8 +233,9 @@ void main() {
     expect(find.text('Collection Name'), findsNothing);
   });
 
-  testWidgets('no overflow at 360x640 with text scale 1.3',
-      (WidgetTester tester) async {
+  testWidgets('no overflow at 360x640 with text scale 1.3', (
+    WidgetTester tester,
+  ) async {
     await primeSnapshot(tester);
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1.0;
@@ -237,9 +246,8 @@ void main() {
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         builder: (BuildContext context, Widget? child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: const TextScaler.linear(1.3),
-          ),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(1.3)),
           child: child ?? const SizedBox.shrink(),
         ),
         home: const AppShell(),
@@ -250,8 +258,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('B2 screens do not overflow at required sizes and text scales',
-      (WidgetTester tester) async {
+  testWidgets('B2 screens do not overflow at required sizes and text scales', (
+    WidgetTester tester,
+  ) async {
     const List<Size> sizes = <Size>[
       Size(360, 640),
       Size(412, 915),
@@ -269,12 +278,7 @@ void main() {
     for (final Size size in sizes) {
       for (final double scale in <double>[1.0, 1.3]) {
         for (final Widget screen in screens) {
-          await pumpScreen(
-            tester,
-            screen,
-            size: size,
-            textScale: scale,
-          );
+          await pumpScreen(tester, screen, size: size, textScale: scale);
           expect(
             tester.takeException(),
             isNull,
@@ -285,8 +289,9 @@ void main() {
     }
   });
 
-  testWidgets('B3 screens build in light and dark',
-      (WidgetTester tester) async {
+  testWidgets('B3 screens build in light and dark', (
+    WidgetTester tester,
+  ) async {
     final List<(Widget, String)> screens = <(Widget, String)>[
       (const SaveContentScreen(), 'Save Content'),
       (const SearchScreen(), 'Filter Interaction Reference'),
@@ -303,13 +308,15 @@ void main() {
     }
   });
 
-  testWidgets('S06 opens from S01 and S04 with the collection preselected',
-      (WidgetTester tester) async {
+  testWidgets('S06 opens from S01 and S04 with the collection preselected', (
+    WidgetTester tester,
+  ) async {
     await pumpApp(tester);
     await tester.tap(find.text('Save New Content'));
     await tester.pumpAndSettle();
     expect(find.text('Save Content'), findsOneWidget);
-    expect(find.text('Work Resources'), findsOneWidget);
+    expect(find.text('Select a collection'), findsOneWidget);
+    expect(find.text('No collection selected'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Save to Library'));
     await tester.tap(find.text('Save to Library'));
@@ -354,8 +361,9 @@ void main() {
     expect(find.text('My Collections'), findsOneWidget);
   });
 
-  testWidgets('every Go Pro chip opens S10 and back returns',
-      (WidgetTester tester) async {
+  testWidgets('every Go Pro chip opens S10 and back returns', (
+    WidgetTester tester,
+  ) async {
     Future<void> expectProOpensS10() async {
       await tester.tap(find.text('Go Pro').last);
       await tester.pumpAndSettle();
@@ -399,8 +407,9 @@ void main() {
     await expectProOpensS10(); // S06
   });
 
-  testWidgets('S07 filter accordion expands and S10 plan selection changes',
-      (WidgetTester tester) async {
+  testWidgets('S07 filter accordion expands and S10 plan selection changes', (
+    WidgetTester tester,
+  ) async {
     await pumpScreen(tester, const SearchScreen());
     expect(find.text('CONTENT TYPE'), findsNothing);
     await tester.ensureVisible(find.text('Filter Interaction Reference'));
@@ -423,8 +432,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('B3 screens do not overflow at required sizes and text scales',
-      (WidgetTester tester) async {
+  testWidgets('B3 screens do not overflow at required sizes and text scales', (
+    WidgetTester tester,
+  ) async {
     const List<Size> sizes = <Size>[
       Size(360, 640),
       Size(412, 915),
@@ -440,12 +450,7 @@ void main() {
     for (final Size size in sizes) {
       for (final double scale in <double>[1.0, 1.3]) {
         for (final Widget screen in screens) {
-          await pumpScreen(
-            tester,
-            screen,
-            size: size,
-            textScale: scale,
-          );
+          await pumpScreen(tester, screen, size: size, textScale: scale);
           expect(
             tester.takeException(),
             isNull,
@@ -455,4 +460,52 @@ void main() {
       }
     }
   });
+
+  testWidgets(
+    'B4 all 10 screens do not overflow at required sizes and scales',
+    (WidgetTester tester) async {
+      const List<Size> sizes = <Size>[
+        Size(360, 640),
+        Size(412, 915),
+        Size(411, 851),
+      ];
+      final List<Widget> screens = <Widget>[
+        const HomeScreen(),
+        const SavedScreen(),
+        const CollectionsScreen(),
+        const CollectionDetailsScreen(collectionId: 'col-reading-list'),
+        const CollectionDetailsScreen(collectionId: 'col-flutter-notes'),
+        const ContentDetailsScreen(itemId: 'item-02'),
+        const ContentDetailsScreen(itemId: 'item-29'),
+        const SaveContentScreen(),
+        const SearchScreen(),
+        const CreateCollectionSheet(),
+        const SettingsScreen(),
+        const SubscriptionScreen(),
+      ];
+
+      for (final Brightness b in Brightness.values) {
+        for (final Size size in sizes) {
+          for (final double scale in <double>[1.0, 1.3]) {
+            for (final Widget screen in screens) {
+              await pumpScreen(
+                tester,
+                screen,
+                size: size,
+                textScale: scale,
+                brightness: b,
+              );
+              expect(
+                tester.takeException(),
+                isNull,
+                reason:
+                    'overflow for ${screen.runtimeType} at $size '
+                    'scale $scale ${b.name}',
+              );
+            }
+          }
+        }
+      }
+    },
+  );
 }

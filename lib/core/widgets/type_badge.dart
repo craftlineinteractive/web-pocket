@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/constants/app_strings.dart';
 import '../../data/models/item_type.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
 /// The small type label shown under a saved item's title
@@ -44,21 +45,47 @@ class TypeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final bool sand =
-        type == ItemType.article || type == ItemType.video;
-    final Color background =
-        tinted ? (sand ? c.thumbnailSandBg : c.thumbnailOliveBg) : c.surfaceAlt;
-    final Color foreground = tinted
-        ? (sand ? c.thumbnailSandFg : c.thumbnailOliveFg)
-        : c.textSecondary;
+    final Color background;
+    final Color foreground;
+    if (!tinted) {
+      background = c.surfaceAlt;
+      foreground = c.textSecondary;
+    } else {
+      switch (type) {
+        case ItemType.website:
+          background = c.typeWebsiteBg;
+          foreground = c.typeWebsiteFg;
+        case ItemType.social:
+          background = c.typeSocialBg;
+          foreground = c.typeSocialFg;
+        case ItemType.video:
+          background = c.typeVideoBg;
+          foreground = c.typeVideoFg;
+        case ItemType.image:
+          background = c.typeImageBg;
+          foreground = c.typeImageFg;
+        case ItemType.article:
+          background = c.typeArticleBg;
+          foreground = c.typeArticleFg;
+        case ItemType.note:
+          background = c.typeNoteBg;
+          foreground = c.typeNoteFg;
+        case ItemType.custom:
+          background = c.typeCustomBg;
+          foreground = c.typeCustomFg;
+      }
+    }
 
     return DecoratedBox(
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.pillRadius,
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.x6,
+          vertical: AppSpacing.x2,
+        ),
         child: Text(
           labelFor(type),
           maxLines: 1,

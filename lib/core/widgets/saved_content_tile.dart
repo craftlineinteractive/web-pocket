@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_strings.dart';
 import '../../data/models/saved_item.dart';
 import '../theme/app_colors.dart';
@@ -61,9 +62,10 @@ class SavedContentTile extends StatelessWidget {
           borderRadius: AppRadii.cardRadius,
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.cardRadius,
-              border: Border.all(color: highlighted ? c.primary : c.border),
+            decoration: appCardDecoration(context).copyWith(
+              border: highlighted
+                  ? Border.all(color: c.primary, width: 1.5)
+                  : null,
             ),
             child: Row(
               children: <Widget>[
@@ -100,7 +102,7 @@ class SavedContentTile extends StatelessWidget {
                           ? IconButton.styleFrom(backgroundColor: c.surfaceAlt)
                           : null,
                       icon: Icon(
-                        Icons.more_vert,
+                        AppIcons.moreVert,
                         color: highlighted ? c.textPrimary : c.textSecondary,
                       ),
                     );

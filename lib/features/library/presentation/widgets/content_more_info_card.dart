@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -29,10 +30,9 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
     final SavedItem item = widget.item;
 
     return Container(
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.largeCardRadius,
-        border: appBorder(c.border),
+      decoration: appCardDecoration(
+        context,
+        radius: AppRadii.largeCardRadius,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -49,7 +49,7 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: Row(
                   children: <Widget>[
-                    Icon(Icons.info_outline, size: 18, color: c.primary),
+                    Icon(AppIcons.info, size: 18, color: c.primary),
                     const SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(
@@ -66,7 +66,7 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                       turns: _expanded ? 0.5 : 0,
                       duration: const Duration(milliseconds: 200),
                       child: Icon(
-                        Icons.expand_more,
+                        AppIcons.expandMore,
                         size: 18,
                         color: c.textTertiary,
                       ),
@@ -131,7 +131,7 @@ class _InfoRow extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.x5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[

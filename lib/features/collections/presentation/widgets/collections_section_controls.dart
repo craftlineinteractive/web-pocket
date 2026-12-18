@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -33,90 +34,95 @@ class CollectionsSectionControls extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacing.xs,
-          runSpacing: AppSpacing.xs,
+        Row(
           children: <Widget>[
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Flexible(
-                  child: Text(
-                    AppStrings.collectionsMyCollections,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.sectionTitle.copyWith(
-                      color: c.textPrimary,
+            Expanded(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Flexible(
+                    child: Text(
+                      AppStrings.collectionsMyCollections,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.sectionTitle.copyWith(
+                        color: c.textPrimary,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: c.surface,
-                    borderRadius: AppRadii.pillRadius,
-                    border: appBorder(c.border),
-                  ),
-                  child: Text(
-                    '$collectionCount',
-                    maxLines: 1,
-                    style: context.text.meta.copyWith(
-                      color: c.textSecondary,
-                      fontWeight: FontWeight.w500,
+                  const SizedBox(width: AppSpacing.xs),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppSpacing.countPillMaxWidth,
                     ),
-                  ),
-                ),
-              ],
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Flexible(
-                  child: TextButton(
-                    onPressed: onSortTap,
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      minimumSize: const Size(0, AppSpacing.minTapTarget),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Flexible(
-                          child: Text(
-                            AppStrings.collectionsSortLabel,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: context.text.textButton.copyWith(
-                              color: c.textSecondary,
-                            ),
-                          ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.x6,
+                        vertical: AppSpacing.x2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: c.surface,
+                        borderRadius: AppRadii.pillRadius,
+                        border: appBorder(c.border),
+                      ),
+                      child: Text(
+                        '$collectionCount',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.meta.copyWith(
+                          color: c.textSecondary,
+                          fontWeight: FontWeight.w500,
                         ),
-                        const SizedBox(width: 2),
-                        Icon(
-                          Icons.keyboard_arrow_down,
-                          size: 18,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSpacing.sortControlMaxWidth,
+              ),
+              child: TextButton(
+                onPressed: onSortTap,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.x2,
+                  ),
+                  minimumSize: const Size(0, AppSpacing.minTapTarget),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Flexible(
+                      child: Text(
+                        AppStrings.collectionsSortLabel,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.textButton.copyWith(
                           color: c.textSecondary,
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: AppSpacing.x2),
+                    Icon(
+                      AppIcons.keyboardArrowDown,
+                      size: 18,
+                      color: c.textSecondary,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 4),
-                ViewModeToggle(isGrid: isGrid, onChanged: onViewModeChanged),
-              ],
+              ),
             ),
+            const SizedBox(width: AppSpacing.x2),
+            ViewModeToggle(isGrid: isGrid, onChanged: onViewModeChanged),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
         PrimaryButton(
           label: AppStrings.collectionsCreateButton,
-          icon: Icons.add,
+          icon: AppIcons.add,
           height: AppSpacing.compactButtonHeight,
           onPressed: onCreateTap,
         ),

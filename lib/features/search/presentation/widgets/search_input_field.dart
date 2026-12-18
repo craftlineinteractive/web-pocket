@@ -31,11 +31,13 @@ class SearchInputField extends StatelessWidget {
 
     return Container(
       height: AppSpacing.inputHeight,
-      padding: const EdgeInsets.only(left: 14, right: 2),
+      padding: const EdgeInsets.only(
+        left: AppSpacing.x14,
+        right: AppSpacing.x2,
+      ),
       decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border),
+        color: c.surfaceAlt,
+        borderRadius: AppRadii.pillRadius,
       ),
       child: Row(
         children: <Widget>[
@@ -75,7 +77,7 @@ class SearchInputField extends StatelessWidget {
             ),
             icon: Icon(AppIcons.cancel, color: c.textTertiary),
           ),
-          Container(width: 1, height: 16, color: c.divider),
+          Container(width: 1, height: 16, color: AppColors.transparent),
           const SizedBox(width: 4),
           _FilterButton(
             active: filtersExpanded,

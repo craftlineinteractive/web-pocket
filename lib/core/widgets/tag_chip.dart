@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -20,11 +21,13 @@ class TagChip extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xxs,
+      ),
       decoration: BoxDecoration(
         color: c.surfaceAlt,
-        borderRadius: BorderRadius.circular(6),
-        border: appBorder(c.border),
+        borderRadius: AppRadii.pillRadius,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -36,10 +39,10 @@ class TagChip extends StatelessWidget {
             style: context.text.badge.copyWith(color: c.textPrimary),
           ),
           if (onRemove != null) ...<Widget>[
-            const SizedBox(width: 4),
+            const SizedBox(width: AppSpacing.xxs),
             GestureDetector(
               onTap: onRemove,
-              child: Icon(Icons.close, size: 14, color: c.textSecondary),
+              child: Icon(AppIcons.close, size: 14, color: c.textSecondary),
             ),
           ],
         ],

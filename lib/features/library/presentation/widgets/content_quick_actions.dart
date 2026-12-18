@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -17,14 +18,13 @@ class ContentQuickActions extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: c.surfaceAlt.withValues(alpha: 0.6),
-        borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border.withValues(alpha: 0.8)),
+      decoration: appCardDecoration(
+        context,
+        color: c.surfaceAlt,
       ),
       child: Row(
         children: <Widget>[
-          Icon(Icons.tune, size: 16, color: c.primary),
+          Icon(AppIcons.tune, size: 16, color: c.primary),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -39,7 +39,9 @@ class ContentQuickActions extends StatelessWidget {
             onPressed: onDeleteTap,
             style: TextButton.styleFrom(
               foregroundColor: c.error,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.xxs,
+              ),
               minimumSize: const Size(
                 AppSpacing.minTapTarget,
                 AppSpacing.minTapTarget,
@@ -48,7 +50,7 @@ class ContentQuickActions extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Icon(Icons.delete_outline, size: 14, color: c.error),
+                Icon(AppIcons.deleteOutline, size: 14, color: c.error),
                 const SizedBox(width: 4),
                 Text(
                   AppStrings.contentDetailsDelete,

@@ -49,9 +49,9 @@ class CollectionGridCard extends StatelessWidget {
           borderRadius: AppRadii.largeCardRadius,
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.largeCardRadius,
-              border: appBorder(c.border),
+            decoration: appCardDecoration(
+              context,
+              radius: AppRadii.largeCardRadius,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +85,7 @@ class CollectionGridCard extends StatelessWidget {
                         minHeight: AppSpacing.minTapTarget,
                       ),
                       visualDensity: VisualDensity.compact,
-                      icon: Icon(Icons.more_vert, color: c.textTertiary),
+                      icon: Icon(AppIcons.moreVert, color: c.textTertiary),
                     ),
                   ],
                 ),
@@ -104,7 +104,7 @@ class CollectionGridCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Row(
                   children: <Widget>[
-                    Icon(Icons.schedule, size: 12, color: c.textTertiary),
+                    Icon(AppIcons.schedule, size: 12, color: c.textTertiary),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
@@ -153,7 +153,6 @@ class _CoverPreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.surfaceAlt,
         borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border.withValues(alpha: 0.6)),
       ),
       child: Stack(
         children: <Widget>[
@@ -192,7 +191,10 @@ class _CoverPreview extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.x6,
+                vertical: AppSpacing.x2,
+              ),
               decoration: BoxDecoration(
                 color: pillBg,
                 borderRadius: AppRadii.pillRadius,

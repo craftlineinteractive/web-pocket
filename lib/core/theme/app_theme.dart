@@ -1,3 +1,4 @@
+import 'palettes/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,8 +11,8 @@ import 'app_typography.dart';
 /// Nothing in this file invents a value: colors come from [AppColors], text from
 /// [AppTypography], spacing/radii from [AppSpacing] and [AppRadii].
 abstract final class AppTheme {
-  static ThemeData get light => _build(Brightness.light, AppColors.light);
-  static ThemeData get dark => _build(Brightness.dark, AppColors.dark);
+  static ThemeData get light => _build(Brightness.light, AppPalette.light());
+  static ThemeData get dark => _build(Brightness.dark, AppPalette.dark());
 
   static ThemeData _build(Brightness brightness, AppColors c) {
     final ColorScheme scheme = ColorScheme(
@@ -46,25 +47,26 @@ abstract final class AppTheme {
     );
 
     const AppTypography t = AppTypography();
-    final TextTheme textTheme = TextTheme(
-      displayLarge: t.displayLg,
-      headlineLarge: t.headlineLg,
-      headlineMedium: t.headlineMd,
-      headlineSmall: t.headlineSm,
-      titleLarge: t.headlineMd,
-      titleMedium: t.sectionTitle,
-      titleSmall: t.itemTitle,
-      bodyLarge: t.bodyLg,
-      bodyMedium: t.bodyMd,
-      bodySmall: t.bodySm,
-      labelLarge: t.labelLg,
-      labelMedium: t.labelSm,
-      labelSmall: t.badge,
-    ).apply(
-      bodyColor: c.textPrimary,
-      displayColor: c.textPrimary,
-      fontFamily: AppTypography.fontFamily,
-    );
+    final TextTheme textTheme =
+        TextTheme(
+          displayLarge: t.displayLg,
+          headlineLarge: t.headlineLg,
+          headlineMedium: t.headlineMd,
+          headlineSmall: t.headlineSm,
+          titleLarge: t.headlineMd,
+          titleMedium: t.sectionTitle,
+          titleSmall: t.itemTitle,
+          bodyLarge: t.bodyLg,
+          bodyMedium: t.bodyMd,
+          bodySmall: t.bodySm,
+          labelLarge: t.labelLg,
+          labelMedium: t.labelSm,
+          labelSmall: t.badge,
+        ).apply(
+          bodyColor: c.textPrimary,
+          displayColor: c.textPrimary,
+          fontFamily: AppTypography.fontFamily,
+        );
 
     return ThemeData(
       useMaterial3: true,
@@ -94,20 +96,19 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadii.cardRadius,
-          side: BorderSide(color: c.border),
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadii.largeCardRadius,
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: c.surface,
-        selectedColor: c.primary,
+        backgroundColor: c.surfaceAlt,
+        selectedColor: c.primaryContainer,
         surfaceTintColor: Colors.transparent,
-        side: BorderSide(color: c.border),
+        side: const BorderSide(color: AppColors.transparent),
         labelStyle: t.chip.copyWith(color: c.textSecondary),
-        secondaryLabelStyle: t.chip.copyWith(color: c.onPrimary),
+        secondaryLabelStyle: t.chip.copyWith(color: c.primary),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
-        shape: const RoundedRectangleBorder(borderRadius: AppRadii.chipRadius),
+        shape: const StadiumBorder(),
         showCheckmark: false,
         elevation: 0,
       ),
@@ -115,22 +116,24 @@ abstract final class AppTheme {
       iconTheme: IconThemeData(color: c.textSecondary, size: 20),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: c.surface,
+        fillColor: c.surfaceAlt,
         isDense: true,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        hintStyle: t.searchHint.copyWith(color: c.textTertiary),
-        border: OutlineInputBorder(
-          borderRadius: AppRadii.cardRadius,
-          borderSide: BorderSide(color: c.border),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: AppRadii.cardRadius,
-          borderSide: BorderSide(color: c.border),
+        hintStyle: t.searchHint.copyWith(color: c.textTertiary),
+        border: const OutlineInputBorder(
+          borderRadius: AppRadii.inputRadius,
+          borderSide: BorderSide(color: AppColors.transparent),
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: AppRadii.inputRadius,
+          borderSide: BorderSide(color: AppColors.transparent),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AppRadii.cardRadius,
-          borderSide: BorderSide(color: c.primary),
+          borderRadius: AppRadii.inputRadius,
+          borderSide: BorderSide(color: c.primary, width: 1.5),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -139,9 +142,7 @@ abstract final class AppTheme {
           foregroundColor: c.onPrimary,
           minimumSize: const Size.fromHeight(AppSpacing.primaryButtonHeight),
           textStyle: t.button,
-          shape: const RoundedRectangleBorder(
-            borderRadius: AppRadii.cardRadius,
-          ),
+          shape: const StadiumBorder(),
           elevation: 0,
         ),
       ),
@@ -150,10 +151,8 @@ abstract final class AppTheme {
           foregroundColor: c.primary,
           textStyle: t.textButton,
           minimumSize: const Size(AppSpacing.minTapTarget, 32),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          shape: const RoundedRectangleBorder(
-            borderRadius: AppRadii.chipRadius,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          shape: const StadiumBorder(),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -161,10 +160,8 @@ abstract final class AppTheme {
           foregroundColor: c.textPrimary,
           side: BorderSide(color: c.border),
           textStyle: t.button,
-          minimumSize: const Size(0, AppSpacing.iconButtonSize),
-          shape: const RoundedRectangleBorder(
-            borderRadius: AppRadii.cardRadius,
-          ),
+          minimumSize: const Size(0, AppSpacing.compactButtonHeight),
+          shape: const StadiumBorder(),
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -214,9 +211,7 @@ abstract final class AppTheme {
         backgroundColor: c.surface,
         surfaceTintColor: Colors.transparent,
         modalBackgroundColor: c.surface,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheetRadius),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: c.primary),
     );

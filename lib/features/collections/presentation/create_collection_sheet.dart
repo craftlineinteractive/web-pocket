@@ -58,7 +58,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
             const SizedBox(height: 6),
             Container(
               height: 44,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
               decoration: BoxDecoration(
                 color: c.surfaceAlt,
                 borderRadius: AppRadii.cardRadius,
@@ -66,7 +66,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
               ),
               child: Row(
                 children: <Widget>[
-                  Icon(Icons.folder_outlined, size: 20, color: c.textSecondary),
+                  Icon(AppIcons.folder, size: 20, color: c.textSecondary),
                   const SizedBox(width: 10),
                   Expanded(
                     child: TextField(
@@ -114,8 +114,8 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
             const SizedBox(height: 6),
             Container(
               padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 10,
+                horizontal: AppSpacing.x14,
+                vertical: AppSpacing.x10,
               ),
               decoration: BoxDecoration(
                 color: c.surfaceAlt,
@@ -162,7 +162,9 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                   onPressed: () => Navigator.of(context).pop(),
                   style: TextButton.styleFrom(
                     minimumSize: const Size(0, AppSpacing.minTapTarget),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                    ),
                   ),
                   child: Text(
                     AppStrings.createCollectionCancel,
@@ -176,7 +178,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 Expanded(
                   child: PrimaryButton(
                     label: AppStrings.createCollectionSubmit,
-                    icon: Icons.add,
+                    icon: AppIcons.add,
                     iconSize: 18,
                     // TODO(logic): validate and save the new collection.
                     onPressed: () => Navigator.of(context).pop(),

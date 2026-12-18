@@ -30,10 +30,9 @@ class SaveLinkCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.largeCardRadius,
-        border: appBorder(c.border),
+      decoration: appCardDecoration(
+        context,
+        radius: AppRadii.largeCardRadius,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -70,7 +69,9 @@ class SaveLinkCard extends StatelessWidget {
                     onTap: onPasteClipboardTap,
                     borderRadius: AppRadii.chipRadius,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppSpacing.xs,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
@@ -144,7 +145,10 @@ class _PasteButton extends StatelessWidget {
           onTap: onTap,
           borderRadius: AppRadii.chipRadius,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x10,
+              vertical: AppSpacing.x5,
+            ),
             decoration: BoxDecoration(
               borderRadius: AppRadii.chipRadius,
               border: appBorder(c.border),

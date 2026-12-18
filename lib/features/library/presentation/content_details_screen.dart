@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -129,7 +130,7 @@ class _ActionsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget openButton = PrimaryButton(
       label: AppStrings.contentDetailsOpenOriginal,
-      icon: Icons.open_in_new,
+      icon: AppIcons.openInNew,
       height: AppSpacing.compactButtonHeight,
       iconSize: 18,
       // TODO(logic): open item.url in the in-app browser or external app.
@@ -137,13 +138,13 @@ class _ActionsRow extends StatelessWidget {
     );
     final Widget shareButton = SecondaryButton(
       label: AppStrings.contentDetailsShare,
-      icon: Icons.share_outlined,
+      icon: AppIcons.share,
       height: AppSpacing.compactButtonHeight,
       // TODO(logic): open the system share sheet for this item.
       onPressed: () {},
     );
     final Widget favoriteButton = IconActionButton(
-      icon: item.isFavorite ? Icons.star : Icons.star_outline,
+      icon: item.isFavorite ? AppIcons.star : AppIcons.starOutline,
       tooltip: AppStrings.contentDetailsFavoriteTooltip,
       active: item.isFavorite,
       // TODO(logic): toggle the favorite flag on this item.
@@ -152,7 +153,7 @@ class _ActionsRow extends StatelessWidget {
     final Widget moreButton = Builder(
       builder: (BuildContext anchorContext) {
         return IconActionButton(
-          icon: Icons.more_vert,
+          icon: AppIcons.moreVert,
           tooltip: AppStrings.itemActionsTooltip,
           onPressed: () => ItemActionMenu.show(
             anchorContext,

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -25,16 +26,18 @@ class CollectionPickerRow extends StatelessWidget {
       label: label,
       child: Material(
         color: c.surfaceAlt,
-        borderRadius: AppRadii.chipRadius,
+        borderRadius: AppRadii.pillRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: AppRadii.chipRadius,
+          borderRadius: AppRadii.pillRadius,
           child: Container(
             constraints: const BoxConstraints(minHeight: 36),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.chipRadius,
-              border: appBorder(c.border),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.x6,
+            ),
+            decoration: const BoxDecoration(
+              borderRadius: AppRadii.pillRadius,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -49,8 +52,8 @@ class CollectionPickerRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
-                Icon(Icons.unfold_more, size: 16, color: c.textTertiary),
+                const SizedBox(width: AppSpacing.x6),
+                Icon(AppIcons.unfoldMore, size: 16, color: c.textTertiary),
               ],
             ),
           ),

@@ -810,3 +810,273 @@ from Dark.
   subscription_screen 5, collection_details_screen 4, collections_screen 3,
   saved_screen 3, home_screen 1, search_screen 2, create_collection_sheet 1,
   save widget files 3, search_filter_accordion 1).
+## B4 - Tokens and restyle prep (branch `ui/b4-tokens-restyle-prep`)
+
+### Step 0 - pre-flight
+
+- B3 branch clean (only untracked `assets/web-pocket.png`). Merged into
+  `main` with `--no-ff`: `00399b1` "merge: B3 save, search, settings and
+  subscription UI". Branch `ui/b4-tokens-restyle-prep` created from `main`.
+- Baseline: `flutter analyze` clean, 20/20 tests pass.
+- Baseline screenshots: 18 views (S01-S07, S09, S10 in light and dark) at
+  1440x3120 @ 560dpi (411dp), saved in `docs/restyle_previews/baseline/`
+  (4.9 MB, under the 5 MB limit, committed).
+- S10 header fix re-checked at 360x640dp, font scale 1.3: "Restore
+  Purchases" fits on one line, no overflow. Emulator reset afterwards.
+- Pixel diff method: Python + Pillow (installed in the user site, outside
+  the repo). Compares the app area only (crop y 140..2940) so the status
+  bar clock and the system navigation bar are excluded.
+
+### B4 Commit 0 - `docs(previews): add restyle baseline screenshots`
+
+- **Files**: `docs/restyle_previews/baseline/*.png` (18 images),
+  `docs/BUILD_LOG.md`.
+- **Note**: baseline images are the "before" reference for the pixel diffs
+  of commits 1 and 2.
+
+### B4 Commit 1 - `refactor(theme): tokenize remaining radius and spacing literals`
+
+- **Files**: `lib/core/theme/app_spacing.dart`, `lib/core/theme/app_colors.dart`,
+  `lib/core/widgets/*.dart`, `lib/features/**` (30 files), `docs/BUILD_LOG.md`.
+- **Tokens added (exact values, no visual change)**:
+  - `AppSpacing`: `x2=2, x3=3, x5=5, x6=6, x10=10, x14=14, x26=26`.
+  - `AppRadii`: `tiny=4, xs=6, sheet=28` plus `tinyRadius`, `xsRadius`,
+    `sheetRadius` and `all(value)` for caller-passed radii.
+  - `AppColors.transparent = Color(0x00000000)` replaces the 5
+    `Colors.transparent` uses (all are Material widget style/barrier values).
+  - `AppElevation.menuShadow = Color(0x28000000)` replaces the raw shadow
+    color in `item_action_menu.dart`.
+- **Result**: 52 numeric `EdgeInsets` and 12 `Radius.circular` literals
+  outside `lib/core/theme/` now use tokens.
+- **Pixel diff**: 18/18 views IDENTICAL (Pillow, app area crop).
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark.
+### B4 Commit 2 - `refactor(icons): move raw icon usage into AppIcons`
+
+- **Files**: `lib/core/constants/app_icons.dart`, `lib/core/widgets/*.dart`,
+  `lib/features/**` (26 files), `docs/BUILD_LOG.md`.
+- **Change**: every raw `Icons.*` in `lib/core/widgets/` and `lib/features/`
+  now goes through `AppIcons` (same glyphs). Added 24 constants: folderOff,
+  keyboardArrowDown, moreVert, share, schedule, bookmarkBorder, openInNew,
+  calendarToday, deleteOutline, viewList, gridView, edit, folderDelete, home,
+  homeFilled, folderFilled, settingsOutlined, settings, chatBubbleOutline,
+  playCircleOutline, image, article, description, moreHoriz.
+- **Result**: 0 raw `Icons.*` / `IconData(` outside `app_icons.dart`.
+- **Pixel diff**: 18/18 views IDENTICAL (Pillow, app area crop).
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark.
+### B4 Commit 3 - `fix(settings): replace footer copy and version label`
+
+- **Files**: `lib/data/dummy/settings_snapshot.dart`,
+  `lib/features/settings/presentation/settings_screen.dart`,
+  `docs/BUILD_LOG.md`.
+- **Decision applied (B3 NEEDS DECISION)**: the S09 footer no longer says
+  "Digital Content Vault • Build 142". It now shows the app name plus the
+  version placeholder from `SettingsSnapshot.dummy.versionLabel`:
+  "Web Pocket • Version 1.0.0". The `footerLabel` field was removed from
+  the snapshot so "Build 142" cannot come back.
+- **Copy deviation (logged)**: footer text changed from the mockup copy to
+  "Web Pocket • Version 1.0.0".
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
+  (S09 footer checked).
+### B4 Commit 4 - `fix(save): add back arrow and remove default collection preselection`
+
+- **Files**: `lib/features/save/presentation/save_content_screen.dart`,
+  `lib/features/save/presentation/widgets/save_collection_section.dart`,
+  `lib/core/constants/app_strings.dart`, `test/widget_test.dart`,
+  `docs/BUILD_LOG.md`.
+- **Decision applied (B3 NEEDS DECISION)**: S06 is a pushed route, so it now
+  shows the back arrow (`AppBackHeader` default `showBack: true`). INVENTED
+  (logged): the mockup has no back arrow on S06.
+- **Decision applied**: S06 no longer preselects `col-work-resources` by
+  default. Only S04 "Add Content" passes a collection id. With no
+  preselection the picker row shows an empty state: "Select a collection" /
+  "No collection selected" (new strings `saveCollectionEmptyTitle`,
+  `saveCollectionEmptySubtitle`). Visual deviation from the mockup (which
+  shows Work Resources selected) is logged.
+- **Tests**: S06-from-S01 test now expects the empty state; S06-from-S04
+  still expects "Reading List" and "12 items saved".
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark:
+  back arrow visible, empty state shown, back arrow pops to Home.
+### B4 Commit 5 - `feat(theme): add shape, elevation and motion tokens`
+
+- **Files**: `lib/core/theme/app_spacing.dart`,
+  `lib/core/theme/app_motion.dart` (new), `docs/BUILD_LOG.md`.
+- **AppRadii (new shape language)**: `sm 8 -> 12`, `md 12 -> 20`
+  (`cardRadius`), `lg 16 -> 24` (`largeCardRadius`), new `input = 16`
+  (`inputRadius`), `sheet = 28` kept, `pill = 999` kept.
+- **AppSpacing**: `primaryButtonHeight 48 -> 52`, `compactButtonHeight 44`
+  kept; new `iconDefault = 24`, `navIndicatorWidth = 56`,
+  `navIndicatorHeight = 28`.
+- **AppElevation**: two-layer soft shadows `card`, `sheet`, `menu`,
+  `floating` (light, all <= 10% alpha per layer) and empty dark variants
+  `cardDark`, `sheetDark`, `menuDark`, `floatingDark` (dark relies on
+  surface tone). Helpers: `appFocusBorder` (1.5dp primary),
+  `appCardDecoration(context, ...)`, `appSheetDecoration(context)`.
+- **AppMotion (new file)**: `fast 150ms`, `medium 200ms`, `slow 250ms`,
+  `easeOut`, `pressedScale = 0.97`.
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
+  (S01 checked: larger corners and 52px pill-shaped buttons, no overflow).
+### B4 Commit 6 - `feat(ui): restyle shared buttons, inputs, chips, cards, sheets and nav`
+
+- **Files**: `lib/core/theme/app_theme.dart`, `lib/core/widgets/*.dart`,
+  feature card widgets in `lib/features/**`, `docs/BUILD_LOG.md`.
+- **Shape and component changes**:
+  - Buttons: `PrimaryButton` is a pill (`StadiumBorder`), 52px tall (44
+    compact), with a press scale (`AppMotion.pressedScale`, 150ms) and no
+    ripple outside the pill. `SecondaryButton` is tonal `surfaceAlt` + pill.
+    `IconActionButton` is circular (`pillRadius`) with `floating` shadow.
+    Theme `filledButtonTheme`, `textButtonTheme`, `outlinedButtonTheme` all
+    use `StadiumBorder`.
+  - Inputs/search: `AppSearchField` defaults to a pill (`AppRadii.pill`),
+    filled `surfaceAlt`, no border. `AppTextField` uses `inputRadius` (16),
+    filled `surfaceAlt`, transparent when idle, 1.5dp primary outline on
+    focus (`appFocusBorder`). `InputDecorationTheme` matches. Search input,
+    content-type row and collection picker row use the same filled style.
+  - Chips: `FilterChipBar` and accordion chips are pill shaped; selected =
+    filled `primaryContainer` with `primary` label, unselected = filled
+    `surfaceAlt`; 150ms color animation. `TagChip` and `TypeBadge` are pills.
+    `SaveTypeSelector` segments are pills.
+  - Cards and tiles: `appCardDecoration` replaces hard borders on cards with
+    the two-layer `AppElevation.card` shadow (light) and no shadow (dark),
+    and moves cards to 20/24 radius. Applied to home save card, collection
+    cards, grid card, stats strip, settings sections, content cards, save
+    cards, search result tile and accordion, S10 benefits and plan cards.
+  - Sheets and menus: `AppBottomSheet` uses `appSheetDecoration` (28px top
+    radius, soft top shadow in light, none in dark). `ItemActionMenu` uses
+    20px radius + `AppElevation.menu` (light) / no shadow (dark).
+  - Bottom navigation: token-driven `primaryContainer` indicator pill
+    (`navIndicatorWidth 56`, `navIndicatorHeight 28`) behind the selected
+    icon (150ms), 24dp icons; 4 tabs, labels, icons and order unchanged.
+  - Motion: `AppSwitch` and `ViewModeToggle` use `AppMotion.fast`.
+- **Deviation (logged)**: selected filter chips and accordion chips use
+  `primaryContainer` + `primary` text per the B4 shape rule (was primary
+  fill + `onPrimary` text); selected segment in the S06 type selector
+  stays primary fill.
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
+  (18 views captured; S01, S03, S06, S10 inspected: pill buttons, soft
+  shadows, pill chips/nav indicator, no overflow).
+### B4 Commit 7 - `fix(ui): single-line sort and view toggle with expanded hit area`
+
+- **Files**: `lib/core/widgets/view_mode_toggle.dart`,
+  `lib/features/collections/presentation/widgets/collections_section_controls.dart`,
+  `lib/features/collections/presentation/widgets/collection_items_toolbar.dart`,
+  `lib/core/theme/app_spacing.dart`, `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `ViewModeToggle`: compact visuals (40x32 pill segments) inside a
+    48px-high hit area (hit zone extends 8dp above and below, 8dp outward on
+    the outer edges).
+  - S03 controls and S04 toolbar: `Wrap` replaced by a single `Row`:
+    `Expanded` title group + sort `TextButton` (compact padding, label
+    ellipsis) + toggle. Sort control is capped at
+    `AppSpacing.sortControlMaxWidth = 132`, count pill at
+    `AppSpacing.countPillMaxWidth = 72` so the title keeps space.
+  - S05 action row: unchanged (falls back to stacked when width <= 320 or
+    text scale > 1.1); default scale already shows the single row.
+- **Verification**: analyze clean, 20/20 tests pass (overflow matrix passes
+  at 360x640/412x915/411x851, scale 1.0 and 1.3). Emulator:
+  - 411dp scale 1.0: S03 and S04 both single-line with full copy ("My
+    Collections 8 Recently Updated [grid|list]" and "Collection Items 12
+    items Recently Saved [grid|list]").
+  - 360dp scale 1.0: single-line. S03 title truncates to "My Coll…" and
+    S04 to "Collect…" because sort + toggle + copy do not fit 320dp.
+    Deviation logged: the mockup does not show truncated toolbar titles.
+### B4 Commit 8 - `feat(theme): add palette candidates and preview harness`
+
+- **Files**: `lib/core/theme/palettes/app_palette.dart`,
+  `lib/core/theme/palettes/candidate_a_colors.dart`,
+  `lib/core/theme/palettes/candidate_b_colors.dart`,
+  `lib/core/theme/palettes/candidate_c_colors.dart`,
+  `lib/core/theme/app_colors.dart`, `lib/core/theme/app_theme.dart`,
+  `lib/core/widgets/type_badge.dart`,
+  `docs/restyle_previews/contrast_check.py`,
+  `docs/restyle_previews/contrast_report.txt`,
+  `docs/restyle_previews/CONTACT_SHEET.md`,
+  `docs/restyle_previews/candidate_a|b|c/` (30 PNGs), `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `AppColors` now carries 14 per-type badge colors (7 item types, bg+fg)
+    for light and dark; current palette values are a 1:1 visual match to the
+    previous two-tint badge logic in structure, but each type now has its own
+    pair. `TypeBadge` switched from `olive/sand` to the per-type tokens.
+  - `AppPalette.active` is the single selector constant. Default is
+    `AppPaletteId.current` (olive/sand). `AppTheme.light/dark` read
+    `AppPalette.light()/dark()`. Preview-only override:
+    `--dart-define=APP_PALETTE=candidate_a|b|c`; not used at runtime by
+    default.
+  - Three complete light+dark candidates built with `copyWith` on the
+    existing token names: A indigo/violet, B iOS-style blue, C warm
+    coral/terracotta. Neutrals are non-green; dark themes use near-black
+    backgrounds with lighter elevated surfaces; seven type badge pairs per
+    theme.
+  - `contrast_check.py` parses the Dart sources (current + 3 candidates) and
+    prints WCAG ratios to `contrast_report.txt`. All candidate pairs pass
+    (4.5:1 small text). The CURRENT light palette has two pre-existing
+    failures: secondary text on background 4.26, chip text on chip bg 4.04.
+    Current colors were NOT changed (default stays pixel-stable; listed under
+    risks).
+- **Preview captures**: `candidate_a/`, `candidate_b/`, `candidate_c/` each
+  10 PNGs (S01, S03, S05, S06, S10 x light/dark) at 1440x3120 @ 560 dpi,
+  release APK built with the dart-define, same emulator. Inspected: A S01
+  light, S03 dark, S06 light; B S01 light, S10 dark; C S01 light, S05 dark.
+  `CONTACT_SHEET.md` lists every image with a one-line description.
+- **Verification**: `flutter analyze` clean, `flutter test` pass before
+  candidate builds; each candidate release APK installed and captured. The
+  app's default build (`AppPalette.active = current`) is unchanged from
+  commit 7.
+### B4 Commit 8b - `fix(ui): single-line S02 toolbar with capped count pill and sort control`
+
+- **Files**: `lib/features/library/presentation/widgets/saved_list_toolbar.dart`.
+- **Why**: the new all-screens overflow matrix (commit 9) found the S02
+  toolbar still used the pre-B4 unconstrained sort `TextButton` and a
+  non-shrinking count pill; with the wide test font it overflowed by 33px on
+  the right at 360x640.
+- **Fix**: same pattern as S03/S04: `ConstrainedBox` on the sort button
+  (`AppSpacing.sortControlMaxWidth = 132`) with ellipsizing label, the count
+  pill capped at `AppSpacing.countPillMaxWidth = 72` with ellipsis.
+- **Verification**: matrix test passes; emulator at 360x640 shows
+  "All Saved 30 items  Recently Saved v  [list icon]" on one line with full
+  copy and no truncation (`/tmp/c9_s02_360_air.png`, airplane mode on).
+### B4 Commit 9 - `test: extend overflow matrix to all screens and update build log`
+
+- **Files**: `test/widget_test.dart`, `docs/BUILD_LOG.md`.
+- **Changes**: new test `B4 all 10 screens do not overflow at required sizes
+  and scales`: S01 Home, S02 Saved, S03 Collections, S04 (two collections:
+  populated and empty), S05 (two items: long title and short), S06 Save,
+  S07 Search, S08 Create Collection sheet, S09 Settings, S10 Subscription;
+  3 surface sizes (360x640, 412x915, 411x851) x text scale 1.0 and 1.3 x
+  light and dark = 144 pump-and-settle runs. Fails on any `FlutterError`
+  including RenderFlex overflow.
+- **Result**: 21/21 tests pass (`flutter test`, 46s), `flutter analyze` clean.
+  The matrix caught the S02 toolbar overflow, fixed in commit 8b.
+- **Emulator checks (release APK, default palette = current)**:
+  - Airplane mode ON: app launches, Home/Saved/S03/S10 render from dummy
+    assets, no network error surfaces (`/tmp/c9_s02_360_air.png` at 360x640).
+  - Predictive back: manifest has
+    `android:enableOnBackInvokedCallback="true"`; with gesture navigation on
+    and scale 1.0, a left-edge back gesture from S05 returned to S02. Logcat:
+    `CoreBackPreview ... mIsAnimationCallback=true` and
+    `ShellBackPreview Received backNavigationInfo BackNavigationInfo{mType=
+    TYPE_CALLBACK (4) ... mAnimationCallback=true}`. The in-app Android 14
+    predictive-back preview animation was not visually inspected frame by
+    frame.
+  - S02 at 360x640 single line, full copy (see commit 8b).
+- **Emulator state reset at end**: size/density reset (1440x3120 @ 560dpi),
+  night mode `no`, airplane mode disabled, gesture overlay restored, font
+  scale 1.0.
+- **Final audit (grep over `lib/`, excluding `lib/core/theme/` and
+  `lib/core/constants/app_icons.dart`)**:
+  - literal `EdgeInsets.*` numbers: 0
+  - `Radius.circular(` / `BorderRadius.circular(`: 0
+  - raw `Color(0x` / `Colors.`: 0 (only `AppColors.transparent`)
+  - raw `Icons.` / `IconData(`: 0
+  - literal `fontSize:`: 0
+  - blur (`BackdropFilter` / `ImageFilter.blur`): 0
+  - Cupertino: 0
+  - literal component `width:`/`height:`/`Size(`: 48 lines remain (e.g. drag
+    handle 40x4, empty-state icon 56, menu width 224, icon wells 44, grid card
+    extent 88, divider thickness 1, min button sizes 44x40). These are
+    component geometry, not the forbidden token categories; left outside the
+    theme on purpose.
+  - files over ~300 lines: `app_strings.dart` 301, `app_typography.dart` 351,
+    `subscription_screen.dart` 385 (all pre-existing).
+- **Build log status**: B4 commits 0-9 logged (`2d78ab1`, `3d66732`,
+  `dba50e5`, `a76089a`, `6acf2a8`, `55ea3da`, `efa3130`, `4375dab`,
+  `1a9523f`, `eb0b9d4`, and this commit).

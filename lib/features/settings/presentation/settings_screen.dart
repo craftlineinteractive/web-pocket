@@ -204,7 +204,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
-              _snapshot.footerLabel,
+              '${AppStrings.appTitle}${AppStrings.metaSeparator}'
+              '${_snapshot.versionLabel}',
               textAlign: TextAlign.center,
               style: context.text.bodySm.copyWith(color: c.textTertiary),
             ),

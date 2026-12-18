@@ -37,15 +37,15 @@ class CollectionCard extends StatelessWidget {
       label: '${collection.name}, $itemCount ${AppStrings.itemsCountSemantics}',
       child: Material(
         color: c.surface,
-        borderRadius: AppRadii.cardRadius,
+        borderRadius: AppRadii.largeCardRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: AppRadii.cardRadius,
+          borderRadius: AppRadii.largeCardRadius,
           child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.cardRadius,
-              border: Border.all(color: c.border),
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            decoration: appCardDecoration(
+              context,
+              radius: AppRadii.largeCardRadius,
             ),
             child: Row(
               children: <Widget>[
@@ -54,7 +54,7 @@ class CollectionCard extends StatelessWidget {
                   height: AppSpacing.collectionTileSize,
                   decoration: BoxDecoration(
                     color: sand ? c.thumbnailSandBg : c.thumbnailOliveBg,
-                    borderRadius: BorderRadius.circular(AppRadii.sm),
+                    borderRadius: AppRadii.chipRadius,
                   ),
                   child: Icon(
                     collectionIcon(collection.iconKey),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -21,16 +22,15 @@ class HomeSaveCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.largeCardRadius,
-        border: Border.all(color: c.border),
+      decoration: appCardDecoration(
+        context,
+        radius: AppRadii.largeCardRadius,
       ),
       child: Column(
         children: <Widget>[
           PrimaryButton(
             label: AppStrings.homeSaveButton,
-            icon: Icons.add_circle_outline,
+            icon: AppIcons.addCircle,
             onPressed: onSaveTap,
           ),
           const SizedBox(height: 10),

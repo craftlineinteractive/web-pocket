@@ -40,16 +40,16 @@ class PlanOptionCard extends StatelessWidget {
         clipBehavior: Clip.none,
         children: <Widget>[
           Container(
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: radius,
-              border: Border.all(
-                color: selected ? c.primary : c.border,
-                width: selected ? 2 : 1,
-              ),
+            decoration: appCardDecoration(
+              context,
+              radius: radius,
+            ).copyWith(
+              border: selected
+                  ? Border.all(color: c.primary, width: 2)
+                  : null,
             ),
             child: Material(
-              color: Colors.transparent,
+              color: AppColors.transparent,
               borderRadius: radius,
               child: InkWell(
                 onTap: onTap,
@@ -154,8 +154,8 @@ class PlanOptionCard extends StatelessWidget {
               right: AppSpacing.md,
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 2,
+                  horizontal: AppSpacing.x10,
+                  vertical: AppSpacing.x2,
                 ),
                 decoration: BoxDecoration(
                   color: c.primary,

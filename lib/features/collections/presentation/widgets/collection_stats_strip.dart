@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -34,7 +35,7 @@ class CollectionStatsStrip extends StatelessWidget {
       children: <Widget>[
         Expanded(
           child: _StatCard(
-            icon: Icons.folder_outlined,
+            icon: AppIcons.folder,
             iconBg: c.thumbnailOliveBg,
             iconFg: c.thumbnailOliveFg,
             label: AppStrings.collectionsStatLabel,
@@ -44,7 +45,7 @@ class CollectionStatsStrip extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: _StatCard(
-            icon: Icons.bookmark_border,
+            icon: AppIcons.bookmarkBorder,
             iconBg: c.thumbnailSandBg,
             iconFg: c.thumbnailSandFg,
             label: AppStrings.collectionsSavedItemsLabel,
@@ -76,11 +77,13 @@ class _StatCard extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.x10,
+      ),
+      decoration: appCardDecoration(
+        context,
         color: c.surfaceAlt,
-        borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border),
       ),
       child: Row(
         children: <Widget>[

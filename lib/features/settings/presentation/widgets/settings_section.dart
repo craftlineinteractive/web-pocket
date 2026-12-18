@@ -24,7 +24,10 @@ class SettingsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: AppSpacing.xs),
+          padding: const EdgeInsets.only(
+            left: AppSpacing.xxs,
+            bottom: AppSpacing.xs,
+          ),
           child: Text(
             title,
             style: context.text.sectionCaption.copyWith(color: c.textTertiary),
@@ -32,10 +35,9 @@ class SettingsSection extends StatelessWidget {
         ),
         Container(
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: AppRadii.largeCardRadius,
-            border: appBorder(c.border),
+          decoration: appCardDecoration(
+            context,
+            radius: AppRadii.largeCardRadius,
           ),
           child: Column(
             children: <Widget>[

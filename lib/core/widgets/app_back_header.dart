@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -60,7 +61,7 @@ class AppBackHeader extends StatelessWidget {
                   onPressed: onBack ?? () => Navigator.of(context).maybePop(),
                   tooltip: AppStrings.backTooltip,
                   iconSize: 22,
-                  icon: Icon(Icons.arrow_back, color: c.textPrimary),
+                  icon: Icon(AppIcons.arrowBack, color: c.textPrimary),
                 ),
                 const SizedBox(width: AppSpacing.xxs),
               ],

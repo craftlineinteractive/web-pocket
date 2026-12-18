@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -38,7 +39,7 @@ class ItemActionMenu extends StatelessWidget {
       context: anchorContext,
       barrierDismissible: true,
       barrierLabel: MaterialLocalizations.of(anchorContext).modalBarrierDismissLabel,
-      barrierColor: Colors.transparent,
+      barrierColor: AppColors.transparent,
       transitionDuration: const Duration(milliseconds: 140),
       pageBuilder: (BuildContext dialogContext, _, _) {
         return _AnchoredMenuOverlay(
@@ -74,18 +75,19 @@ class ItemActionMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
 
-    return Material(
-      color: c.surface,
-      elevation: 8,
-      shadowColor: const Color(0x28000000),
-      borderRadius: AppRadii.cardRadius,
-      child: Container(
-        width: 224,
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: AppRadii.cardRadius,
-          border: appBorder(c.border),
-        ),
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      width: 224,
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: AppRadii.cardRadius,
+        boxShadow: dark ? AppElevation.menuDark : AppElevation.menu,
+      ),
+      child: Material(
+        color: AppColors.transparent,
+        borderRadius: AppRadii.cardRadius,
+        clipBehavior: Clip.antiAlias,
         child: ClipRRect(
           borderRadius: AppRadii.cardRadius,
           child: Column(
@@ -93,7 +95,12 @@ class ItemActionMenu extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Padding(
-                padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.x14,
+                  AppSpacing.x10,
+                  AppSpacing.x14,
+                  AppSpacing.xs,
+                ),
                 child: Text(
                   AppStrings.itemOptionsHeader,
                   maxLines: 1,
@@ -105,7 +112,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               Divider(height: 1, thickness: 1, color: c.divider),
               _MenuRow(
-                icon: Icons.open_in_new,
+                icon: AppIcons.openInNew,
                 label: AppStrings.itemActionOpen,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -113,7 +120,7 @@ class ItemActionMenu extends StatelessWidget {
                 },
               ),
               _MenuRow(
-                icon: Icons.edit_outlined,
+                icon: AppIcons.edit,
                 label: AppStrings.itemActionEdit,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -122,7 +129,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               if (showRemoveFromCollection)
                 _MenuRow(
-                  icon: Icons.folder_delete_outlined,
+                  icon: AppIcons.folderDelete,
                   label: AppStrings.itemActionRemoveFromCollection,
                   onTap: () {
                     Navigator.of(context).pop();
@@ -130,7 +137,7 @@ class ItemActionMenu extends StatelessWidget {
                   },
                 ),
               _MenuRow(
-                icon: Icons.star_outline,
+                icon: AppIcons.starOutline,
                 label: AppStrings.itemActionAddFavorite,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -138,7 +145,7 @@ class ItemActionMenu extends StatelessWidget {
                 },
               ),
               _MenuRow(
-                icon: Icons.share_outlined,
+                icon: AppIcons.share,
                 label: AppStrings.itemActionShare,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -147,7 +154,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               Divider(height: 1, thickness: 1, color: c.divider),
               _MenuRow(
-                icon: Icons.delete_outline,
+                icon: AppIcons.deleteOutline,
                 label: AppStrings.itemActionDelete,
                 destructive: true,
                 onTap: () {
@@ -255,7 +262,10 @@ class _MenuRow extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppSpacing.minTapTarget),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x14,
+              vertical: AppSpacing.x10,
+            ),
             child: Row(
               children: <Widget>[
                 Icon(icon, size: 18, color: iconColor),

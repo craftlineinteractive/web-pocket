@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -17,7 +18,7 @@ class AppSearchField extends StatelessWidget {
     this.onFilterTap,
     this.showFilter = true,
     this.trailing,
-    this.radius = AppRadii.md,
+    this.radius = AppRadii.pill,
     super.key,
   });
 
@@ -33,27 +34,29 @@ class AppSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final BorderRadius borderRadius = BorderRadius.circular(radius);
+    final BorderRadius borderRadius = AppRadii.all(radius);
 
     return Semantics(
       button: true,
       label: hint,
       child: Material(
-        color: c.surface,
+        color: c.surfaceAlt,
         borderRadius: borderRadius,
         child: InkWell(
           onTap: onTap,
           borderRadius: borderRadius,
           child: Container(
             height: AppSpacing.searchFieldHeight,
-            padding: const EdgeInsets.only(left: 14, right: 4),
+            padding: const EdgeInsets.only(
+              left: AppSpacing.x14,
+              right: AppSpacing.xxs,
+            ),
             decoration: BoxDecoration(
               borderRadius: borderRadius,
-              border: Border.all(color: c.border),
             ),
             child: Row(
               children: <Widget>[
-                Icon(Icons.search, size: 20, color: c.textSecondary),
+                Icon(AppIcons.search, size: 20, color: c.textSecondary),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -71,7 +74,7 @@ class AppSearchField extends StatelessWidget {
                     onPressed: onFilterTap,
                     tooltip: AppStrings.filterTooltip,
                     iconSize: 20,
-                    icon: Icon(Icons.tune, color: c.textSecondary),
+                    icon: Icon(AppIcons.tune, color: c.textSecondary),
                   ),
               ],
             ),
