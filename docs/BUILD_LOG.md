@@ -863,3 +863,17 @@ from Dark.
 - **Result**: 0 raw `Icons.*` / `IconData(` outside `app_icons.dart`.
 - **Pixel diff**: 18/18 views IDENTICAL (Pillow, app area crop).
 - **Verification**: analyze clean, 20/20 tests pass, emulator light + dark.
+### B4 Commit 3 - `fix(settings): replace footer copy and version label`
+
+- **Files**: `lib/data/dummy/settings_snapshot.dart`,
+  `lib/features/settings/presentation/settings_screen.dart`,
+  `docs/BUILD_LOG.md`.
+- **Decision applied (B3 NEEDS DECISION)**: the S09 footer no longer says
+  "Digital Content Vault • Build 142". It now shows the app name plus the
+  version placeholder from `SettingsSnapshot.dummy.versionLabel`:
+  "Web Pocket • Version 1.0.0". The `footerLabel` field was removed from
+  the snapshot so "Build 142" cannot come back.
+- **Copy deviation (logged)**: footer text changed from the mockup copy to
+  "Web Pocket • Version 1.0.0".
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
+  (S09 footer checked).

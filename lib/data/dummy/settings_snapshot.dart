@@ -10,7 +10,6 @@ class SettingsSnapshot {
     required this.storageUsedLabel,
     required this.cacheLabel,
     required this.versionLabel,
-    required this.footerLabel,
     required this.notificationsEnabled,
   });
 
@@ -20,7 +19,6 @@ class SettingsSnapshot {
     storageUsedLabel: '38.4 MB',
     cacheLabel: '14.2 MB',
     versionLabel: 'Version 1.0.0',
-    footerLabel: 'Digital Content Vault • Build 142',
     notificationsEnabled: true,
   );
 
@@ -28,6 +26,5 @@ class SettingsSnapshot {
   final String storageUsedLabel;
   final String cacheLabel;
   final String versionLabel;
-  final String footerLabel;
   final bool notificationsEnabled;
 }
