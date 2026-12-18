@@ -1034,3 +1034,49 @@ from Dark.
 - **Verification**: matrix test passes; emulator at 360x640 shows
   "All Saved 30 items  Recently Saved v  [list icon]" on one line with full
   copy and no truncation (`/tmp/c9_s02_360_air.png`, airplane mode on).
+### B4 Commit 9 - `test: extend overflow matrix to all screens and update build log`
+
+- **Files**: `test/widget_test.dart`, `docs/BUILD_LOG.md`.
+- **Changes**: new test `B4 all 10 screens do not overflow at required sizes
+  and scales`: S01 Home, S02 Saved, S03 Collections, S04 (two collections:
+  populated and empty), S05 (two items: long title and short), S06 Save,
+  S07 Search, S08 Create Collection sheet, S09 Settings, S10 Subscription;
+  3 surface sizes (360x640, 412x915, 411x851) x text scale 1.0 and 1.3 x
+  light and dark = 144 pump-and-settle runs. Fails on any `FlutterError`
+  including RenderFlex overflow.
+- **Result**: 21/21 tests pass (`flutter test`, 46s), `flutter analyze` clean.
+  The matrix caught the S02 toolbar overflow, fixed in commit 8b.
+- **Emulator checks (release APK, default palette = current)**:
+  - Airplane mode ON: app launches, Home/Saved/S03/S10 render from dummy
+    assets, no network error surfaces (`/tmp/c9_s02_360_air.png` at 360x640).
+  - Predictive back: manifest has
+    `android:enableOnBackInvokedCallback="true"`; with gesture navigation on
+    and scale 1.0, a left-edge back gesture from S05 returned to S02. Logcat:
+    `CoreBackPreview ... mIsAnimationCallback=true` and
+    `ShellBackPreview Received backNavigationInfo BackNavigationInfo{mType=
+    TYPE_CALLBACK (4) ... mAnimationCallback=true}`. The in-app Android 14
+    predictive-back preview animation was not visually inspected frame by
+    frame.
+  - S02 at 360x640 single line, full copy (see commit 8b).
+- **Emulator state reset at end**: size/density reset (1440x3120 @ 560dpi),
+  night mode `no`, airplane mode disabled, gesture overlay restored, font
+  scale 1.0.
+- **Final audit (grep over `lib/`, excluding `lib/core/theme/` and
+  `lib/core/constants/app_icons.dart`)**:
+  - literal `EdgeInsets.*` numbers: 0
+  - `Radius.circular(` / `BorderRadius.circular(`: 0
+  - raw `Color(0x` / `Colors.`: 0 (only `AppColors.transparent`)
+  - raw `Icons.` / `IconData(`: 0
+  - literal `fontSize:`: 0
+  - blur (`BackdropFilter` / `ImageFilter.blur`): 0
+  - Cupertino: 0
+  - literal component `width:`/`height:`/`Size(`: 48 lines remain (e.g. drag
+    handle 40x4, empty-state icon 56, menu width 224, icon wells 44, grid card
+    extent 88, divider thickness 1, min button sizes 44x40). These are
+    component geometry, not the forbidden token categories; left outside the
+    theme on purpose.
+  - files over ~300 lines: `app_strings.dart` 301, `app_typography.dart` 351,
+    `subscription_screen.dart` 385 (all pre-existing).
+- **Build log status**: B4 commits 0-9 logged (`2d78ab1`, `3d66732`,
+  `dba50e5`, `a76089a`, `6acf2a8`, `55ea3da`, `efa3130`, `4375dab`,
+  `1a9523f`, `eb0b9d4`, and this commit).
