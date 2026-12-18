@@ -25,6 +25,9 @@ abstract final class AppIcons {
   static const IconData search = Icons.search;
   static const IconData cancel = Icons.cancel;
   static const IconData tune = Icons.tune;
+
+  /// Sort control on narrow toolbars (icon-only state).
+  static const IconData sort = Icons.sort;
   static const IconData check = Icons.check;
   static const IconData arrowBack = Icons.arrow_back;
   static const IconData arrowForward = Icons.arrow_forward;

@@ -1137,3 +1137,37 @@ from Dark.
   `contrast_check.py` exit 0. Emulator S01 light and dark before/after pixel
   diff (crop 0,140..1440,2940): IDENTICAL both themes (pure rename).
 - **Deviation**: none.
+### B5 Commit 3 - `fix(ui): icon-only sort control on narrow widths for S03 and S04`
+
+- **Files**: `lib/core/widgets/toolbar_sort_button.dart` (new),
+  `lib/features/collections/presentation/widgets/collections_section_controls.dart`,
+  `lib/features/collections/presentation/widgets/collection_items_toolbar.dart`,
+  `lib/core/constants/app_icons.dart` (`sort = Icons.sort`),
+  `lib/core/constants/app_strings.dart` (`sortTooltip = 'Sort'`),
+  `lib/core/theme/app_spacing.dart` (`compactToolbarWidth = 380`),
+  `docs/BUILD_LOG.md`.
+- **Changes**:
+  - New shared `ToolbarSortButton`: wide layout keeps the current label +
+    chevron (capped at `sortControlMaxWidth`); compact layout is a 48dp
+    icon-only `IconButton` with tooltip "Sort" and semantics label
+    "Sort: <current sort>".
+  - S03 and S04 toolbars use `compactSort` when screen width <
+    `AppSpacing.compactToolbarWidth` (380dp). At text scale > 1.15 the
+    toolbar switches to a `Wrap` so controls move to a second line instead
+    of overflowing.
+  - Sort button padding set to zero and chevron 16dp so the S04 title
+    "Collection Items" fits in full at 411dp (B4 had it truncating).
+- **Verification**: `flutter analyze` clean, 21/21 tests pass (overflow matrix
+  includes 360x640, 412x915, 411x851 at scale 1.0 and 1.3, light and dark).
+  Emulator (release APK):
+  - 411dp scale 1.0 light: S03 "My Collections 8 Recently Updated [grid|list]"
+    and S04 "Collection Items 12 items Recently Saved [grid|list]" single line,
+    full titles. Dark: S03/S04 same layout, palette applied.
+  - 360dp scale 1.0 light and dark: S03 "My Collections 8 [sort icon]
+    [grid|list]" and S04 "Collection Items 12 items [sort icon] [grid|list]"
+    single line, full titles, no truncation.
+  - 360dp scale 1.3 light: S03 and S04 wrap the view toggle to a second line,
+    no overflow.
+- **Deviation**: S04 at 411dp also needed the sort button padding/chevron
+  trim to show the full title (B4 log said it fit; the screenshot showed
+  "Collection Ite..."). Logged as fixed.

@@ -65,6 +65,10 @@ abstract final class AppSpacing {
   /// 72px - max width of the toolbar count pill so the title keeps priority.
   static const double countPillMaxWidth = 72;
 
+  /// 380dp - screens narrower than this show the S03/S04 sort as an
+  /// icon-only button so the toolbar title never truncates.
+  static const double compactToolbarWidth = 380;
+
   // Tile sizes
   static const double thumbnailSize = 56; // saved row thumbnail (w-14 h-14)
   static const double detailThumbnailSize =

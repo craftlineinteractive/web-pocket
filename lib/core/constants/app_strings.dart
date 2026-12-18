@@ -28,6 +28,9 @@ abstract final class AppStrings {
   static const String savedSearchHint = 'Search your saved content...';
   static const String savedAllSaved = 'All Saved';
   static const String savedSortLabel = 'Recently Saved';
+
+  /// Tooltip of the icon-only sort control on narrow toolbars.
+  static const String sortTooltip = 'Sort';
   static const String savedItemsSuffix = 'items';
 
   // Filter chips (MOCKUP.md 4.5)
