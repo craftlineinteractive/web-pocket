@@ -896,3 +896,22 @@ from Dark.
   still expects "Reading List" and "12 items saved".
 - **Verification**: analyze clean, 20/20 tests pass, emulator light + dark:
   back arrow visible, empty state shown, back arrow pops to Home.
+### B4 Commit 5 - `feat(theme): add shape, elevation and motion tokens`
+
+- **Files**: `lib/core/theme/app_spacing.dart`,
+  `lib/core/theme/app_motion.dart` (new), `docs/BUILD_LOG.md`.
+- **AppRadii (new shape language)**: `sm 8 -> 12`, `md 12 -> 20`
+  (`cardRadius`), `lg 16 -> 24` (`largeCardRadius`), new `input = 16`
+  (`inputRadius`), `sheet = 28` kept, `pill = 999` kept.
+- **AppSpacing**: `primaryButtonHeight 48 -> 52`, `compactButtonHeight 44`
+  kept; new `iconDefault = 24`, `navIndicatorWidth = 56`,
+  `navIndicatorHeight = 28`.
+- **AppElevation**: two-layer soft shadows `card`, `sheet`, `menu`,
+  `floating` (light, all <= 10% alpha per layer) and empty dark variants
+  `cardDark`, `sheetDark`, `menuDark`, `floatingDark` (dark relies on
+  surface tone). Helpers: `appFocusBorder` (1.5dp primary),
+  `appCardDecoration(context, ...)`, `appSheetDecoration(context)`.
+- **AppMotion (new file)**: `fast 150ms`, `medium 200ms`, `slow 250ms`,
+  `easeOut`, `pressedScale = 0.97`.
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
+  (S01 checked: larger corners and 52px pill-shaped buttons, no overflow).

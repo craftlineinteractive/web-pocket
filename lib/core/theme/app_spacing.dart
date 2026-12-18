@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_colors.dart';
+
 /// Spacing, radii and elevation tokens from MOCKUP.md sections 3.3-3.5.
 ///
 /// The spacing scale is the exact Tailwind config from `save_new_content`;
@@ -44,13 +46,18 @@ abstract final class AppSpacing {
   /// 68px - S01/S02 bottom navigation height (`h-[68px]`).
   static const double bottomNavHeight = 68;
 
-  // Control heights
+  // Control heights (B4 shape language: primary/secondary 52, compact 44)
   static const double searchFieldHeight = 46;
   static const double chipHeight = 32;
-  static const double primaryButtonHeight = 48;
+  static const double primaryButtonHeight = 52;
   static const double compactButtonHeight = 44;
   static const double iconButtonSize = 44;
   static const double minTapTarget = 48;
+
+  // B4 icon and bottom-nav indicator tokens
+  static const double iconDefault = 24;
+  static const double navIndicatorWidth = 56;
+  static const double navIndicatorHeight = 28;
 
   // Tile sizes
   static const double thumbnailSize = 56; // saved row thumbnail (w-14 h-14)
@@ -91,17 +98,19 @@ abstract final class AppSpacing {
 
 /// Corner radii from MOCKUP.md section 3.4.
 abstract final class AppRadii {
-  // Exact leftover values (B4 tokenization; numbers unchanged)
-  static const double tiny = 4; // type badges and small labels
-  static const double xs = 6; // tag chips, toggle segment
-  static const double sheet = 28; // bottom sheet and dialog corners
-
-  static const double sm = 8; // chips, small icon tiles (`rounded-lg`)
-  static const double md = 12; // cards, search field, buttons (`rounded-xl`)
-  static const double lg = 16; // large cards (`rounded-2xl`)
+  // B4 shape language: larger, softer corners.
+  static const double tiny = 4; // legacy tiny value (kept for callers)
+  static const double xs = 6; // legacy small value (kept for callers)
+  static const double sm = 12; // small tiles, chips, thumbnails
+  static const double input = 16; // form inputs and search fields
+  static const double md = 20; // cards, buttons, menus
+  static const double lg = 24; // large cards and sheets content
+  static const double sheet = 28; // bottom sheet top corners
   static const double pill = 999; // fully rounded pills
 
   static const BorderRadius chipRadius = BorderRadius.all(Radius.circular(sm));
+  static const BorderRadius inputRadius =
+      BorderRadius.all(Radius.circular(input));
   static const BorderRadius cardRadius = BorderRadius.all(Radius.circular(md));
   static const BorderRadius largeCardRadius =
       BorderRadius.all(Radius.circular(lg));
@@ -123,21 +132,77 @@ abstract final class AppElevation {
   /// Shadow color for the anchored item action menu (exact `0x28000000`).
   static const Color menuShadow = Color(0x28000000);
 
-  /// `0 1px 3px rgba(0,0,0,0.02)` - saved item rows on S01/S02.
+  /// Two-layer soft shadow for cards and tiles (light theme).
   static const List<BoxShadow> card = <BoxShadow>[
-    BoxShadow(color: Color(0x05000000), offset: Offset(0, 1), blurRadius: 3),
+    BoxShadow(color: Color(0x0D000000), offset: Offset(0, 1), blurRadius: 2),
+    BoxShadow(color: Color(0x0A000000), offset: Offset(0, 4), blurRadius: 12),
   ];
 
-  /// `0 1px 2px rgba(0,0,0,0.03)` - search field.
+  /// Two-layer shadow for bottom sheets and dialogs (light theme).
+  static const List<BoxShadow> sheet = <BoxShadow>[
+    BoxShadow(color: Color(0x0F000000), offset: Offset(0, -1), blurRadius: 4),
+    BoxShadow(color: Color(0x14000000), offset: Offset(0, -6), blurRadius: 24),
+  ];
+
+  /// Two-layer shadow for anchored menus (light theme).
+  static const List<BoxShadow> menu = <BoxShadow>[
+    BoxShadow(color: Color(0x0F000000), offset: Offset(0, 2), blurRadius: 6),
+    BoxShadow(color: Color(0x1A000000), offset: Offset(0, 8), blurRadius: 24),
+  ];
+
+  /// Two-layer shadow for floating controls (light theme).
+  static const List<BoxShadow> floating = <BoxShadow>[
+    BoxShadow(color: Color(0x0A000000), offset: Offset(0, 1), blurRadius: 3),
+    BoxShadow(color: Color(0x14000000), offset: Offset(0, 6), blurRadius: 16),
+  ];
+
+  /// Dark theme: no shadows; cards use a lighter surface tone instead.
+  static const List<BoxShadow> cardDark = <BoxShadow>[];
+  static const List<BoxShadow> sheetDark = <BoxShadow>[];
+  static const List<BoxShadow> menuDark = <BoxShadow>[];
+  static const List<BoxShadow> floatingDark = <BoxShadow>[];
+
+  /// `0 1px 2px rgba(0,0,0,0.03)` - legacy search field shadow.
   static const List<BoxShadow> searchField = <BoxShadow>[
     BoxShadow(color: Color(0x08000000), offset: Offset(0, 1), blurRadius: 2),
   ];
 
-  /// `0 -2px 8px rgba(0,0,0,0.03)` - bottom navigation.
+  /// `0 -2px 8px rgba(0,0,0,0.03)` - legacy bottom navigation shadow.
   static const List<BoxShadow> bottomNav = <BoxShadow>[
     BoxShadow(color: Color(0x08000000), offset: Offset(0, -2), blurRadius: 8),
   ];
 }
 
-/// Hairline border used on every card and input.
+/// Hairline border used on inputs and dividers.
 Border appBorder(Color color) => Border.all(color: color, width: 1);
+
+/// Focus outline for inputs (1.5dp primary).
+Border appFocusBorder(Color color) => Border.all(color: color, width: 1.5);
+
+/// Shared card decoration: soft two-layer shadow in light, no shadow in dark.
+BoxDecoration appCardDecoration(
+  BuildContext context, {
+  Color? color,
+  BorderRadius radius = AppRadii.cardRadius,
+  bool border = false,
+}) {
+  final AppColors c = context.colors;
+  final bool dark = Theme.of(context).brightness == Brightness.dark;
+  return BoxDecoration(
+    color: color ?? c.surface,
+    borderRadius: radius,
+    border: border ? appBorder(c.border) : null,
+    boxShadow: dark ? AppElevation.cardDark : AppElevation.card,
+  );
+}
+
+/// Shared sheet decoration: soft top shadow in light, none in dark.
+BoxDecoration appSheetDecoration(BuildContext context) {
+  final AppColors c = context.colors;
+  final bool dark = Theme.of(context).brightness == Brightness.dark;
+  return BoxDecoration(
+    color: c.surface,
+    borderRadius: AppRadii.sheetRadius,
+    boxShadow: dark ? AppElevation.sheetDark : AppElevation.sheet,
+  );
+}
