@@ -954,3 +954,28 @@ from Dark.
 - **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
   (18 views captured; S01, S03, S06, S10 inspected: pill buttons, soft
   shadows, pill chips/nav indicator, no overflow).
+### B4 Commit 7 - `fix(ui): single-line sort and view toggle with expanded hit area`
+
+- **Files**: `lib/core/widgets/view_mode_toggle.dart`,
+  `lib/features/collections/presentation/widgets/collections_section_controls.dart`,
+  `lib/features/collections/presentation/widgets/collection_items_toolbar.dart`,
+  `lib/core/theme/app_spacing.dart`, `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `ViewModeToggle`: compact visuals (40x32 pill segments) inside a
+    48px-high hit area (hit zone extends 8dp above and below, 8dp outward on
+    the outer edges).
+  - S03 controls and S04 toolbar: `Wrap` replaced by a single `Row`:
+    `Expanded` title group + sort `TextButton` (compact padding, label
+    ellipsis) + toggle. Sort control is capped at
+    `AppSpacing.sortControlMaxWidth = 132`, count pill at
+    `AppSpacing.countPillMaxWidth = 72` so the title keeps space.
+  - S05 action row: unchanged (falls back to stacked when width <= 320 or
+    text scale > 1.1); default scale already shows the single row.
+- **Verification**: analyze clean, 20/20 tests pass (overflow matrix passes
+  at 360x640/412x915/411x851, scale 1.0 and 1.3). Emulator:
+  - 411dp scale 1.0: S03 and S04 both single-line with full copy ("My
+    Collections 8 Recently Updated [grid|list]" and "Collection Items 12
+    items Recently Saved [grid|list]").
+  - 360dp scale 1.0: single-line. S03 title truncates to "My Coll…" and
+    S04 to "Collect…" because sort + toggle + copy do not fit 320dp.
+    Deviation logged: the mockup does not show truncated toolbar titles.

@@ -59,6 +59,12 @@ abstract final class AppSpacing {
   static const double navIndicatorWidth = 56;
   static const double navIndicatorHeight = 28;
 
+  /// 132px - max width of the toolbar sort control so the row stays single-line.
+  static const double sortControlMaxWidth = 132;
+
+  /// 72px - max width of the toolbar count pill so the title keeps priority.
+  static const double countPillMaxWidth = 72;
+
   // Tile sizes
   static const double thumbnailSize = 56; // saved row thumbnail (w-14 h-14)
   static const double detailThumbnailSize = 48; // S04 saved row tile (w-12 h-12)

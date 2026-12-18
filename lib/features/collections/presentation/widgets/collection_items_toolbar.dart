@@ -27,79 +27,80 @@ class CollectionItemsToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
 
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AppSpacing.xs,
-      runSpacing: AppSpacing.xxs,
+    return Row(
       children: <Widget>[
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Flexible(
-              child: Text(
-                AppStrings.collectionDetailsItemsHeading,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.labelLg.copyWith(color: c.textPrimary),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.xs,
-                vertical: AppSpacing.x2,
-              ),
-              decoration: BoxDecoration(
-                color: c.surfaceAlt,
-                borderRadius: AppRadii.pillRadius,
-              ),
-              child: Text(
-                '$itemCount ${AppStrings.savedItemsSuffix}',
-                maxLines: 1,
-                style: context.text.meta.copyWith(
-                  color: c.textSecondary,
-                  fontWeight: FontWeight.w500,
+        Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Flexible(
+                child: Text(
+                  AppStrings.collectionDetailsItemsHeading,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.labelLg.copyWith(color: c.textPrimary),
                 ),
               ),
-            ),
-          ],
-        ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Flexible(
-              child: TextButton(
-                onPressed: onSortTap,
-                style: TextButton.styleFrom(
+              const SizedBox(width: AppSpacing.xs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppSpacing.countPillMaxWidth,
+                ),
+                child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.x6,
+                    vertical: AppSpacing.x2,
                   ),
-                  minimumSize: const Size(0, AppSpacing.minTapTarget),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Flexible(
-                      child: Text(
-                        AppStrings.savedSortLabel,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.text.textButton.copyWith(
-                          color: c.textSecondary,
-                        ),
-                      ),
+                  decoration: BoxDecoration(
+                    color: c.surfaceAlt,
+                    borderRadius: AppRadii.pillRadius,
+                  ),
+                  child: Text(
+                    '$itemCount ${AppStrings.savedItemsSuffix}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.meta.copyWith(
+                      color: c.textSecondary,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(width: AppSpacing.x2),
-                    Icon(AppIcons.expandMore, size: 16, color: c.textSecondary),
-                  ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 4),
-            ViewModeToggle(isGrid: isGrid, onChanged: onViewModeChanged),
-          ],
+            ],
+          ),
         ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: AppSpacing.sortControlMaxWidth,
+          ),
+          child: TextButton(
+            onPressed: onSortTap,
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x2),
+              minimumSize: const Size(0, AppSpacing.minTapTarget),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Flexible(
+                  child: Text(
+                    AppStrings.savedSortLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.textButton.copyWith(
+                      color: c.textSecondary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.x2),
+                Icon(AppIcons.expandMore, size: 16, color: c.textSecondary),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.x2),
+        ViewModeToggle(isGrid: isGrid, onChanged: onViewModeChanged),
       ],
     );
   }
