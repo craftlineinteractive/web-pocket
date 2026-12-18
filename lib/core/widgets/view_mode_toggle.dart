@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -31,13 +32,13 @@ class ViewModeToggle extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           _ModeButton(
-            icon: Icons.grid_view,
+            icon: AppIcons.gridView,
             tooltip: AppStrings.collectionsGridViewTooltip,
             selected: isGrid,
             onTap: () => onChanged(true),
           ),
           _ModeButton(
-            icon: Icons.view_list,
+            icon: AppIcons.viewList,
             tooltip: AppStrings.collectionsListViewTooltip,
             selected: !isGrid,
             onTap: () => onChanged(false),

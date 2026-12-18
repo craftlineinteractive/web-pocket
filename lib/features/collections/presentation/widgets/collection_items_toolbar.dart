@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -90,7 +91,7 @@ class CollectionItemsToolbar extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.x2),
-                    Icon(Icons.expand_more, size: 16, color: c.textSecondary),
+                    Icon(AppIcons.expandMore, size: 16, color: c.textSecondary),
                   ],
                 ),
               ),

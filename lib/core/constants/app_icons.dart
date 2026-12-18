@@ -50,6 +50,32 @@ abstract final class AppIcons {
   static const IconData autoStories = Icons.auto_stories_outlined;
   static const IconData handyman = Icons.handyman;
 
+  // --- B1/B2 icon moves (same glyphs, centralized B4) ---
+  static const IconData folderOff = Icons.folder_off_outlined;
+  static const IconData keyboardArrowDown = Icons.keyboard_arrow_down;
+  static const IconData moreVert = Icons.more_vert;
+  static const IconData share = Icons.share_outlined;
+  static const IconData schedule = Icons.schedule;
+  static const IconData bookmarkBorder = Icons.bookmark_border;
+  static const IconData openInNew = Icons.open_in_new;
+  static const IconData calendarToday = Icons.calendar_today_outlined;
+  static const IconData deleteOutline = Icons.delete_outline;
+  static const IconData viewList = Icons.view_list;
+  static const IconData gridView = Icons.grid_view;
+  static const IconData edit = Icons.edit_outlined;
+  static const IconData folderDelete = Icons.folder_delete_outlined;
+  static const IconData home = Icons.home_outlined;
+  static const IconData homeFilled = Icons.home;
+  static const IconData folderFilled = Icons.folder;
+  static const IconData settingsOutlined = Icons.settings_outlined;
+  static const IconData settings = Icons.settings;
+  static const IconData chatBubbleOutline = Icons.chat_bubble_outline;
+  static const IconData playCircleOutline = Icons.play_circle_outlined;
+  static const IconData image = Icons.image;
+  static const IconData article = Icons.article;
+  static const IconData description = Icons.description;
+  static const IconData moreHoriz = Icons.more_horiz;
+
   /// Ordered icon keys displayed in the S08 Create Collection icon picker.
   static const List<String> collectionPickerKeys = <String>[
     'folder',

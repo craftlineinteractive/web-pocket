@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -101,7 +102,7 @@ class CollectionsSectionControls extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.x2),
                         Icon(
-                          Icons.keyboard_arrow_down,
+                          AppIcons.keyboardArrowDown,
                           size: 18,
                           color: c.textSecondary,
                         ),
@@ -118,7 +119,7 @@ class CollectionsSectionControls extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         PrimaryButton(
           label: AppStrings.collectionsCreateButton,
-          icon: Icons.add,
+          icon: AppIcons.add,
           height: AppSpacing.compactButtonHeight,
           onPressed: onCreateTap,
         ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_strings.dart';
 import '../../data/models/item_type.dart';
 import '../theme/app_colors.dart';
@@ -22,28 +23,28 @@ class FilterOption {
 /// the complete list is used everywhere (see the conflict table in
 /// docs/BUILD_LOG.md).
 const List<FilterOption> kFilterOptions = <FilterOption>[
-  FilterOption(label: AppStrings.filterAll, icon: Icons.grid_view),
+  FilterOption(label: AppStrings.filterAll, icon: AppIcons.gridView),
   FilterOption(
-      label: AppStrings.filterLinks, icon: Icons.link, type: ItemType.website),
+      label: AppStrings.filterLinks, icon: AppIcons.link, type: ItemType.website),
   FilterOption(
       label: AppStrings.filterSocial,
-      icon: Icons.chat_bubble_outline,
+      icon: AppIcons.chatBubbleOutline,
       type: ItemType.social),
   FilterOption(
       label: AppStrings.filterVideos,
-      icon: Icons.play_circle_outlined,
+      icon: AppIcons.playCircleOutline,
       type: ItemType.video),
   FilterOption(
-      label: AppStrings.filterImages, icon: Icons.image, type: ItemType.image),
+      label: AppStrings.filterImages, icon: AppIcons.image, type: ItemType.image),
   FilterOption(
       label: AppStrings.filterArticles,
-      icon: Icons.article,
+      icon: AppIcons.article,
       type: ItemType.article),
   FilterOption(
-      label: AppStrings.filterNotes, icon: Icons.description, type: ItemType.note),
+      label: AppStrings.filterNotes, icon: AppIcons.description, type: ItemType.note),
   FilterOption(
       label: AppStrings.filterOther,
-      icon: Icons.more_horiz,
+      icon: AppIcons.moreHoriz,
       type: ItemType.custom),
 ];
 
@@ -151,7 +152,7 @@ class _FilterChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 if (showCheck) ...<Widget>[
-                  Icon(Icons.check, size: 16, color: foreground),
+                  Icon(AppIcons.check, size: 16, color: foreground),
                   const SizedBox(width: 6),
                 ],
                 if (showIcons) ...<Widget>[

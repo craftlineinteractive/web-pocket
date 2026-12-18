@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -42,7 +43,7 @@ class TagChip extends StatelessWidget {
             const SizedBox(width: AppSpacing.xxs),
             GestureDetector(
               onTap: onRemove,
-              child: Icon(Icons.close, size: 14, color: c.textSecondary),
+              child: Icon(AppIcons.close, size: 14, color: c.textSecondary),
             ),
           ],
         ],

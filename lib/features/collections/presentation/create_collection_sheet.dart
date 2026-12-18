@@ -66,7 +66,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
               ),
               child: Row(
                 children: <Widget>[
-                  Icon(Icons.folder_outlined, size: 20, color: c.textSecondary),
+                  Icon(AppIcons.folder, size: 20, color: c.textSecondary),
                   const SizedBox(width: 10),
                   Expanded(
                     child: TextField(
@@ -178,7 +178,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 Expanded(
                   child: PrimaryButton(
                     label: AppStrings.createCollectionSubmit,
-                    icon: Icons.add,
+                    icon: AppIcons.add,
                     iconSize: 18,
                     // TODO(logic): validate and save the new collection.
                     onPressed: () => Navigator.of(context).pop(),

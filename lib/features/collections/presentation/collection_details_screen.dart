@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -204,7 +205,7 @@ class _CollectionDetailsBody extends StatelessWidget {
             ),
             sliver: SliverToBoxAdapter(
               child: EmptyState(
-                icon: Icons.folder_off_outlined,
+                icon: AppIcons.folderOff,
                 title: AppStrings.collectionDetailsEmptyTitle,
                 message: AppStrings.collectionDetailsEmptyBody,
                 actionLabel: AppStrings.collectionDetailsAddContent,

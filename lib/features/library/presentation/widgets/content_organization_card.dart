@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -70,7 +71,7 @@ class ContentOrganizationCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: <Widget>[
-              Icon(Icons.folder_outlined, size: 18, color: c.primary),
+              Icon(AppIcons.folder, size: 18, color: c.primary),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
@@ -92,7 +93,7 @@ class ContentOrganizationCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: <Widget>[
-              Icon(Icons.label_outline, size: 18, color: c.secondary),
+              Icon(AppIcons.label, size: 18, color: c.secondary),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
@@ -116,7 +117,7 @@ class ContentOrganizationCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Icon(Icons.add, size: 14, color: c.primary),
+                    Icon(AppIcons.add, size: 14, color: c.primary),
                     const SizedBox(width: 2),
                     Text(
                       AppStrings.contentDetailsEditAction,
@@ -151,7 +152,7 @@ class ContentOrganizationCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Icon(
-                Icons.calendar_today_outlined,
+                AppIcons.calendarToday,
                 size: 18,
                 color: c.textTertiary,
               ),

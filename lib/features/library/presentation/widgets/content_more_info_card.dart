@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -49,7 +50,7 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: Row(
                   children: <Widget>[
-                    Icon(Icons.info_outline, size: 18, color: c.primary),
+                    Icon(AppIcons.info, size: 18, color: c.primary),
                     const SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(
@@ -66,7 +67,7 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                       turns: _expanded ? 0.5 : 0,
                       duration: const Duration(milliseconds: 200),
                       child: Icon(
-                        Icons.expand_more,
+                        AppIcons.expandMore,
                         size: 18,
                         color: c.textTertiary,
                       ),

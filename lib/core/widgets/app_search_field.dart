@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -56,7 +57,7 @@ class AppSearchField extends StatelessWidget {
             ),
             child: Row(
               children: <Widget>[
-                Icon(Icons.search, size: 20, color: c.textSecondary),
+                Icon(AppIcons.search, size: 20, color: c.textSecondary),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -74,7 +75,7 @@ class AppSearchField extends StatelessWidget {
                     onPressed: onFilterTap,
                     tooltip: AppStrings.filterTooltip,
                     iconSize: 20,
-                    icon: Icon(Icons.tune, color: c.textSecondary),
+                    icon: Icon(AppIcons.tune, color: c.textSecondary),
                   ),
               ],
             ),

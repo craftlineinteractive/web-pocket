@@ -160,7 +160,7 @@ class ContentPreviewCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Icon(Icons.link, size: 15, color: c.primary),
+                        Icon(AppIcons.link, size: 15, color: c.primary),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
@@ -174,7 +174,7 @@ class ContentPreviewCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Icon(
-                          Icons.open_in_new,
+                          AppIcons.openInNew,
                           size: 13,
                           color: c.textTertiary,
                         ),

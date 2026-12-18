@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -53,7 +54,7 @@ class CollectionPickerRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.x6),
-                Icon(Icons.unfold_more, size: 16, color: c.textTertiary),
+                Icon(AppIcons.unfoldMore, size: 16, color: c.textTertiary),
               ],
             ),
           ),

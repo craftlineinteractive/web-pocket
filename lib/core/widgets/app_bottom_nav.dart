@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -23,23 +24,23 @@ class NavDestination {
 const List<NavDestination> kNavDestinations = <NavDestination>[
   NavDestination(
     label: AppStrings.navHome,
-    icon: Icons.home_outlined,
-    selectedIcon: Icons.home,
+    icon: AppIcons.home,
+    selectedIcon: AppIcons.homeFilled,
   ),
   NavDestination(
     label: AppStrings.navSaved,
-    icon: Icons.bookmark_border,
-    selectedIcon: Icons.bookmark,
+    icon: AppIcons.bookmarkBorder,
+    selectedIcon: AppIcons.bookmark,
   ),
   NavDestination(
     label: AppStrings.navCollections,
-    icon: Icons.folder_outlined,
-    selectedIcon: Icons.folder,
+    icon: AppIcons.folder,
+    selectedIcon: AppIcons.folderFilled,
   ),
   NavDestination(
     label: AppStrings.navSettings,
-    icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
+    icon: AppIcons.settingsOutlined,
+    selectedIcon: AppIcons.settings,
   ),
 ];
 

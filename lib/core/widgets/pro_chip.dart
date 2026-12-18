@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -49,7 +50,7 @@ class ProChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Icon(
-                  Icons.workspace_premium,
+                  AppIcons.workspacePremium,
                   size: soft ? 17 : 16,
                   color: c.primary,
                 ),

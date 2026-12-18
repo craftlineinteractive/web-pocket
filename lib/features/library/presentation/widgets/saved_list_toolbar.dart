@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -83,7 +84,7 @@ class SavedListToolbar extends StatelessWidget {
                   color: c.textSecondary,
                 ),
               ),
-              Icon(Icons.expand_more, size: 16, color: c.textSecondary),
+              Icon(AppIcons.expandMore, size: 16, color: c.textSecondary),
             ],
           ),
         ),
@@ -91,7 +92,7 @@ class SavedListToolbar extends StatelessWidget {
           onPressed: onViewModeTap,
           tooltip: AppStrings.collectionsListViewTooltip,
           iconSize: 20,
-          icon: Icon(Icons.view_list, color: c.primary),
+          icon: Icon(AppIcons.viewList, color: c.primary),
         ),
       ],
     );

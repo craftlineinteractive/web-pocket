@@ -850,3 +850,16 @@ from Dark.
   outside `lib/core/theme/` now use tokens.
 - **Pixel diff**: 18/18 views IDENTICAL (Pillow, app area crop).
 - **Verification**: analyze clean, 20/20 tests pass, emulator light + dark.
+### B4 Commit 2 - `refactor(icons): move raw icon usage into AppIcons`
+
+- **Files**: `lib/core/constants/app_icons.dart`, `lib/core/widgets/*.dart`,
+  `lib/features/**` (26 files), `docs/BUILD_LOG.md`.
+- **Change**: every raw `Icons.*` in `lib/core/widgets/` and `lib/features/`
+  now goes through `AppIcons` (same glyphs). Added 24 constants: folderOff,
+  keyboardArrowDown, moreVert, share, schedule, bookmarkBorder, openInNew,
+  calendarToday, deleteOutline, viewList, gridView, edit, folderDelete, home,
+  homeFilled, folderFilled, settingsOutlined, settings, chatBubbleOutline,
+  playCircleOutline, image, article, description, moreHoriz.
+- **Result**: 0 raw `Icons.*` / `IconData(` outside `app_icons.dart`.
+- **Pixel diff**: 18/18 views IDENTICAL (Pillow, app area crop).
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark.

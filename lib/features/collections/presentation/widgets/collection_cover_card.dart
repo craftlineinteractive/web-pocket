@@ -94,7 +94,7 @@ class CollectionCoverCard extends StatelessWidget {
                 onPressed: onMoreTap,
                 tooltip: AppStrings.collectionDetailsOptionsTooltip,
                 iconSize: 20,
-                icon: Icon(Icons.more_vert, color: c.textSecondary),
+                icon: Icon(AppIcons.moreVert, color: c.textSecondary),
               ),
             ],
           ),
@@ -114,7 +114,7 @@ class CollectionCoverCard extends StatelessWidget {
               Expanded(
                 child: PrimaryButton(
                   label: AppStrings.collectionDetailsAddContent,
-                  icon: Icons.add,
+                  icon: AppIcons.add,
                   height: AppSpacing.compactButtonHeight,
                   iconSize: 16,
                   onPressed: onAddContentTap,
@@ -123,7 +123,7 @@ class CollectionCoverCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               SecondaryButton(
                 label: AppStrings.collectionDetailsShare,
-                icon: Icons.share_outlined,
+                icon: AppIcons.share,
                 height: AppSpacing.compactButtonHeight,
                 onPressed: onShareTap,
               ),

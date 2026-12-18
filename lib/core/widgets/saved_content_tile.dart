@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_strings.dart';
 import '../../data/models/saved_item.dart';
 import '../theme/app_colors.dart';
@@ -100,7 +101,7 @@ class SavedContentTile extends StatelessWidget {
                           ? IconButton.styleFrom(backgroundColor: c.surfaceAlt)
                           : null,
                       icon: Icon(
-                        Icons.more_vert,
+                        AppIcons.moreVert,
                         color: highlighted ? c.textPrimary : c.textSecondary,
                       ),
                     );

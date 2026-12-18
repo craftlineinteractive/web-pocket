@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -107,7 +108,7 @@ class AppBottomSheet extends StatelessWidget {
                         style: IconButton.styleFrom(
                           backgroundColor: c.surfaceAlt,
                         ),
-                        icon: Icon(Icons.close, color: c.textSecondary),
+                        icon: Icon(AppIcons.close, color: c.textSecondary),
                       ),
                     ],
                   ),

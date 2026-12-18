@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -110,7 +111,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               Divider(height: 1, thickness: 1, color: c.divider),
               _MenuRow(
-                icon: Icons.open_in_new,
+                icon: AppIcons.openInNew,
                 label: AppStrings.itemActionOpen,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -118,7 +119,7 @@ class ItemActionMenu extends StatelessWidget {
                 },
               ),
               _MenuRow(
-                icon: Icons.edit_outlined,
+                icon: AppIcons.edit,
                 label: AppStrings.itemActionEdit,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -127,7 +128,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               if (showRemoveFromCollection)
                 _MenuRow(
-                  icon: Icons.folder_delete_outlined,
+                  icon: AppIcons.folderDelete,
                   label: AppStrings.itemActionRemoveFromCollection,
                   onTap: () {
                     Navigator.of(context).pop();
@@ -135,7 +136,7 @@ class ItemActionMenu extends StatelessWidget {
                   },
                 ),
               _MenuRow(
-                icon: Icons.star_outline,
+                icon: AppIcons.starOutline,
                 label: AppStrings.itemActionAddFavorite,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -143,7 +144,7 @@ class ItemActionMenu extends StatelessWidget {
                 },
               ),
               _MenuRow(
-                icon: Icons.share_outlined,
+                icon: AppIcons.share,
                 label: AppStrings.itemActionShare,
                 onTap: () {
                   Navigator.of(context).pop();
@@ -152,7 +153,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               Divider(height: 1, thickness: 1, color: c.divider),
               _MenuRow(
-                icon: Icons.delete_outline,
+                icon: AppIcons.deleteOutline,
                 label: AppStrings.itemActionDelete,
                 destructive: true,
                 onTap: () {
