@@ -1216,3 +1216,82 @@ from Dark.
   missed the tap and showed Home; the "after" capture shows the real Search
   screen, and its dark before/after pair is IDENTICAL. No pixel change
   from the token move.
+### B5 Commit 5 - (skipped) `fix(ui): visual QA fixes`
+
+- Visual QA of all 10 screens at 411dp and 360x640dp, light and dark
+  (40 captures in `docs/restyle_previews/final/`) found no new real bug
+  that needs a code change. The only real bug found in this batch (S04
+  toolbar title truncation at 411dp) was already fixed in commit 3.
+- The remaining findings are pre-existing copy-length ellipses and by-design
+  scrolling/overlap; they are listed as open items in the QA table below.
+  No commit was made for this step.
+
+### B5 Commit 6 - `test: update tests and build log`
+
+- **Files**: `docs/restyle_previews/final/` (new, 40 PNGs: 10 screens x
+  light/dark x 411dp/360x640dp), `docs/BUILD_LOG.md`.
+- **Tests**: no test file change was needed. The B4 overflow matrix already
+  covers all 10 screens at 360x640, 412x915 and 411x851, text scale 1.0 and
+  1.3, light and dark. `flutter analyze` clean, 21/21 tests pass.
+- **Final QA captures**: `final/411_light`, `final/411_dark`,
+  `final/360_light`, `final/360_dark`, 1440x3120 @ 560dpi for 411dp runs and
+  720x1280 @ 320dpi for 360dp runs. Every image was inspected.
+- **QA findings table** (screen | theme | issue | status):
+  - S04 | both | "Collection Items" title truncated to "Collection Ite..." at
+    411dp | FIXED in commit 3 (sort button padding/chevron trimmed).
+  - S03/S04 | both | title truncated at 360dp after adding sort label |
+    FIXED in commit 3 (icon-only sort below 380dp).
+  - S03/S04 | both | toolbar overflow at text scale 1.3 | FIXED in commit 3
+    (toolbar wraps to a second line).
+  - S01/S02 | light/dark | last filter chip is cut at the right edge | open,
+    by design: horizontal scroll row, same as mockup.
+  - S01/S02/S04/S05 | both | long item/collection titles end with "..." on
+    narrow widths | open, by design (single-line ellipsis, full text in S05).
+  - S03/S04 | both | grid card descriptions and S04 subtitle "Updated
+    recently" ellipsize | open, by design (single-line ellipsis).
+  - S06 | both | pasted URL is clipped at "Paste" (no ellipsis) | open,
+    pre-existing (single-line editable field, scrolls with cursor).
+  - S09 | both | row subtitles "Choose how the applicatio..." and "View and
+    manage application stora..." ellipsize at 411dp | open, pre-existing
+    (copy is longer than mockup; copy change out of scope).
+  - S10 | both | POPULAR pill sits on the yearly card's top border and
+    overlaps the title line at 360dp | open, matches mockup offset (-10dp);
+    still readable, both themes contrast passes.
+  - S10 | light/dark | "Restore Purchases" / benefits / plans / Continue
+    spacing and alignments | no issue.
+  - S08 sheet over S03 | both | sheet corners, drag handle, 6-icon picker |
+    no issue.
+  - Status/navigation bars | light/dark | icons and nav bar follow palette in
+    all 10 screens | no issue.
+  - Contrast | light/dark | all pairs pass (report file) | no issue.
+- **Emulator checks (release APK, 1440x3120 @ 560dpi, default palette)**:
+  - S06 opened from S04: shows "Reading List / 12 items saved" preselected
+    (`/tmp/v_s06_from_s04_bottom.png`).
+  - S06 opened from S01: shows empty picker "Select a collection / No
+    collection selected" (`/tmp/v_s06_from_s01_bottom.png`).
+  - Predictive back S05 -> S02: gesture navigation enabled; slow left-edge
+    swipe on S05 shows the Android back preview pill (round left chevron) and
+    the screen inset during the drag, release returns to S02 Saved
+    (`/tmp/v_back_mid.png`, `/tmp/v_back_after.png`). Logcat:
+    `ShellBackPreview onGestureFinished() mTriggerBack == true`,
+    `CoreBackPreview onBackNavigationDone backType=4`. The transition is a
+    live preview state, not a frame-by-frame animation check.
+  - Airplane mode ON: all 10 screens open with no network error (captures in
+    temp `airplane_411_light/`). Airplane mode OFF afterwards.
+  - Emulator reset: size/density reset (1440x3120 @ 560dpi), night `no`,
+    font scale 1.0, airplane mode off, navigation overlay back to the
+    original three-button state.
+- **Final audit (lib/, excluding `lib/core/theme/` and
+  `lib/core/constants/app_icons.dart`)**:
+  - literal `EdgeInsets` numbers: 0 (all use AppSpacing tokens; grep hits
+    are token names like `x14`)
+  - `Radius.circular`: 0; raw `Color(`/`Colors.`: 0; literal `fontSize`: 0
+  - raw `Icons.`/`IconData(`: 0 (grep hits are `AppIcons.`)
+  - blur: 0; Cupertino: 0
+  - geometry literals remaining: `right: 0`, `bottom: 0` (zero offsets) and
+    TextStyle `height:` line-height multipliers 1.3 / 1.45 / 1.5
+  - files over ~300 lines: `app_strings.dart` 304, `app_typography.dart` 351
+    (plain token tables, splitting would be artificial)
+- **TODO(logic) count**: 58 in `lib/` (S09 settings 15, S06 save 7 +
+  widgets 3, S05 content details 7, item action menu 6, S04 4, S10 3 + footer
+  2, S02 3, S03 3, S07 2 + accordion 1, S01 1, S08 1).
