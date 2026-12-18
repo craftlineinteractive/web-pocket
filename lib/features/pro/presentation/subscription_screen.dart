@@ -48,21 +48,28 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     iconSize: 24,
                     icon: Icon(AppIcons.arrowBack, color: c.textPrimary),
                   ),
-                  const Spacer(),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(AppSpacing.minTapTarget, 44),
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      foregroundColor: c.primary,
-                    ),
-                    // TODO(logic): restore purchases through Google Play.
-                    onPressed: () {},
-                    child: Text(
-                      AppStrings.proRestorePurchases,
-                      maxLines: 1,
-                      style: context.text.labelLg.copyWith(
-                        color: c.primary,
-                        fontWeight: FontWeight.w600,
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        style: TextButton.styleFrom(
+                          minimumSize:
+                              const Size(AppSpacing.minTapTarget, 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          foregroundColor: c.primary,
+                        ),
+                        // TODO(logic): restore purchases through Google Play.
+                        onPressed: () {},
+                        child: Text(
+                          AppStrings.proRestorePurchases,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.labelLg.copyWith(
+                            color: c.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ),
                   ),

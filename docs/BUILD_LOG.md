@@ -750,3 +750,18 @@ from Dark.
   offline (no errors, all screens rendered); emulator restored to
   1440x3120 @ 560dpi, font_scale 1.0, night no, airplane mode off after.
   No B1/B2 bug found, so no `fix(...)` commit was needed.
+### B3 Fix - `fix(pro): keep restore purchases label from overflowing header`
+
+- **Found by**: commit-9 overflow matrix test. At 360x640dp and text scale 1.3
+  the S10 header row (back button + `Spacer` + "Restore Purchases"
+  `TextButton`) overflowed by 47px on the right with the wide test font.
+  With the real Inter font the row fit on the emulator, but it had no room
+  to shrink.
+- **Files**: `lib/features/pro/presentation/subscription_screen.dart`,
+  `docs/BUILD_LOG.md`.
+- **Change**: replaced `Spacer()` with `SizedBox(AppSpacing.sm)` +
+  `Expanded(Align(centerRight))` and set `maxLines: 1` +
+  `overflow: TextOverflow.ellipsis` on the label. No visual change at
+  default scale.
+- **Why a separate commit**: commit 8 was already committed; this is a
+  regression found by the new tests, so it is logged as a `fix(...)` commit.
