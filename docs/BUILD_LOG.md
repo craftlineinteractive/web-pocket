@@ -1171,3 +1171,48 @@ from Dark.
 - **Deviation**: S04 at 411dp also needed the sort button padding/chevron
   trim to show the full title (B4 log said it fit; the screenshot showed
   "Collection Ite..."). Logged as fixed.
+### B5 Commit 4 - `refactor(ui): split subscription screen and tokenize component sizes`
+
+- **Files**: `lib/features/pro/presentation/subscription_screen.dart`,
+  `lib/features/pro/presentation/widgets/subscription_hero.dart` (new),
+  `lib/features/pro/presentation/widgets/subscription_footer.dart` (new),
+  `lib/core/theme/app_spacing.dart` (33 new geometry tokens),
+  plus 22 widget/screen files that now read those tokens instead of
+  literals (`app_bottom_nav`, `app_bottom_sheet`, `collection_picker_row`,
+  `empty_state`, `item_action_menu`, `pro_chip`, `saved_content_tile`,
+  `screen_header`, `create_collection_sheet`, `collection_cover_card`,
+  `collection_grid_card`, `collection_stats_strip`, `content_preview_card`,
+  `plan_option_card`, `search_filter_accordion`, `search_input_field`,
+  `settings_tile`, and all `SizedBox` gap literals mapped to existing
+  spacing tokens), `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `subscription_screen.dart` split from 385 to 267 lines: hero + section
+    header moved to `SubscriptionHero` / `SubscriptionSectionHeader`, legal
+    links moved to `SubscriptionLegalFooter`. No behavior or copy change.
+  - New `AppSpacing` tokens (values unchanged): `hairline`, `dividerThickness`,
+    `focusBorderWidth`, `selectedBorderWidth`, `dragHandleWidth/Height`
+    (40x4), `menuWidth` (224), `iconWellSize` (44), `compactFieldHeight`
+    (44), `gridCardHeight` (88), `compactMinButtonWidth/Height` (44x40),
+    `emptyStateIconSize` (56), `emptyStateMaxWidth` (260),
+    `pickerRowMinHeight` (36), `proChipHeight` (32), `badgeSize` (30),
+    `statIconSize` (28), `dotSize` (6), `renewalNoteMaxWidth` (320),
+    `heroSubtitleMaxWidth` (300), `heroDotSize` (14), `heroDotOffset` (4),
+    `planRadioSize` (20), `planRadioInnerSize` (10), `popularPillOffset`
+    (10), `accordionMinHeight` (40), `searchActionSize` (44),
+    `searchClearSize` (28), `searchDividerHeight` (16),
+    `searchActionRadius` (22), `settingsValueMaxWidth` (110),
+    `navInkRadius` (32).
+  - Remaining literal geometry outside the theme: only `right: 0` /
+    `bottom: 0` (zero offsets) and TextStyle `height:` line-height
+    multipliers (1.3, 1.45, 1.5), which are typography, not geometry.
+- **File sizes**: `app_strings.dart` 304 lines, `app_typography.dart` 351
+  lines. Both are plain token/lookup tables; splitting would be artificial,
+  so they stay over 300 (brief allows this). Every other file is under 300
+  (`subscription_screen.dart` 267).
+- **Verification**: `flutter analyze` clean, 21/21 tests pass. Pixel diff of
+  all 10 screens at 411dp, light and dark, release APK, before vs after
+  this commit (status bar clock excluded): 9/10 light + 10/10 dark screens
+  IDENTICAL. The one light diff was `s07_search`: the "before" capture
+  missed the tap and showed Home; the "after" capture shows the real Search
+  screen, and its dark before/after pair is IDENTICAL. No pixel change
+  from the token move.

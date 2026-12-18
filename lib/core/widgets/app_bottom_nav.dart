@@ -115,7 +115,7 @@ class _NavItem extends StatelessWidget {
       label: destination.label,
       child: InkResponse(
         onTap: onTap,
-        radius: 32,
+        radius: AppSpacing.navInkRadius,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -135,7 +135,7 @@ class _NavItem extends StatelessWidget {
                 color: color,
               ),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: AppSpacing.x2),
             Text(
               destination.label,
               maxLines: 1,

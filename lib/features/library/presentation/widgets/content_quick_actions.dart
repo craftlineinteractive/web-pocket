@@ -22,7 +22,7 @@ class ContentQuickActions extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Icon(AppIcons.tune, size: 16, color: c.primary),
-          const SizedBox(width: 6),
+          const SizedBox(width: AppSpacing.x6),
           Expanded(
             child: Text(
               AppStrings.contentDetailsQuickActionsNote,
@@ -46,7 +46,7 @@ class ContentQuickActions extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Icon(AppIcons.deleteOutline, size: 14, color: c.error),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.xxs),
                 Text(
                   AppStrings.contentDetailsDelete,
                   style: context.text.meta.copyWith(

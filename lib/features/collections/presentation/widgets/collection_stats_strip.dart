@@ -42,7 +42,7 @@ class CollectionStatsStrip extends StatelessWidget {
             value: foldersValue,
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: AppSpacing.x10),
         Expanded(
           child: _StatCard(
             icon: AppIcons.bookmarkBorder,
@@ -85,15 +85,15 @@ class _StatCard extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Container(
-            width: 28,
-            height: 28,
+            width: AppSpacing.statIconSize,
+            height: AppSpacing.statIconSize,
             decoration: BoxDecoration(
               color: iconBg,
               borderRadius: AppRadii.chipRadius,
             ),
             child: Icon(icon, size: 16, color: iconFg),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AppSpacing.x10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,7 +107,7 @@ class _StatCard extends StatelessWidget {
                     color: c.textTertiary,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.x2),
                 Text(
                   value,
                   maxLines: 1,

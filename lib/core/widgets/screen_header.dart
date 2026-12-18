@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'pro_chip.dart';
 
@@ -52,7 +53,7 @@ class ScreenHeader extends StatelessWidget {
                             : context.text.screenTitle)
                         .copyWith(color: c.textPrimary),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: AppSpacing.x2),
               Text(
                 subtitle,
                 maxLines: 1,
@@ -66,7 +67,7 @@ class ScreenHeader extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacing.sm),
         ProChip(onTap: onProTap, soft: softProChip),
       ],
     );

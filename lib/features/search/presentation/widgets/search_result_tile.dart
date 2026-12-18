@@ -61,7 +61,7 @@ class SearchResultTile extends StatelessWidget {
                           color: c.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpacing.xxs),
                       Row(
                         children: <Widget>[
                           Container(

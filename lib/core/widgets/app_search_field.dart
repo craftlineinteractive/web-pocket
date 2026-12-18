@@ -55,7 +55,7 @@ class AppSearchField extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 Icon(AppIcons.search, size: 20, color: c.textSecondary),
-                const SizedBox(width: 10),
+                const SizedBox(width: AppSpacing.x10),
                 Expanded(
                   child: Text(
                     hint,

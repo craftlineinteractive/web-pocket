@@ -82,7 +82,7 @@ class SettingsTile extends StatelessWidget {
                         color: c.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSpacing.x2),
                     Text(
                       subtitle,
                       maxLines: 1,
@@ -103,7 +103,9 @@ class SettingsTile extends StatelessWidget {
                   children: <Widget>[
                     if (value != null)
                       ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 110),
+                        constraints: const BoxConstraints(
+                          maxWidth: AppSpacing.settingsValueMaxWidth,
+                        ),
                         child: Text(
                           value!,
                           maxLines: 1,
@@ -111,7 +113,7 @@ class SettingsTile extends StatelessWidget {
                           style: valueStyle,
                         ),
                       ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.xxs),
                     Icon(
                       AppIcons.chevronRight,
                       size: 19,

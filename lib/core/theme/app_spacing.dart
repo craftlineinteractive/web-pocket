@@ -101,6 +101,41 @@ abstract final class AppSpacing {
   /// 64px - S10 premium emblem.
   static const double emblemSize = 64;
 
+  // B5 component geometry tokens (moved from widgets; values unchanged)
+  static const double hairline = 1;
+  static const double dividerThickness = 1;
+  static const double focusBorderWidth = 1.5;
+  static const double selectedBorderWidth = 2;
+  static const double dragHandleWidth = 40;
+  static const double dragHandleHeight = 4;
+  static const double menuWidth = 224;
+  static const double iconWellSize = 44;
+  static const double compactFieldHeight = 44;
+  static const double gridCardHeight = 88;
+  static const double compactMinButtonWidth = 44;
+  static const double compactMinButtonHeight = 40;
+  static const double emptyStateIconSize = 56;
+  static const double emptyStateMaxWidth = 260;
+  static const double pickerRowMinHeight = 36;
+  static const double proChipHeight = 32;
+  static const double badgeSize = 30;
+  static const double statIconSize = 28;
+  static const double dotSize = 6;
+  static const double renewalNoteMaxWidth = 320;
+  static const double heroSubtitleMaxWidth = 300;
+  static const double heroDotSize = 14;
+  static const double heroDotOffset = 4;
+  static const double planRadioSize = 20;
+  static const double planRadioInnerSize = 10;
+  static const double popularPillOffset = 10;
+  static const double accordionMinHeight = 40;
+  static const double searchActionSize = 44;
+  static const double searchClearSize = 28;
+  static const double searchDividerHeight = 16;
+  static const double searchActionRadius = 22;
+  static const double settingsValueMaxWidth = 110;
+  static const double navInkRadius = 32;
+
   /// Switch tokens (MOCKUP.md 4.14).
   static const double switchWidth = 48;
   static const double switchHeight = 28;

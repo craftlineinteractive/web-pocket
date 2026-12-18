@@ -81,7 +81,7 @@ class ContentPreviewCard extends StatelessWidget {
                           size: 14,
                           color: c.primary,
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: AppSpacing.xxs),
                         Text(
                           typeLabel,
                           maxLines: 1,
@@ -117,14 +117,14 @@ class ContentPreviewCard extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.xs),
                     Container(
-                      width: 6,
-                      height: 6,
+                      width: AppSpacing.dotSize,
+                      height: AppSpacing.dotSize,
                       decoration: BoxDecoration(
                         color: c.primary,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.xxs),
                     Text(
                       '${AppStrings.contentDetailsSavedPrefix} '
                       '${item.savedAtLabel}',
@@ -133,7 +133,7 @@ class ContentPreviewCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   item.title,
                   maxLines: 2,
@@ -159,7 +159,7 @@ class ContentPreviewCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
                         Icon(AppIcons.link, size: 15, color: c.primary),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: AppSpacing.x6),
                         Flexible(
                           child: Text(
                             _displayUrl(item.url!),
@@ -168,7 +168,7 @@ class ContentPreviewCard extends StatelessWidget {
                             style: context.text.chip.copyWith(color: c.primary),
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: AppSpacing.x6),
                         Icon(
                           AppIcons.openInNew,
                           size: 13,

@@ -41,8 +41,8 @@ class EmptyState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Container(
-            width: 56,
-            height: 56,
+            width: AppSpacing.emptyStateIconSize,
+            height: AppSpacing.emptyStateIconSize,
             decoration: BoxDecoration(
               color: c.surfaceAlt,
               shape: BoxShape.circle,
@@ -58,7 +58,9 @@ class EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xxs),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 260),
+            constraints: const BoxConstraints(
+              maxWidth: AppSpacing.emptyStateMaxWidth,
+            ),
             child: Text(
               message,
               textAlign: TextAlign.center,

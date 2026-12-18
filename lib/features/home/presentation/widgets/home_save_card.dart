@@ -30,7 +30,7 @@ class HomeSaveCard extends StatelessWidget {
             icon: AppIcons.addCircle,
             onPressed: onSaveTap,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.x10),
           Text(
             AppStrings.homeSaveHelper,
             textAlign: TextAlign.center,

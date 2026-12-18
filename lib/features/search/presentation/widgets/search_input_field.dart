@@ -42,7 +42,7 @@ class SearchInputField extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Icon(AppIcons.search, size: 22, color: c.textSecondary),
-          const SizedBox(width: 10),
+          const SizedBox(width: AppSpacing.x10),
           Expanded(
             child: TextField(
               controller: controller,
@@ -70,18 +70,28 @@ class SearchInputField extends StatelessWidget {
             tooltip: AppStrings.clearSearchTooltip,
             iconSize: 18,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints.tightFor(width: 44, height: 44),
+            constraints: const BoxConstraints.tightFor(
+              width: AppSpacing.searchActionSize,
+              height: AppSpacing.searchActionSize,
+            ),
             style: IconButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              minimumSize: const Size(44, 44),
+              minimumSize: const Size(
+                AppSpacing.searchActionSize,
+                AppSpacing.searchActionSize,
+              ),
               padding: EdgeInsets.zero,
             ),
             icon: Icon(AppIcons.cancel, color: c.textTertiary),
           ),
-          Container(width: 1, height: 16, color: AppColors.transparent),
-          const SizedBox(width: 4),
+          Container(
+            width: AppSpacing.hairline,
+            height: AppSpacing.searchDividerHeight,
+            color: AppColors.transparent,
+          ),
+          const SizedBox(width: AppSpacing.xxs),
           _FilterButton(active: filtersExpanded, onTap: onFilterTap),
-          const SizedBox(width: 2),
+          const SizedBox(width: AppSpacing.x2),
         ],
       ),
     );
@@ -106,14 +116,14 @@ class _FilterButton extends StatelessWidget {
         label: AppStrings.filterTooltip,
         child: InkResponse(
           onTap: onTap,
-          radius: 22,
+          radius: AppSpacing.searchActionRadius,
           child: SizedBox(
-            width: 44,
-            height: 44,
+            width: AppSpacing.searchActionSize,
+            height: AppSpacing.searchActionSize,
             child: Center(
               child: Container(
-                width: 28,
-                height: 28,
+                width: AppSpacing.searchClearSize,
+                height: AppSpacing.searchClearSize,
                 decoration: BoxDecoration(
                   color: c.primaryContainer,
                   borderRadius: AppRadii.chipRadius,

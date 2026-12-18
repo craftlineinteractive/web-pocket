@@ -27,7 +27,9 @@ class CollectionPickerRow extends StatelessWidget {
           onTap: onTap,
           borderRadius: AppRadii.pillRadius,
           child: Container(
-            constraints: const BoxConstraints(minHeight: 36),
+            constraints: const BoxConstraints(
+              minHeight: AppSpacing.pickerRowMinHeight,
+            ),
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.sm,
               vertical: AppSpacing.x6,

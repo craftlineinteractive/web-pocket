@@ -68,7 +68,7 @@ class SaveCollectionSection extends StatelessWidget {
                       ),
                       child: Icon(AppIcons.folder, size: 18, color: c.primary),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSpacing.x10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +83,7 @@ class SaveCollectionSection extends StatelessWidget {
                               color: c.textPrimary,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: AppSpacing.x2),
                           Text(
                             collectionName == null
                                 ? AppStrings.saveCollectionEmptySubtitle

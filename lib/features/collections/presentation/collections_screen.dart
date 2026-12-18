@@ -90,7 +90,7 @@ class _CollectionsBody extends StatelessWidget {
                 subtitle: AppStrings.collectionsSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               AppSearchField(
                 hint: AppStrings.collectionsSearchHint,
                 radius: AppRadii.lg,
@@ -99,7 +99,7 @@ class _CollectionsBody extends StatelessWidget {
                 // TODO(logic): open collection filters.
                 onFilterTap: () {},
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               CollectionStatsStrip(
                 collectionCount: data.collections.length,
                 itemCount: data.itemCount,
@@ -114,7 +114,7 @@ class _CollectionsBody extends StatelessWidget {
                 onCreateTap: () =>
                     AppNavigator.showCreateCollectionSheet(context),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
             ]),
           ),
         ),

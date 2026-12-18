@@ -43,7 +43,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                   AppStrings.createCollectionNameLabel,
                   style: context.text.fieldLabel.copyWith(color: c.textPrimary),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.xxs),
                 Text(
                   AppStrings.createCollectionNameRequired,
                   style: context.text.fieldLabel.copyWith(
@@ -53,9 +53,9 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: AppSpacing.x6),
             Container(
-              height: 44,
+              height: AppSpacing.compactFieldHeight,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
               decoration: BoxDecoration(
                 color: c.surfaceAlt,
@@ -65,7 +65,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
               child: Row(
                 children: <Widget>[
                   Icon(AppIcons.folder, size: 20, color: c.textSecondary),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSpacing.x10),
                   Expanded(
                     child: TextField(
                       style: context.text.bodyMd.copyWith(color: c.textPrimary),
@@ -105,7 +105,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: AppSpacing.x6),
             Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.x14,

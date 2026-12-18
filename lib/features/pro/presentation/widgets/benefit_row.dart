@@ -34,7 +34,7 @@ class BenefitRow extends StatelessWidget {
           ),
           child: Icon(icon, size: 20, color: c.primary),
         ),
-        const SizedBox(width: 14),
+        const SizedBox(width: AppSpacing.x14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,7 +46,7 @@ class BenefitRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: context.text.resultTitle.copyWith(color: c.textPrimary),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: AppSpacing.x2),
               Text(
                 description,
                 maxLines: 3,

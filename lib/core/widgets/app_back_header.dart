@@ -81,7 +81,7 @@ class AppBackHeader extends StatelessWidget {
                               .copyWith(color: c.textPrimary),
                     ),
                     if (subtitle != null) ...<Widget>[
-                      const SizedBox(height: 1),
+                      const SizedBox(height: AppSpacing.hairline),
                       Text(
                         subtitle!,
                         maxLines: 1,

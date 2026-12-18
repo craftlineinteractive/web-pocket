@@ -67,7 +67,7 @@ class CollectionCard extends StatelessWidget {
                         : c.thumbnailPrimaryFg,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +82,7 @@ class CollectionCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AppSpacing.x2),
                       Text(
                         '$itemCount ${AppStrings.savedItemsSuffix}',
                         maxLines: 1,

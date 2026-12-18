@@ -85,7 +85,11 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Divider(height: 1, thickness: 1, color: c.divider),
+                  Divider(
+                    height: AppSpacing.hairline,
+                    thickness: AppSpacing.dividerThickness,
+                    color: c.divider,
+                  ),
                   const SizedBox(height: AppSpacing.xs),
                   _InfoRow(
                     label: AppStrings.contentDetailsOriginalUrl,

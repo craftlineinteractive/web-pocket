@@ -74,7 +74,7 @@ class ItemActionMenu extends StatelessWidget {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      width: 224,
+      width: AppSpacing.menuWidth,
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: AppRadii.cardRadius,
@@ -106,7 +106,11 @@ class ItemActionMenu extends StatelessWidget {
                   ),
                 ),
               ),
-              Divider(height: 1, thickness: 1, color: c.divider),
+              Divider(
+                height: AppSpacing.hairline,
+                thickness: AppSpacing.dividerThickness,
+                color: c.divider,
+              ),
               _MenuRow(
                 icon: AppIcons.openInNew,
                 label: AppStrings.itemActionOpen,
@@ -148,7 +152,11 @@ class ItemActionMenu extends StatelessWidget {
                   // TODO(logic): open system share sheet for item.
                 },
               ),
-              Divider(height: 1, thickness: 1, color: c.divider),
+              Divider(
+                height: AppSpacing.hairline,
+                thickness: AppSpacing.dividerThickness,
+                color: c.divider,
+              ),
               _MenuRow(
                 icon: AppIcons.deleteOutline,
                 label: AppStrings.itemActionDelete,
@@ -261,7 +269,7 @@ class _MenuRow extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 Icon(icon, size: 18, color: iconColor),
-                const SizedBox(width: 10),
+                const SizedBox(width: AppSpacing.x10),
                 Expanded(
                   child: Text(
                     label,

@@ -63,7 +63,11 @@ class ContentOrganizationCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          Divider(height: 1, thickness: 1, color: c.divider),
+          Divider(
+            height: AppSpacing.hairline,
+            thickness: AppSpacing.dividerThickness,
+            color: c.divider,
+          ),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: <Widget>[
@@ -114,7 +118,7 @@ class ContentOrganizationCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Icon(AppIcons.add, size: 14, color: c.primary),
-                    const SizedBox(width: 2),
+                    const SizedBox(width: AppSpacing.x2),
                     Text(
                       AppStrings.contentDetailsEditAction,
                       style: context.text.meta.copyWith(
@@ -143,7 +147,11 @@ class ContentOrganizationCard extends StatelessWidget {
                   ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Divider(height: 1, thickness: 1, color: c.divider),
+          Divider(
+            height: AppSpacing.hairline,
+            thickness: AppSpacing.dividerThickness,
+            color: c.divider,
+          ),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: <Widget>[

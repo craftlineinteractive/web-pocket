@@ -42,7 +42,7 @@ class SaveOptionsCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Icon(AppIcons.star, size: 20, color: c.primary),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSpacing.x10),
               Expanded(
                 child: Text(
                   AppStrings.saveAddToFavorites,
@@ -122,7 +122,7 @@ class _AddTagChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Icon(AppIcons.add, size: 14, color: c.primary),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.xxs),
                 Text(
                   AppStrings.saveAddTag,
                   maxLines: 1,

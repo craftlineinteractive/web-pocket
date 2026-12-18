@@ -42,7 +42,7 @@ class ProChip extends StatelessWidget {
           onTap: onTap,
           customBorder: const StadiumBorder(),
           child: Container(
-            height: 32,
+            height: AppSpacing.proChipHeight,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             alignment: Alignment.center,
             child: Row(

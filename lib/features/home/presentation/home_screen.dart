@@ -94,7 +94,7 @@ class _HomeBody extends StatelessWidget {
                 subtitle: AppStrings.homeSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               AppSearchField(
                 hint: AppStrings.homeSearchHint,
                 onTap: () =>
@@ -102,12 +102,12 @@ class _HomeBody extends StatelessWidget {
                 // TODO(logic): open the search filters sheet.
                 onFilterTap: () {},
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               HomeSaveCard(
                 onSaveTap: () =>
                     AppNavigator.openSaveContent(context, tabIndex: tabIndex),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               FilterChipBar(
                 selectedIndex: selectedFilter,
                 onSelected: onFilterSelected,

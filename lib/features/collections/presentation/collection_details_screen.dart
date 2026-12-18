@@ -183,7 +183,7 @@ class _CollectionDetailsBody extends StatelessWidget {
                 selectedIndex: selectedFilter,
                 onSelected: onFilterSelected,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               CollectionItemsToolbar(
                 itemCount: items.length,
                 isGrid: isGrid,
@@ -191,7 +191,7 @@ class _CollectionDetailsBody extends StatelessWidget {
                 // TODO(logic): open sort menu for collection items.
                 onSortTap: () {},
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
             ]),
           ),
         ),

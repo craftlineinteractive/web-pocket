@@ -98,7 +98,7 @@ class FilterChipBar extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.zero,
         itemCount: options.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
         itemBuilder: (BuildContext context, int index) {
           final FilterOption option = options[index];
           final bool selected = index == selectedIndex;
@@ -164,11 +164,11 @@ class _FilterChip extends StatelessWidget {
               children: <Widget>[
                 if (showCheck) ...<Widget>[
                   Icon(AppIcons.check, size: 16, color: foreground),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSpacing.x6),
                 ],
                 if (showIcons) ...<Widget>[
                   Icon(option.icon, size: 16, color: foreground),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSpacing.x6),
                 ],
                 Text(
                   option.label,
