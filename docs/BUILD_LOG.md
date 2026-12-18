@@ -877,3 +877,22 @@ from Dark.
   "Web Pocket • Version 1.0.0".
 - **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
   (S09 footer checked).
+### B4 Commit 4 - `fix(save): add back arrow and remove default collection preselection`
+
+- **Files**: `lib/features/save/presentation/save_content_screen.dart`,
+  `lib/features/save/presentation/widgets/save_collection_section.dart`,
+  `lib/core/constants/app_strings.dart`, `test/widget_test.dart`,
+  `docs/BUILD_LOG.md`.
+- **Decision applied (B3 NEEDS DECISION)**: S06 is a pushed route, so it now
+  shows the back arrow (`AppBackHeader` default `showBack: true`). INVENTED
+  (logged): the mockup has no back arrow on S06.
+- **Decision applied**: S06 no longer preselects `col-work-resources` by
+  default. Only S04 "Add Content" passes a collection id. With no
+  preselection the picker row shows an empty state: "Select a collection" /
+  "No collection selected" (new strings `saveCollectionEmptyTitle`,
+  `saveCollectionEmptySubtitle`). Visual deviation from the mockup (which
+  shows Work Resources selected) is logged.
+- **Tests**: S06-from-S01 test now expects the empty state; S06-from-S04
+  still expects "Reading List" and "12 items saved".
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark:
+  back arrow visible, empty state shown, back arrow pops to Home.

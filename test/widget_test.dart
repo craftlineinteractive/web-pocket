@@ -309,7 +309,8 @@ void main() {
     await tester.tap(find.text('Save New Content'));
     await tester.pumpAndSettle();
     expect(find.text('Save Content'), findsOneWidget);
-    expect(find.text('Work Resources'), findsOneWidget);
+    expect(find.text('Select a collection'), findsOneWidget);
+    expect(find.text('No collection selected'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Save to Library'));
     await tester.tap(find.text('Save to Library'));

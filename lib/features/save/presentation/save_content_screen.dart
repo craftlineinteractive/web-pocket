@@ -43,8 +43,6 @@ class SaveContentScreen extends StatefulWidget {
 }
 
 class _SaveContentScreenState extends State<SaveContentScreen> {
-  /// Mockup default preselection when no collection is passed.
-  static const String _defaultCollectionId = 'col-work-resources';
   static const List<String> _initialTagIds = <String>[
     'tag-design',
     'tag-tokens',
@@ -84,11 +82,9 @@ class _SaveContentScreenState extends State<SaveContentScreen> {
           );
         }
 
-        final Collection? preselected = data.collectionById(
-              widget.preselectedCollectionId,
-            ) ??
-            data.collectionById(_defaultCollectionId) ??
-            (data.collections.isEmpty ? null : data.collections.first);
+        // No default preselection: only S04 "Add Content" passes a collection.
+        final Collection? preselected =
+            data.collectionById(widget.preselectedCollectionId);
         final List<Tag> tags = data.tags
             .where((Tag tag) => _tagIds.contains(tag.id))
             .toList(growable: false);
@@ -99,7 +95,6 @@ class _SaveContentScreenState extends State<SaveContentScreen> {
               AppBackHeader(
                 title: AppStrings.saveTitle,
                 subtitle: AppStrings.saveSubtitle,
-                showBack: false,
                 backgroundColor: context.colors.background,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
@@ -141,7 +136,7 @@ class _SaveContentScreenState extends State<SaveContentScreen> {
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       SaveCollectionSection(
-                        collectionName: preselected?.name ?? '',
+                        collectionName: preselected?.name,
                         itemCount: preselected == null
                             ? 0
                             : data.countInCollection(preselected.id),

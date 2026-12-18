@@ -9,7 +9,9 @@ import '../../../../core/theme/app_typography.dart';
 /// S06 "Save To Collection" picker row + "+ Create Collection" action.
 ///
 /// The row shows the preselected collection (visual only) and its derived
-/// item count. "Create Collection" opens the S08 bottom sheet.
+/// item count. With no preselection it shows the empty state ("Select a
+/// collection" / "No collection selected"). "Create Collection" opens the S08
+/// bottom sheet.
 class SaveCollectionSection extends StatelessWidget {
   const SaveCollectionSection({
     required this.collectionName,
@@ -19,7 +21,7 @@ class SaveCollectionSection extends StatelessWidget {
     super.key,
   });
 
-  final String collectionName;
+  final String? collectionName;
   final int itemCount;
   final VoidCallback onPickerTap;
   final VoidCallback onCreateCollectionTap;
@@ -38,7 +40,7 @@ class SaveCollectionSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         Semantics(
           button: true,
-          label: collectionName,
+          label: collectionName ?? AppStrings.saveCollectionEmptyTitle,
           child: Material(
             color: c.surface,
             borderRadius: AppRadii.cardRadius,
@@ -80,7 +82,8 @@ class SaveCollectionSection extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           Text(
-                            collectionName,
+                            collectionName ??
+                                AppStrings.saveCollectionEmptyTitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.labelMediumStrong
@@ -88,7 +91,10 @@ class SaveCollectionSection extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '$itemCount ${AppStrings.saveItemsSavedSuffix}',
+                            collectionName == null
+                                ? AppStrings.saveCollectionEmptySubtitle
+                                : '$itemCount '
+                                    '${AppStrings.saveItemsSavedSuffix}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.meta

@@ -189,6 +189,8 @@ abstract final class AppStrings {
       'Practical architecture for multi-theme digital utilities.';
   static const String saveToCollection = 'Save To Collection';
   static const String saveItemsSavedSuffix = 'items saved';
+  static const String saveCollectionEmptyTitle = 'Select a collection';
+  static const String saveCollectionEmptySubtitle = 'No collection selected';
   static const String saveCreateCollection = 'Create Collection';
   static const String saveAddToFavorites = 'Add to Favorites';
   static const String saveTagsLabel = 'Tags';
