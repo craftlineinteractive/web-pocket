@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_strings.dart';
@@ -19,6 +20,11 @@ class WebPocketApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
+      builder: (BuildContext context, Widget? child) =>
+          AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppTheme.overlayStyle(Theme.of(context).brightness),
+            child: child ?? const SizedBox.shrink(),
+          ),
       home: const AppShell(),
     );
   }

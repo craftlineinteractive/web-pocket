@@ -1,4 +1,3 @@
-import 'palettes/app_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,8 +10,32 @@ import 'app_typography.dart';
 /// Nothing in this file invents a value: colors come from [AppColors], text from
 /// [AppTypography], spacing/radii from [AppSpacing] and [AppRadii].
 abstract final class AppTheme {
-  static ThemeData get light => _build(Brightness.light, AppPalette.light());
-  static ThemeData get dark => _build(Brightness.dark, AppPalette.dark());
+  static ThemeData get light => _build(Brightness.light, AppColors.light);
+  static ThemeData get dark => _build(Brightness.dark, AppColors.dark);
+
+  /// System status bar and navigation bar style for the active theme.
+  ///
+  /// Status bar is transparent over the app background; the navigation bar
+  /// uses the palette background color with matching icon brightness so the
+  /// system bars follow the final palette in both themes.
+  static SystemUiOverlayStyle overlayStyle(Brightness brightness) {
+    final AppColors c = brightness == Brightness.dark
+        ? AppColors.dark
+        : AppColors.light;
+    final Brightness iconBrightness = brightness == Brightness.dark
+        ? Brightness.light
+        : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: AppColors.transparent,
+      statusBarIconBrightness: iconBrightness,
+      statusBarBrightness: brightness,
+      systemStatusBarContrastEnforced: false,
+      systemNavigationBarColor: c.background,
+      systemNavigationBarDividerColor: AppColors.transparent,
+      systemNavigationBarIconBrightness: iconBrightness,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
 
   static ThemeData _build(Brightness brightness, AppColors c) {
     final ColorScheme scheme = ColorScheme(
@@ -87,9 +110,7 @@ abstract final class AppTheme {
         centerTitle: false,
         titleTextStyle: t.screenTitle.copyWith(color: c.textPrimary),
         iconTheme: IconThemeData(color: c.textPrimary, size: 22),
-        systemOverlayStyle: brightness == Brightness.light
-            ? SystemUiOverlayStyle.dark
-            : SystemUiOverlayStyle.light,
+        systemOverlayStyle: overlayStyle(brightness),
       ),
       cardTheme: CardThemeData(
         color: c.surface,

@@ -1080,3 +1080,36 @@ from Dark.
 - **Build log status**: B4 commits 0-9 logged (`2d78ab1`, `3d66732`,
   `dba50e5`, `a76089a`, `6acf2a8`, `55ea3da`, `efa3130`, `4375dab`,
   `1a9523f`, `eb0b9d4`, and this commit).
+## B5 - Final palette, polish and visual QA
+
+### B5 Commit 1 - `feat(theme): apply final blue palette and remove old palettes`
+
+- **Files**: `lib/core/theme/app_colors.dart`, `lib/core/theme/app_theme.dart`,
+  `lib/app/app.dart`, `lib/core/theme/palettes/*` (deleted),
+  `docs/restyle_previews/contrast_check.py`,
+  `docs/restyle_previews/contrast_report.txt`, `docs/BUILD_LOG.md`.
+- **Changes**:
+  - Final palette = candidate B (iOS-style blue): values are now directly in
+    `AppColors.light` / `AppColors.dark`. Deleted `palettes/` (app_palette,
+    candidate A, B, C) and removed `AppPaletteId`, `AppPalette.active` and the
+    `APP_PALETTE` dart-define. Preview images in `docs/restyle_previews/`
+    stay as history.
+  - One color adjusted after the contrast check: light `textTertiary`
+    `#7C7C86` -> `#6B6B75` (was 3.58:1 on `surfaceAlt` and 3.86:1 on
+    `background`; now 4.57:1 and 4.93:1). All other hex values unchanged.
+  - `AppTheme.overlayStyle(Brightness)` sets status bar (transparent, dark/light
+    icons) and navigation bar (`background` color, matching icon brightness)
+    from the palette; `AppBarTheme` uses it and `app.dart` wraps the app in
+    `AnnotatedRegion<SystemUiOverlayStyle>` so tabs without an AppBar follow
+    the theme too.
+  - `contrast_check.py` reads only `app_colors.dart` light/dark. It now also
+    measures `textTertiary`, hover button, error text, Go Pro chip (normal and
+    S09 soft), POPULAR pill, selected nav indicator and tooltip.
+- **Contrast result**: ALL CHECKS PASS, light and dark (report in
+  `docs/restyle_previews/contrast_report.txt`).
+- **Verification**: `flutter analyze` clean, 21/21 tests pass. Emulator
+  (release APK, 1440x3120 @ 560dpi) S01 light `/tmp/b5c1_s01_light.png` and
+  dark `/tmp/b5c1_s01_dark.png`: blue palette applied in both themes; status
+  bar icons dark on light / light on dark; navigation bar background and
+  icons follow the palette in both themes.
+- **Deviation**: none.
