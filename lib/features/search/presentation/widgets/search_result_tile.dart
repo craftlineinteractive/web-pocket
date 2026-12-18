@@ -32,10 +32,7 @@ class SearchResultTile extends StatelessWidget {
           borderRadius: AppRadii.cardRadius,
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.x14),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.cardRadius,
-              border: appBorder(c.border),
-            ),
+            decoration: appCardDecoration(context),
             child: Row(
               children: <Widget>[
                 Container(

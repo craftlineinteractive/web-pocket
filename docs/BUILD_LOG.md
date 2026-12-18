@@ -915,3 +915,42 @@ from Dark.
   `easeOut`, `pressedScale = 0.97`.
 - **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
   (S01 checked: larger corners and 52px pill-shaped buttons, no overflow).
+### B4 Commit 6 - `feat(ui): restyle shared buttons, inputs, chips, cards, sheets and nav`
+
+- **Files**: `lib/core/theme/app_theme.dart`, `lib/core/widgets/*.dart`,
+  feature card widgets in `lib/features/**`, `docs/BUILD_LOG.md`.
+- **Shape and component changes**:
+  - Buttons: `PrimaryButton` is a pill (`StadiumBorder`), 52px tall (44
+    compact), with a press scale (`AppMotion.pressedScale`, 150ms) and no
+    ripple outside the pill. `SecondaryButton` is tonal `surfaceAlt` + pill.
+    `IconActionButton` is circular (`pillRadius`) with `floating` shadow.
+    Theme `filledButtonTheme`, `textButtonTheme`, `outlinedButtonTheme` all
+    use `StadiumBorder`.
+  - Inputs/search: `AppSearchField` defaults to a pill (`AppRadii.pill`),
+    filled `surfaceAlt`, no border. `AppTextField` uses `inputRadius` (16),
+    filled `surfaceAlt`, transparent when idle, 1.5dp primary outline on
+    focus (`appFocusBorder`). `InputDecorationTheme` matches. Search input,
+    content-type row and collection picker row use the same filled style.
+  - Chips: `FilterChipBar` and accordion chips are pill shaped; selected =
+    filled `primaryContainer` with `primary` label, unselected = filled
+    `surfaceAlt`; 150ms color animation. `TagChip` and `TypeBadge` are pills.
+    `SaveTypeSelector` segments are pills.
+  - Cards and tiles: `appCardDecoration` replaces hard borders on cards with
+    the two-layer `AppElevation.card` shadow (light) and no shadow (dark),
+    and moves cards to 20/24 radius. Applied to home save card, collection
+    cards, grid card, stats strip, settings sections, content cards, save
+    cards, search result tile and accordion, S10 benefits and plan cards.
+  - Sheets and menus: `AppBottomSheet` uses `appSheetDecoration` (28px top
+    radius, soft top shadow in light, none in dark). `ItemActionMenu` uses
+    20px radius + `AppElevation.menu` (light) / no shadow (dark).
+  - Bottom navigation: token-driven `primaryContainer` indicator pill
+    (`navIndicatorWidth 56`, `navIndicatorHeight 28`) behind the selected
+    icon (150ms), 24dp icons; 4 tabs, labels, icons and order unchanged.
+  - Motion: `AppSwitch` and `ViewModeToggle` use `AppMotion.fast`.
+- **Deviation (logged)**: selected filter chips and accordion chips use
+  `primaryContainer` + `primary` text per the B4 shape rule (was primary
+  fill + `onPrimary` text); selected segment in the S06 type selector
+  stays primary fill.
+- **Verification**: analyze clean, 20/20 tests pass, emulator light + dark
+  (18 views captured; S01, S03, S06, S10 inspected: pill buttons, soft
+  shadows, pill chips/nav indicator, no overflow).

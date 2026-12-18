@@ -35,10 +35,9 @@ class SettingsSection extends StatelessWidget {
         ),
         Container(
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: AppRadii.largeCardRadius,
-            border: appBorder(c.border),
+          decoration: appCardDecoration(
+            context,
+            radius: AppRadii.largeCardRadius,
           ),
           child: Column(
             children: <Widget>[

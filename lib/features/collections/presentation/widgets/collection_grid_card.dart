@@ -49,9 +49,9 @@ class CollectionGridCard extends StatelessWidget {
           borderRadius: AppRadii.largeCardRadius,
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.largeCardRadius,
-              border: appBorder(c.border),
+            decoration: appCardDecoration(
+              context,
+              radius: AppRadii.largeCardRadius,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +153,6 @@ class _CoverPreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.surfaceAlt,
         borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border.withValues(alpha: 0.6)),
       ),
       child: Stack(
         children: <Widget>[

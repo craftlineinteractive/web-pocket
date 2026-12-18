@@ -27,8 +27,7 @@ class TagChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: c.surfaceAlt,
-        borderRadius: AppRadii.xsRadius,
-        border: appBorder(c.border),
+        borderRadius: AppRadii.pillRadius,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

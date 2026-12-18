@@ -22,10 +22,9 @@ class HomeSaveCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.largeCardRadius,
-        border: Border.all(color: c.border),
+      decoration: appCardDecoration(
+        context,
+        radius: AppRadii.largeCardRadius,
       ),
       child: Column(
         children: <Widget>[

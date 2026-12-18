@@ -40,13 +40,13 @@ class PlanOptionCard extends StatelessWidget {
         clipBehavior: Clip.none,
         children: <Widget>[
           Container(
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: radius,
-              border: Border.all(
-                color: selected ? c.primary : c.border,
-                width: selected ? 2 : 1,
-              ),
+            decoration: appCardDecoration(
+              context,
+              radius: radius,
+            ).copyWith(
+              border: selected
+                  ? Border.all(color: c.primary, width: 2)
+                  : null,
             ),
             child: Material(
               color: AppColors.transparent,

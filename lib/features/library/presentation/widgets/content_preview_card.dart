@@ -34,10 +34,9 @@ class ContentPreviewCard extends StatelessWidget {
     final String typeLabel = TypeBadge.labelFor(item.type).toUpperCase();
 
     return Container(
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.largeCardRadius,
-        border: appBorder(c.border),
+      decoration: appCardDecoration(
+        context,
+        radius: AppRadii.largeCardRadius,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(

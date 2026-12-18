@@ -75,18 +75,19 @@ class ItemActionMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
 
-    return Material(
-      color: c.surface,
-      elevation: 8,
-      shadowColor: AppElevation.menuShadow,
-      borderRadius: AppRadii.cardRadius,
-      child: Container(
-        width: 224,
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: AppRadii.cardRadius,
-          border: appBorder(c.border),
-        ),
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      width: 224,
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: AppRadii.cardRadius,
+        boxShadow: dark ? AppElevation.menuDark : AppElevation.menu,
+      ),
+      child: Material(
+        color: AppColors.transparent,
+        borderRadius: AppRadii.cardRadius,
+        clipBehavior: Clip.antiAlias,
         child: ClipRRect(
           borderRadius: AppRadii.cardRadius,
           child: Column(

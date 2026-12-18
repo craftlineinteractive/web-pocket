@@ -55,11 +55,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border),
-      ),
+      decoration: appCardDecoration(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -236,18 +232,18 @@ class _SmallChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final Color foreground = selected ? c.onPrimary : c.textSecondary;
+    final Color foreground = selected ? c.primary : c.textSecondary;
 
     return Semantics(
       button: true,
       selected: selected,
       label: label,
       child: Material(
-        color: selected ? c.primary : c.surfaceAlt,
-        borderRadius: AppRadii.tinyRadius,
+        color: selected ? c.primaryContainer : c.surfaceAlt,
+        borderRadius: AppRadii.pillRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: AppRadii.tinyRadius,
+          borderRadius: AppRadii.pillRadius,
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.xs,

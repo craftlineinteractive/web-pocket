@@ -28,14 +28,12 @@ class SecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          backgroundColor: c.surface,
+          backgroundColor: c.surfaceAlt,
           foregroundColor: c.textPrimary,
-          side: BorderSide(color: c.border),
+          side: const BorderSide(color: AppColors.transparent),
           minimumSize: Size(AppSpacing.minTapTarget, height),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
-          shape: const RoundedRectangleBorder(
-            borderRadius: AppRadii.cardRadius,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          shape: const StadiumBorder(),
           textStyle: context.text.button,
         ),
         child: Row(
@@ -88,17 +86,19 @@ class IconActionButton extends StatelessWidget {
         selected: active,
         label: tooltip,
         child: Material(
-          color: c.surface,
-          borderRadius: AppRadii.cardRadius,
+          color: active ? c.primaryContainer : c.surface,
+          borderRadius: AppRadii.pillRadius,
           child: InkWell(
             onTap: onPressed,
-            borderRadius: AppRadii.cardRadius,
+            borderRadius: AppRadii.pillRadius,
             child: Container(
               width: AppSpacing.minTapTarget,
               height: AppSpacing.minTapTarget,
               decoration: BoxDecoration(
-                borderRadius: AppRadii.cardRadius,
-                border: Border.all(color: active ? c.primary : c.border),
+                borderRadius: AppRadii.pillRadius,
+                boxShadow: Theme.of(context).brightness == Brightness.dark
+                    ? AppElevation.floatingDark
+                    : AppElevation.floating,
               ),
               child: Icon(
                 icon,

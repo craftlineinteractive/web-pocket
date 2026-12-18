@@ -26,19 +26,18 @@ class CollectionPickerRow extends StatelessWidget {
       label: label,
       child: Material(
         color: c.surfaceAlt,
-        borderRadius: AppRadii.chipRadius,
+        borderRadius: AppRadii.pillRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: AppRadii.chipRadius,
+          borderRadius: AppRadii.pillRadius,
           child: Container(
             constraints: const BoxConstraints(minHeight: 36),
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.x10,
+              horizontal: AppSpacing.sm,
               vertical: AppSpacing.x6,
             ),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.chipRadius,
-              border: appBorder(c.border),
+            decoration: const BoxDecoration(
+              borderRadius: AppRadii.pillRadius,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

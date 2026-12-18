@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../constants/app_icons.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 
 /// Compact Grid/List view toggle shared by S03 Collections and S04 Collection
@@ -25,8 +26,7 @@ class ViewModeToggle extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.x2),
       decoration: BoxDecoration(
         color: c.surfaceAlt,
-        borderRadius: AppRadii.chipRadius,
-        border: appBorder(c.border),
+        borderRadius: AppRadii.pillRadius,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -76,10 +76,12 @@ class _ModeButton extends StatelessWidget {
       ),
       padding: EdgeInsets.zero,
       style: IconButton.styleFrom(
-        backgroundColor: selected ? c.surface : AppColors.transparent,
+        backgroundColor:
+            selected ? c.primaryContainer : AppColors.transparent,
         shape: const RoundedRectangleBorder(
-          borderRadius: AppRadii.xsRadius,
+          borderRadius: AppRadii.pillRadius,
         ),
+        animationDuration: AppMotion.fast,
       ),
       icon: Icon(
         icon,

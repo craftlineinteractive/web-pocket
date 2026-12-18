@@ -81,10 +81,9 @@ class _StatCard extends StatelessWidget {
         horizontal: AppSpacing.sm,
         vertical: AppSpacing.x10,
       ),
-      decoration: BoxDecoration(
+      decoration: appCardDecoration(
+        context,
         color: c.surfaceAlt,
-        borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border),
       ),
       child: Row(
         children: <Widget>[

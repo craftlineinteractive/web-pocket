@@ -36,10 +36,9 @@ class EmptyState extends StatelessWidget {
         horizontal: AppSpacing.lg,
         vertical: AppSpacing.xl,
       ),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.largeCardRadius,
-        border: appBorder(c.border),
+      decoration: appCardDecoration(
+        context,
+        radius: AppRadii.largeCardRadius,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

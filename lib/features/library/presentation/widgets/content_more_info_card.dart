@@ -30,10 +30,9 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
     final SavedItem item = widget.item;
 
     return Container(
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.largeCardRadius,
-        border: appBorder(c.border),
+      decoration: appCardDecoration(
+        context,
+        radius: AppRadii.largeCardRadius,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(

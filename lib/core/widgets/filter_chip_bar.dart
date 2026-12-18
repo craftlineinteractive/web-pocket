@@ -4,6 +4,7 @@ import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_strings.dart';
 import '../../data/models/item_type.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
@@ -50,8 +51,9 @@ const List<FilterOption> kFilterOptions = <FilterOption>[
 
 /// Horizontally scrolling filter chips (MOCKUP.md 4.5).
 ///
-/// 32px high, 8px radius, 1px border when unselected, primary fill when
-/// selected. Scrolls with no visible scrollbar.
+/// B4 shape: fully rounded pills. Selected = filled primaryContainer with
+/// primary label; unselected = filled surfaceAlt with secondary label.
+/// 150ms animated color change. Scrolls with no visible scrollbar.
 class FilterChipBar extends StatelessWidget {
   const FilterChipBar({
     required this.selectedIndex,
@@ -121,10 +123,9 @@ class _FilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final Color background = selected ? c.primary : c.surface;
-    final Color foreground = selected ? c.onPrimary : c.textSecondary;
-    final BorderRadius radius =
-        pill ? AppRadii.pillRadius : AppRadii.chipRadius;
+    final Color background = selected ? c.primaryContainer : c.surfaceAlt;
+    final Color foreground = selected ? c.primary : c.textSecondary;
+    const BorderRadius radius = AppRadii.pillRadius;
     final bool showCheck = showCheckOnSelected && selected;
 
     return Semantics(
@@ -132,21 +133,21 @@ class _FilterChip extends StatelessWidget {
       selected: selected,
       label: option.label,
       child: Material(
-        color: background,
+        color: AppColors.transparent,
         borderRadius: radius,
         child: InkWell(
           onTap: onTap,
           borderRadius: radius,
-          child: Container(
+          child: AnimatedContainer(
+            duration: AppMotion.fast,
+            curve: AppMotion.easeOut,
             height: AppSpacing.chipHeight,
             padding: EdgeInsets.symmetric(
               horizontal: pill && !selected ? 12 : 14,
             ),
             decoration: BoxDecoration(
+              color: background,
               borderRadius: radius,
-              border: Border.all(
-                color: selected ? c.primary : c.border,
-              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

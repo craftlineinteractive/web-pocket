@@ -6,7 +6,7 @@ import '../theme/app_typography.dart';
 
 /// Token-driven form text field (S06 pattern, shared form primitive).
 ///
-/// Rounded 12px container with a 1px border that turns primary on focus.
+/// Filled 16px-radius container; the focus state is a 1.5dp primary outline.
 /// Single-line fields are 48px (or [height]) tall; [multiline] fields grow to
 /// their line count. The field is a real input, but nothing is persisted in
 /// the UI-only phase.
@@ -92,8 +92,8 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final Color borderColor = _focused ? c.primary : c.border;
-    final Color background = widget.fillColor ?? widget.backgroundColor ?? c.surface;
+    final Color background =
+        widget.fillColor ?? widget.backgroundColor ?? c.surfaceAlt;
     final TextStyle textStyle = (widget.multiline
             ? context.text.bodyCompact
             : context.text.bodyMd)
@@ -116,8 +116,10 @@ class _AppTextFieldState extends State<AppTextField> {
         padding: const EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: AppRadii.cardRadius,
-          border: Border.all(color: borderColor),
+          borderRadius: AppRadii.inputRadius,
+          border: _focused
+              ? appFocusBorder(c.primary)
+              : Border.all(color: AppColors.transparent),
         ),
         child: field,
       );
@@ -128,8 +130,10 @@ class _AppTextFieldState extends State<AppTextField> {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: AppRadii.cardRadius,
-        border: Border.all(color: borderColor),
+        borderRadius: AppRadii.inputRadius,
+        border: _focused
+            ? appFocusBorder(c.primary)
+            : Border.all(color: AppColors.transparent),
       ),
       child: Row(
         children: <Widget>[

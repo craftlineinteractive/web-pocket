@@ -30,11 +30,7 @@ class AppBottomSheet extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom: viewInsetsBottom),
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: AppRadii.sheetRadius,
-          border: Border(top: BorderSide(color: c.border)),
-        ),
+        decoration: appSheetDecoration(context),
         child: SafeArea(
           top: false,
           child: SingleChildScrollView(

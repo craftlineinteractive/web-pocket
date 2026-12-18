@@ -35,11 +35,7 @@ class SaveOptionsCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.x14),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border),
-      ),
+      decoration: appCardDecoration(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[

@@ -30,19 +30,18 @@ class SaveContentTypeSection extends StatelessWidget {
           button: true,
           label: AppStrings.saveContentTypeLabel,
           child: Material(
-            color: c.surface,
-            borderRadius: AppRadii.cardRadius,
+            color: c.surfaceAlt,
+            borderRadius: AppRadii.inputRadius,
             child: InkWell(
               onTap: onTap,
-              borderRadius: AppRadii.cardRadius,
+              borderRadius: AppRadii.inputRadius,
               child: Container(
                 height: AppSpacing.inputHeight,
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.x14,
                 ),
                 decoration: BoxDecoration(
-                  borderRadius: AppRadii.cardRadius,
-                  border: appBorder(c.border),
+                  borderRadius: AppRadii.inputRadius,
                 ),
                 child: Row(
                   children: <Widget>[
@@ -67,9 +66,8 @@ class SaveContentTypeSection extends StatelessWidget {
                           vertical: AppSpacing.x2,
                         ),
                         decoration: BoxDecoration(
-                          color: c.surfaceAlt,
-                          borderRadius: AppRadii.tinyRadius,
-                          border: appBorder(c.border),
+                          color: c.surface,
+                          borderRadius: AppRadii.pillRadius,
                         ),
                         child: Text(
                           AppStrings.saveContentTypeBadge,

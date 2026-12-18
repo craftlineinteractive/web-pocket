@@ -42,11 +42,11 @@ class SaveCollectionSection extends StatelessWidget {
           button: true,
           label: collectionName ?? AppStrings.saveCollectionEmptyTitle,
           child: Material(
-            color: c.surface,
-            borderRadius: AppRadii.cardRadius,
+            color: c.surfaceAlt,
+            borderRadius: AppRadii.inputRadius,
             child: InkWell(
               onTap: onPickerTap,
-              borderRadius: AppRadii.cardRadius,
+              borderRadius: AppRadii.inputRadius,
               child: Container(
                 constraints: const BoxConstraints(
                   minHeight: AppSpacing.tallFieldHeight,
@@ -56,8 +56,7 @@ class SaveCollectionSection extends StatelessWidget {
                   vertical: AppSpacing.xs,
                 ),
                 decoration: BoxDecoration(
-                  borderRadius: AppRadii.cardRadius,
-                  border: appBorder(c.border),
+                  borderRadius: AppRadii.inputRadius,
                 ),
                 child: Row(
                   children: <Widget>[

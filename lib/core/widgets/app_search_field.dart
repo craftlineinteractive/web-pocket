@@ -18,7 +18,7 @@ class AppSearchField extends StatelessWidget {
     this.onFilterTap,
     this.showFilter = true,
     this.trailing,
-    this.radius = AppRadii.md,
+    this.radius = AppRadii.pill,
     super.key,
   });
 
@@ -40,7 +40,7 @@ class AppSearchField extends StatelessWidget {
       button: true,
       label: hint,
       child: Material(
-        color: c.surface,
+        color: c.surfaceAlt,
         borderRadius: borderRadius,
         child: InkWell(
           onTap: onTap,
@@ -53,7 +53,6 @@ class AppSearchField extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               borderRadius: borderRadius,
-              border: Border.all(color: c.border),
             ),
             child: Row(
               children: <Widget>[

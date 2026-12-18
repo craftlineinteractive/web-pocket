@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 
 /// Visual-only toggle switch (MOCKUP.md 4.14), used by S06 and S09.
@@ -45,8 +46,8 @@ class AppSwitch extends StatelessWidget {
                 borderRadius: AppRadii.pillRadius,
               ),
               child: AnimatedAlign(
-                duration: const Duration(milliseconds: 120),
-                curve: Curves.easeOut,
+                duration: AppMotion.fast,
+                curve: AppMotion.easeOut,
                 alignment:
                     value ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(

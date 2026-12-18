@@ -18,10 +18,9 @@ class ContentQuickActions extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: c.surfaceAlt.withValues(alpha: 0.6),
-        borderRadius: AppRadii.cardRadius,
-        border: appBorder(c.border.withValues(alpha: 0.8)),
+      decoration: appCardDecoration(
+        context,
+        color: c.surfaceAlt,
       ),
       child: Row(
         children: <Widget>[

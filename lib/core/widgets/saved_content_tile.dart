@@ -62,9 +62,10 @@ class SavedContentTile extends StatelessWidget {
           borderRadius: AppRadii.cardRadius,
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.cardRadius,
-              border: Border.all(color: highlighted ? c.primary : c.border),
+            decoration: appCardDecoration(context).copyWith(
+              border: highlighted
+                  ? Border.all(color: c.primary, width: 1.5)
+                  : null,
             ),
             child: Row(
               children: <Widget>[

@@ -95,10 +95,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     const SizedBox(height: AppSpacing.xs),
                     Container(
                       padding: const EdgeInsets.all(AppSpacing.x14),
-                      decoration: BoxDecoration(
-                        color: c.surface,
-                        borderRadius: AppRadii.largeCardRadius,
-                        border: appBorder(c.border),
+                      decoration: appCardDecoration(
+                        context,
+                        radius: AppRadii.largeCardRadius,
                       ),
                       child: Column(
                         children: <Widget>[
@@ -178,9 +177,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                             horizontal: AppSpacing.md,
                           ),
                           textStyle: context.text.buttonLarge,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: AppRadii.largeCardRadius,
-                          ),
+                          shape: const StadiumBorder(),
                         ),
                         // TODO(logic): start the Google Play billing flow.
                         onPressed: () {},

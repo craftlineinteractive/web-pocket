@@ -56,7 +56,7 @@ class TypeBadge extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: background,
-        borderRadius: AppRadii.tinyRadius,
+        borderRadius: AppRadii.pillRadius,
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
