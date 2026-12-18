@@ -765,3 +765,48 @@ from Dark.
   default scale.
 - **Why a separate commit**: commit 8 was already committed; this is a
   regression found by the new tests, so it is logged as a `fix(...)` commit.
+### B3 Commit 9 - `test: add B3 screen tests and update build log`
+
+- **Files**: `test/widget_test.dart`, `docs/BUILD_LOG.md`.
+- **Added 6 widget tests** (suite now 20 tests; `flutter analyze` clean,
+  20/20 pass):
+  1. B3 screens build in light and dark: S06, S07, S09, S10.
+  2. S06 opens from S01 (default collection Work Resources) and from S04
+     "Add Content" (Reading List, "12 items saved"); "Save to Library" closes
+     S06.
+  3. S07 opens from S01, S02 and S03; the invented back arrow returns.
+  4. Every Go Pro chip (S01, S02, S03, S04, S05, S06, S09) opens S10; back
+     returns to the same screen.
+  5. S07 filter accordion expands, chip tap is visual only; S10 plan
+     selection changes (yearly -> monthly) without error.
+  6. B3 no-overflow matrix: 360x640, 412x915, 411x851 at text scale 1.0 and
+     1.3 for S06, S07, S09, S10.
+- **Final APK smoke (after fix commit)**: release APK 46.6MB installed on
+  Pixel 6 Pro (1440x3120 @ 560dpi = 411dp), launch, Home light + dark, then
+  Go Pro chip opened S10 in light and dark; "Restore Purchases" header row
+  fits, no overflow; emulator restored to default size/density, font scale
+  1.0, night no.
+- **Restyle-readiness audit (B3 final state, read-only grep of `lib/`)**:
+  - Raw colours outside `lib/core/theme/`: 6 lines in 4 files. 5 are
+    `Colors.transparent` (item_action_menu.dart:41, view_mode_toggle.dart:78,
+    plan_option_card.dart:52, save_type_selector.dart:101 and :112). 1 is a
+    raw shadow colour: `Color(0x28000000)` at item_action_menu.dart:80.
+  - Radii outside theme: 12 `Radius.circular(...)` lines in 12 files
+    (app_bottom_sheet 28, tag_chip 6, type_badge 4, view_mode_toggle 6,
+    saved_list_toolbar 999, save_content_type_section 4,
+    search_filter_accordion 241/244 = 4, search_result_tile 77 = 4, plus 4
+    lines that pass an `AppRadii` value or parameter through). These should
+    become `AppRadii` tokens in the next pass.
+  - `fontSize:` outside theme: 0.
+  - Numeric `EdgeInsets` literals outside theme: 52 lines in 33 files
+    (15 core widgets, 18 feature files; highest: search_filter_accordion 5,
+    subscription_screen 5, save_* widgets 8).
+  - Raw `Icons.*` / `IconData(` in features: 30 lines, all in B1/B2 files
+    (collections, home, library). B3 screens use `AppIcons` only.
+  - `lib/core/theme/app_colors.dart` holds 49 raw `Color(0x...)` values (the
+    token source, expected).
+- **`TODO(logic)` count**: 58 markers in 15 files (item_action_menu 6,
+  settings_screen 15, content_details_screen 7, save_content_screen 7,
+  subscription_screen 5, collection_details_screen 4, collections_screen 3,
+  saved_screen 3, home_screen 1, search_screen 2, create_collection_sheet 1,
+  save widget files 3, search_filter_accordion 1).
