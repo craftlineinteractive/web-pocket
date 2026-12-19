@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
@@ -6,46 +7,48 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_search_field.dart';
+import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/filter_chip_bar.dart';
 import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/saved_content_tile.dart';
 import '../../../core/widgets/screen_header.dart';
-import '../../../data/dummy/library_loader.dart';
-import '../../../data/dummy/library_snapshot.dart';
 import '../../../data/models/saved_item.dart';
+import '../providers/library_providers.dart';
 import 'widgets/saved_list_toolbar.dart';
 
 /// S02 - Saved ("Everything you've collected.").
 ///
-/// Populated state only; the mockups define no empty or loading state for this
-/// screen (MOCKUP.md section 6, S02).
-class SavedScreen extends StatefulWidget {
+/// Reads all saved items from the local database through Riverpod. Filter
+/// chips, sort and view toggle stay visual-only.
+class SavedScreen extends ConsumerStatefulWidget {
   const SavedScreen({this.tabIndex, super.key});
 
   /// Shell tab notifier passed through to pushed detail screens.
   final ValueNotifier<int>? tabIndex;
 
   @override
-  State<SavedScreen> createState() => _SavedScreenState();
+  ConsumerState<SavedScreen> createState() => _SavedScreenState();
 }
 
-class _SavedScreenState extends State<SavedScreen> {
-  late final Future<LibrarySnapshot> _future = LibraryLoader.load();
+class _SavedScreenState extends ConsumerState<SavedScreen> {
   int _selectedFilter = 0;
 
   @override
   Widget build(BuildContext context) {
+    final AsyncValue<List<SavedItem>> itemsAsync = ref.watch(allItemsProvider);
+
     return SafeArea(
       bottom: false,
-      child: FutureBuilder<LibrarySnapshot>(
-        future: _future,
-        builder: (BuildContext context, AsyncSnapshot<LibrarySnapshot> snap) {
-          final LibrarySnapshot? data = snap.data;
-          if (data == null) {
-            return const Center(child: CircularProgressIndicator());
+      child: Builder(
+        builder: (BuildContext context) {
+          if (itemsAsync.hasError) {
+            return const AppErrorView();
+          }
+          if (!itemsAsync.hasValue) {
+            return const AppLoadingView();
           }
           return _SavedBody(
-            data: data,
+            items: itemsAsync.requireValue,
             selectedFilter: _selectedFilter,
             tabIndex: widget.tabIndex,
             onFilterSelected: (int index) {
@@ -60,13 +63,13 @@ class _SavedScreenState extends State<SavedScreen> {
 
 class _SavedBody extends StatelessWidget {
   const _SavedBody({
-    required this.data,
+    required this.items,
     required this.selectedFilter,
     required this.onFilterSelected,
     this.tabIndex,
   });
 
-  final LibrarySnapshot data;
+  final List<SavedItem> items;
   final int selectedFilter;
   final ValueChanged<int> onFilterSelected;
   final ValueNotifier<int>? tabIndex;
@@ -106,7 +109,7 @@ class _SavedBody extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               SavedListToolbar(
-                itemCount: data.itemsOfType(null).length,
+                itemCount: items.length,
                 // TODO(logic): open the sort menu (Recently Saved / Oldest...).
                 onSortTap: () {},
                 // TODO(logic): switch to the grid layout (not designed yet).
@@ -115,7 +118,7 @@ class _SavedBody extends StatelessWidget {
             ]),
           ),
         ),
-        if (data.items.isEmpty)
+        if (items.isEmpty)
           SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
@@ -138,11 +141,11 @@ class _SavedBody extends StatelessWidget {
               AppSpacing.bottomNavClearance,
             ),
             sliver: SliverList.separated(
-              itemCount: data.items.length,
+              itemCount: items.length,
               separatorBuilder: (_, _) =>
                   const SizedBox(height: AppSpacing.listGap),
               itemBuilder: (BuildContext context, int index) {
-                final SavedItem item = data.items[index];
+                final SavedItem item = items[index];
                 return SavedContentTile(
                   item: item,
                   onTap: () => AppNavigator.openItem(
