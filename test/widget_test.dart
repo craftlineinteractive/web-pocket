@@ -7,6 +7,7 @@ import 'package:webpocket/app/app.dart';
 import 'package:webpocket/app/app_shell.dart';
 import 'package:webpocket/app/providers/database_provider.dart';
 import 'package:webpocket/core/theme/app_theme.dart';
+import 'package:webpocket/core/widgets/async_state_view.dart';
 import 'package:webpocket/data/database/app_database.dart';
 import 'package:webpocket/data/dummy/library_loader.dart';
 import 'package:webpocket/data/dummy/library_snapshot.dart';
@@ -618,6 +619,15 @@ void main() {
     await pumpScreen(tester, const ContentDetailsScreen(itemId: 'missing'));
 
     expect(find.text('Content not found'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('neutral error view renders the invented error message', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(tester, const Scaffold(body: AppErrorView()));
+
+    expect(find.text('Could not load your library.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
