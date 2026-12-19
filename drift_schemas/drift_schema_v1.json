@@ -30,10 +30,14 @@
             "getter_name": "name",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": null,
+            "customConstraints": "NOT NULL COLLATE NOCASE",
             "default_dart": null,
             "default_client_dart": null,
-            "dsl_features": []
+            "dsl_features": [
+              {
+                "collate": "NOCASE"
+              }
+            ]
           },
           {
             "name": "icon_key",
@@ -137,6 +141,16 @@
           {
             "name": "url",
             "getter_name": "url",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "normalized_url",
+            "getter_name": "normalizedUrl",
             "moor_type": "string",
             "nullable": true,
             "customConstraints": null,
@@ -447,6 +461,44 @@
     {
       "id": 8,
       "references": [
+        1
+      ],
+      "type": "index",
+      "data": {
+        "on": 1,
+        "name": "idx_items_normalized_url",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "normalized_url",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "references": [
+        0
+      ],
+      "type": "index",
+      "data": {
+        "on": 0,
+        "name": "idx_collections_name_unique",
+        "sql": null,
+        "unique": true,
+        "columns": [
+          {
+            "column": "name",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "references": [
         3
       ],
       "type": "index",
@@ -470,7 +522,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"collections\" (\"id\" TEXT NOT NULL, \"name\" TEXT NOT NULL, \"icon_key\" TEXT NOT NULL, \"color_hex\" TEXT NULL, \"description\" TEXT NULL, \"created_at\" INTEGER NOT NULL, \"updated_at\" INTEGER NOT NULL, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"collections\" (\"id\" TEXT NOT NULL, \"name\" TEXT NOT NULL COLLATE NOCASE, \"icon_key\" TEXT NOT NULL, \"color_hex\" TEXT NULL, \"description\" TEXT NULL, \"created_at\" INTEGER NOT NULL, \"updated_at\" INTEGER NOT NULL, PRIMARY KEY (\"id\"));"
         }
       ]
     },
@@ -479,7 +531,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"items\" (\"id\" TEXT NOT NULL, \"type\" TEXT NOT NULL, \"title\" TEXT NOT NULL, \"url\" TEXT NULL, \"source\" TEXT NULL, \"description\" TEXT NULL, \"collection_id\" TEXT NULL REFERENCES collections (id) ON DELETE SET NULL, \"is_favorite\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_favorite\" IN (0, 1)), \"created_at\" INTEGER NOT NULL, \"updated_at\" INTEGER NOT NULL, \"thumbnail_key\" TEXT NULL, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"items\" (\"id\" TEXT NOT NULL, \"type\" TEXT NOT NULL, \"title\" TEXT NOT NULL, \"url\" TEXT NULL, \"normalized_url\" TEXT NULL, \"source\" TEXT NULL, \"description\" TEXT NULL, \"collection_id\" TEXT NULL REFERENCES collections (id) ON DELETE SET NULL, \"is_favorite\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_favorite\" IN (0, 1)), \"created_at\" INTEGER NOT NULL, \"updated_at\" INTEGER NOT NULL, \"thumbnail_key\" TEXT NULL, PRIMARY KEY (\"id\"));"
         }
       ]
     },
@@ -534,6 +586,24 @@
         {
           "dialect": "sqlite",
           "sql": "CREATE INDEX idx_items_is_favorite ON items (is_favorite)"
+        }
+      ]
+    },
+    {
+      "name": "idx_items_normalized_url",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX idx_items_normalized_url ON items (normalized_url)"
+        }
+      ]
+    },
+    {
+      "name": "idx_collections_name_unique",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE UNIQUE INDEX idx_collections_name_unique ON collections (name)"
         }
       ]
     },

@@ -94,4 +94,35 @@ class ItemDao extends DatabaseAccessor<AppDatabase> with _$ItemDaoMixin {
     final TypedResult row = await query.getSingle();
     return row.read(countExp) ?? 0;
   }
+
+  // --- Writes ---
+
+  Future<ItemRow?> findById(String id) {
+    return (select(
+      items,
+    )..where(($ItemsTable t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  Future<ItemRow?> findByNormalizedUrl(String normalizedUrl) {
+    return (select(items)
+          ..where(($ItemsTable t) => t.normalizedUrl.equals(normalizedUrl))
+          ..orderBy(<OrderClauseGenerator<$ItemsTable>>[
+            ($ItemsTable t) => OrderingTerm.desc(t.createdAt),
+            ($ItemsTable t) => OrderingTerm.asc(t.id),
+          ])
+          ..limit(1))
+        .getSingleOrNull();
+  }
+
+  Future<void> insertItem(ItemsCompanion row) => into(items).insert(row);
+
+  Future<int> updateItem(String id, ItemsCompanion changes) {
+    return (update(
+      items,
+    )..where(($ItemsTable t) => t.id.equals(id))).write(changes);
+  }
+
+  Future<int> deleteItem(String id) {
+    return (delete(items)..where(($ItemsTable t) => t.id.equals(id))).go();
+  }
 }

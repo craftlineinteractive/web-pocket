@@ -9,6 +9,7 @@ import 'collections.dart';
 @TableIndex(name: 'idx_items_created_at', columns: <Symbol>{#createdAt})
 @TableIndex(name: 'idx_items_type', columns: <Symbol>{#type})
 @TableIndex(name: 'idx_items_is_favorite', columns: <Symbol>{#isFavorite})
+@TableIndex(name: 'idx_items_normalized_url', columns: <Symbol>{#normalizedUrl})
 @DataClassName('ItemRow')
 class Items extends Table {
   TextColumn get id => text()();
@@ -18,6 +19,10 @@ class Items extends Table {
   TextColumn get type => text()();
   TextColumn get title => text()();
   TextColumn get url => text().nullable()();
+
+  /// Normalized form of [url] for duplicate detection only (never unique:
+  /// duplicates are allowed after a warning). Null for items without a URL.
+  TextColumn get normalizedUrl => text().nullable()();
   TextColumn get source => text().nullable()();
   TextColumn get description => text().nullable()();
 
