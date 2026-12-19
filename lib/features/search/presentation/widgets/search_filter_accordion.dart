@@ -33,10 +33,10 @@ class SearchFilterAccordion extends StatefulWidget {
 
 class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
   static const List<String> _dateOptions = <String>[
-    AppStrings.searchDateAnyTime,
-    AppStrings.searchDateToday,
-    AppStrings.searchDateLast7Days,
-    AppStrings.searchDateLast30Days,
+    SearchStrings.searchDateAnyTime,
+    SearchStrings.searchDateToday,
+    SearchStrings.searchDateLast7Days,
+    SearchStrings.searchDateLast30Days,
   ];
 
   int _typeIndex = 0;
@@ -50,7 +50,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
         .map((FilterOption o) => o.label)
         .toList(growable: false);
     final List<String> collectionOptions = <String>[
-      AppStrings.searchAllCollections,
+      SearchStrings.searchAllCollections,
       ...widget.collectionNames,
     ];
 
@@ -74,7 +74,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                     const SizedBox(width: AppSpacing.x6),
                     Expanded(
                       child: Text(
-                        AppStrings.searchFilterReferenceTitle,
+                        SearchStrings.searchFilterReferenceTitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.chip.copyWith(
@@ -105,21 +105,21 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
             ),
             const SizedBox(height: AppSpacing.sm),
             _FilterSection(
-              label: AppStrings.searchFilterContentType,
+              label: SearchStrings.searchFilterContentType,
               options: typeOptions,
               selectedIndex: _typeIndex,
               onSelected: (int i) => setState(() => _typeIndex = i),
             ),
             const SizedBox(height: AppSpacing.sm),
             _FilterSection(
-              label: AppStrings.searchFilterDateSaved,
+              label: SearchStrings.searchFilterDateSaved,
               options: _dateOptions,
               selectedIndex: _dateIndex,
               onSelected: (int i) => setState(() => _dateIndex = i),
             ),
             const SizedBox(height: AppSpacing.sm),
             _FilterSection(
-              label: AppStrings.searchFilterCollection,
+              label: SearchStrings.searchFilterCollection,
               options: collectionOptions,
               selectedIndex: _collectionIndex,
               onSelected: (int i) => setState(() => _collectionIndex = i),
@@ -147,7 +147,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                     foregroundColor: c.textSecondary,
                   ),
                   child: Text(
-                    AppStrings.searchClearAction,
+                    SearchStrings.searchClearAction,
                     style: context.text.bodySm.copyWith(
                       color: c.textSecondary,
                       fontWeight: FontWeight.w500,
@@ -170,7 +170,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        AppStrings.searchApplyAction,
+                        SearchStrings.searchApplyAction,
                         style: context.text.bodySm.copyWith(
                           color: c.onPrimary,
                           fontWeight: FontWeight.w600,

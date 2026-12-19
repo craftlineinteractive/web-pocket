@@ -98,7 +98,7 @@ class AppBottomSheet extends StatelessWidget {
                       const SizedBox(width: AppSpacing.xs),
                       IconButton(
                         onPressed: onClose ?? () => Navigator.of(context).pop(),
-                        tooltip: AppStrings.closeTooltip,
+                        tooltip: CollectionsStrings.closeTooltip,
                         iconSize: 18,
                         style: IconButton.styleFrom(
                           backgroundColor: c.surfaceAlt,

@@ -102,7 +102,7 @@ class PlanOptionCard extends StatelessWidget {
                                 const SizedBox(width: AppSpacing.xs),
                                 Flexible(
                                   child: Text(
-                                    '${AppStrings.proBullet} $period',
+                                    '${ProStrings.proBullet} $period',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: context.text.labelSm.copyWith(
@@ -138,7 +138,7 @@ class PlanOptionCard extends StatelessWidget {
                           ),
                           const SizedBox(height: AppSpacing.x2),
                           Text(
-                            AppStrings.proGooglePlay,
+                            ProStrings.proGooglePlay,
                             maxLines: 1,
                             style: context.text.meta.copyWith(
                               color: c.textTertiary,
@@ -166,7 +166,7 @@ class PlanOptionCard extends StatelessWidget {
                   borderRadius: AppRadii.pillRadius,
                 ),
                 child: Text(
-                  AppStrings.proPopular,
+                  ProStrings.proPopular,
                   maxLines: 1,
                   style: context.text.overlineBadge.copyWith(
                     color: c.onPrimary,

@@ -44,7 +44,7 @@ class CollectionItemsToolbar extends StatelessWidget {
           children: <Widget>[
             Flexible(
               child: Text(
-                AppStrings.collectionDetailsItemsHeading,
+                CollectionDetailsStrings.collectionDetailsItemsHeading,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.text.labelLg.copyWith(color: c.textPrimary),
@@ -65,7 +65,7 @@ class CollectionItemsToolbar extends StatelessWidget {
                   borderRadius: AppRadii.pillRadius,
                 ),
                 child: Text(
-                  '$itemCount ${AppStrings.savedItemsSuffix}',
+                  '$itemCount ${SavedStrings.savedItemsSuffix}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.meta.copyWith(
@@ -78,7 +78,7 @@ class CollectionItemsToolbar extends StatelessWidget {
           ],
         );
         final Widget sortButton = ToolbarSortButton(
-          label: AppStrings.savedSortLabel,
+          label: SavedStrings.savedSortLabel,
           compact: compactSort,
           onTap: onSortTap,
         );

@@ -29,8 +29,8 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
     final double maxBodyHeight = MediaQuery.sizeOf(context).height * 0.65;
 
     return AppBottomSheet(
-      title: AppStrings.createCollectionTitle,
-      subtitle: AppStrings.createCollectionSubtitle,
+      title: CollectionsStrings.createCollectionTitle,
+      subtitle: CollectionsStrings.createCollectionSubtitle,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxBodyHeight),
         child: Column(
@@ -40,12 +40,12 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
             Row(
               children: <Widget>[
                 Text(
-                  AppStrings.createCollectionNameLabel,
+                  CollectionsStrings.createCollectionNameLabel,
                   style: context.text.fieldLabel.copyWith(color: c.textPrimary),
                 ),
                 const SizedBox(width: AppSpacing.xxs),
                 Text(
-                  AppStrings.createCollectionNameRequired,
+                  CollectionsStrings.createCollectionNameRequired,
                   style: context.text.fieldLabel.copyWith(
                     color: c.primary,
                     fontWeight: FontWeight.w700,
@@ -73,7 +73,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                       textInputAction: TextInputAction.next,
                       decoration: _fieldDecoration(
                         context,
-                        AppStrings.createCollectionNameHint,
+                        CollectionsStrings.createCollectionNameHint,
                       ),
                     ),
                   ),
@@ -85,7 +85,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
               children: <Widget>[
                 Expanded(
                   child: Text(
-                    AppStrings.createCollectionDescLabel,
+                    CollectionsStrings.createCollectionDescLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.fieldLabel.copyWith(
@@ -96,7 +96,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 const SizedBox(width: AppSpacing.xs),
                 Flexible(
                   child: Text(
-                    AppStrings.createCollectionOptional,
+                    CollectionsStrings.createCollectionOptional,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
@@ -123,13 +123,13 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 cursorColor: c.primary,
                 decoration: _fieldDecoration(
                   context,
-                  AppStrings.createCollectionDescHint,
+                  CollectionsStrings.createCollectionDescHint,
                 ),
               ),
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              AppStrings.createCollectionIconLabel,
+              CollectionsStrings.createCollectionIconLabel,
               style: context.text.fieldLabel.copyWith(color: c.textPrimary),
             ),
             const SizedBox(height: AppSpacing.xs),
@@ -161,7 +161,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                     ),
                   ),
                   child: Text(
-                    AppStrings.createCollectionCancel,
+                    CollectionsStrings.createCollectionCancel,
                     style: context.text.button.copyWith(
                       color: c.textSecondary,
                       fontWeight: FontWeight.w600,
@@ -171,7 +171,7 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: PrimaryButton(
-                    label: AppStrings.createCollectionSubmit,
+                    label: CollectionsStrings.createCollectionSubmit,
                     icon: AppIcons.add,
                     iconSize: 18,
                     // TODO(logic): validate and save the new collection.

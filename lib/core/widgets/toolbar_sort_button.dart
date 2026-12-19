@@ -31,10 +31,10 @@ class ToolbarSortButton extends StatelessWidget {
     if (compact) {
       return Semantics(
         button: true,
-        label: '${AppStrings.sortTooltip}: $label',
+        label: '${SavedStrings.sortTooltip}: $label',
         child: IconButton(
           onPressed: onTap,
-          tooltip: AppStrings.sortTooltip,
+          tooltip: SavedStrings.sortTooltip,
           iconSize: 22,
           icon: Icon(AppIcons.sort, color: c.textSecondary),
         ),

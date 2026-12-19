@@ -51,7 +51,7 @@ class SavedContentTile extends StatelessWidget {
     final AppColors c = context.colors;
     final String metaText =
         subtitle ??
-        '${AppStrings.savedPrefix} ${formatTimeLabel(item.createdAt)}';
+        '${SharedStrings.savedPrefix} ${formatTimeLabel(item.createdAt)}';
 
     return Semantics(
       button: true,
@@ -96,7 +96,7 @@ class SavedContentTile extends StatelessWidget {
                         onMorePressed?.call(buttonContext);
                         onMoreTap?.call();
                       },
-                      tooltip: AppStrings.itemActionsTooltip,
+                      tooltip: SharedStrings.itemActionsTooltip,
                       iconSize: 18,
                       style: highlighted
                           ? IconButton.styleFrom(backgroundColor: c.surfaceAlt)

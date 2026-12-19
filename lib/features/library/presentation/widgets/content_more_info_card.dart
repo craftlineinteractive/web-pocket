@@ -40,7 +40,7 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
           Semantics(
             button: true,
             expanded: _expanded,
-            label: AppStrings.contentDetailsMoreInfo,
+            label: ContentDetailsStrings.contentDetailsMoreInfo,
             child: InkWell(
               onTap: () => setState(() => _expanded = !_expanded),
               child: Padding(
@@ -51,7 +51,7 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                     const SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(
-                        AppStrings.contentDetailsMoreInfo,
+                        ContentDetailsStrings.contentDetailsMoreInfo,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.labelSm.copyWith(
@@ -93,26 +93,29 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   _InfoRow(
-                    label: AppStrings.contentDetailsOriginalUrl,
-                    value: item.url ?? AppStrings.contentDetailsNoUrl,
+                    label: ContentDetailsStrings.contentDetailsOriginalUrl,
+                    value:
+                        item.url ?? ContentDetailsStrings.contentDetailsNoUrl,
                   ),
                   _InfoRow(
-                    label: AppStrings.contentDetailsContentType,
+                    label: ContentDetailsStrings.contentDetailsContentType,
                     value:
                         '${TypeBadge.labelFor(item.type)} '
-                        '${AppStrings.contentDetailsAutoDetectedSuffix}',
+                        '${ContentDetailsStrings.contentDetailsAutoDetectedSuffix}',
                   ),
                   _InfoRow(
-                    label: AppStrings.contentDetailsDateAdded,
+                    label: ContentDetailsStrings.contentDetailsDateAdded,
                     value: formatDateTimeLabel(item.createdAt),
                   ),
                   _InfoRow(
-                    label: AppStrings.contentDetailsLastUpdated,
+                    label: ContentDetailsStrings.contentDetailsLastUpdated,
                     value: formatTimeLabel(item.updatedAt),
                   ),
                   _InfoRow(
-                    label: AppStrings.contentDetailsSource,
-                    value: item.source ?? AppStrings.contentDetailsValueDash,
+                    label: ContentDetailsStrings.contentDetailsSource,
+                    value:
+                        item.source ??
+                        CollectionDetailsStrings.contentDetailsValueDash,
                   ),
                 ],
               ),

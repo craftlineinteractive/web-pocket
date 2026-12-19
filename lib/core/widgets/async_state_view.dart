@@ -27,7 +27,7 @@ class AppErrorView extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Text(
-          AppStrings.loadError,
+          SharedStrings.loadError,
           textAlign: TextAlign.center,
           style: context.text.bodyMd.copyWith(color: c.textSecondary),
         ),

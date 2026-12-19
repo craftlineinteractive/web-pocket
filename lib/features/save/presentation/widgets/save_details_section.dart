@@ -25,30 +25,30 @@ class SaveDetailsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Text(
-          AppStrings.saveAdditionalDetails,
+          SaveStrings.saveAdditionalDetails,
           style: context.text.fieldLabel.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          AppStrings.saveTitleLabel.toUpperCase(),
+          SaveStrings.saveTitleLabel.toUpperCase(),
           style: context.text.uppercaseLabel.copyWith(color: c.textTertiary),
         ),
         const SizedBox(height: AppSpacing.x6),
         AppTextField(
           controller: titleController,
-          hint: AppStrings.saveTitleHint,
+          hint: SaveStrings.saveTitleHint,
           height: AppSpacing.inputHeight,
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          AppStrings.saveDescriptionLabel.toUpperCase(),
+          SaveStrings.saveDescriptionLabel.toUpperCase(),
           style: context.text.uppercaseLabel.copyWith(color: c.textTertiary),
         ),
         const SizedBox(height: AppSpacing.x6),
         AppTextField(
           controller: descriptionController,
-          hint: AppStrings.saveDescriptionHint,
+          hint: SaveStrings.saveDescriptionHint,
           multiline: true,
         ),
       ],

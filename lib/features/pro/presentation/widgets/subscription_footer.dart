@@ -18,16 +18,16 @@ class SubscriptionLegalFooter extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: <Widget>[
         _LegalLink(
-          label: AppStrings.proTerms,
+          label: ProStrings.proTerms,
           // TODO(logic): open the Terms of Service page.
           onTap: () {},
         ),
         Text(
-          AppStrings.proBullet,
+          ProStrings.proBullet,
           style: context.text.bodySm.copyWith(color: c.textTertiary),
         ),
         _LegalLink(
-          label: AppStrings.proPrivacy,
+          label: ProStrings.proPrivacy,
           // TODO(logic): open the Privacy Policy page.
           onTap: () {},
         ),

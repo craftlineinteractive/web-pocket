@@ -37,7 +37,7 @@ class SavedListToolbar extends StatelessWidget {
             children: <Widget>[
               Flexible(
                 child: Text(
-                  AppStrings.savedAllSaved,
+                  SavedStrings.savedAllSaved,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.sectionTitle.copyWith(
@@ -61,7 +61,7 @@ class SavedListToolbar extends StatelessWidget {
                       vertical: AppSpacing.x2,
                     ),
                     child: Text(
-                      '$itemCount ${AppStrings.savedItemsSuffix}',
+                      '$itemCount ${SavedStrings.savedItemsSuffix}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.meta.copyWith(
@@ -91,7 +91,7 @@ class SavedListToolbar extends StatelessWidget {
               children: <Widget>[
                 Flexible(
                   child: Text(
-                    AppStrings.savedSortLabel,
+                    SavedStrings.savedSortLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.textButton.copyWith(
@@ -107,7 +107,7 @@ class SavedListToolbar extends StatelessWidget {
         ),
         IconButton(
           onPressed: onViewModeTap,
-          tooltip: AppStrings.collectionsListViewTooltip,
+          tooltip: CollectionsStrings.collectionsListViewTooltip,
           iconSize: 20,
           icon: Icon(AppIcons.viewList, color: c.primary),
         ),

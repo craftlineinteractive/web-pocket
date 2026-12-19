@@ -98,7 +98,7 @@ class ItemActionMenu extends StatelessWidget {
                   AppSpacing.xs,
                 ),
                 child: Text(
-                  AppStrings.itemOptionsHeader,
+                  ItemActionStrings.itemOptionsHeader,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.overlineBadge.copyWith(
@@ -113,7 +113,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               _MenuRow(
                 icon: AppIcons.openInNew,
-                label: AppStrings.itemActionOpen,
+                label: ItemActionStrings.itemActionOpen,
                 onTap: () {
                   Navigator.of(context).pop();
                   // TODO(logic): open item content / external URL.
@@ -121,7 +121,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               _MenuRow(
                 icon: AppIcons.edit,
-                label: AppStrings.itemActionEdit,
+                label: ItemActionStrings.itemActionEdit,
                 onTap: () {
                   Navigator.of(context).pop();
                   // TODO(logic): open item edit flow.
@@ -130,7 +130,7 @@ class ItemActionMenu extends StatelessWidget {
               if (showRemoveFromCollection)
                 _MenuRow(
                   icon: AppIcons.folderDelete,
-                  label: AppStrings.itemActionRemoveFromCollection,
+                  label: ItemActionStrings.itemActionRemoveFromCollection,
                   onTap: () {
                     Navigator.of(context).pop();
                     // TODO(logic): remove item from current collection.
@@ -138,7 +138,7 @@ class ItemActionMenu extends StatelessWidget {
                 ),
               _MenuRow(
                 icon: AppIcons.starOutline,
-                label: AppStrings.itemActionAddFavorite,
+                label: ItemActionStrings.itemActionAddFavorite,
                 onTap: () {
                   Navigator.of(context).pop();
                   // TODO(logic): toggle favorite flag on item.
@@ -146,7 +146,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               _MenuRow(
                 icon: AppIcons.share,
-                label: AppStrings.itemActionShare,
+                label: ItemActionStrings.itemActionShare,
                 onTap: () {
                   Navigator.of(context).pop();
                   // TODO(logic): open system share sheet for item.
@@ -159,7 +159,7 @@ class ItemActionMenu extends StatelessWidget {
               ),
               _MenuRow(
                 icon: AppIcons.deleteOutline,
-                label: AppStrings.itemActionDelete,
+                label: ItemActionStrings.itemActionDelete,
                 destructive: true,
                 onTap: () {
                   Navigator.of(context).pop();

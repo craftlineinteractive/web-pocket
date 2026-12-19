@@ -59,7 +59,7 @@ class AppBackHeader extends StatelessWidget {
               if (showBack) ...<Widget>[
                 IconButton(
                   onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-                  tooltip: AppStrings.backTooltip,
+                  tooltip: CollectionDetailsStrings.backTooltip,
                   iconSize: 22,
                   icon: Icon(AppIcons.arrowBack, color: c.textPrimary),
                 ),

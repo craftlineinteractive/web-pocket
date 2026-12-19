@@ -19,8 +19,10 @@ class ContentPreviewCard extends StatelessWidget {
 
   String _displayUrl(String url) {
     String out = url;
-    if (out.startsWith(AppStrings.contentDetailsUrlScheme)) {
-      out = out.substring(AppStrings.contentDetailsUrlScheme.length);
+    if (out.startsWith(CollectionDetailsStrings.contentDetailsUrlScheme)) {
+      out = out.substring(
+        CollectionDetailsStrings.contentDetailsUrlScheme.length,
+      );
     }
     if (out.endsWith('/')) {
       out = out.substring(0, out.length - 1);
@@ -108,7 +110,8 @@ class ContentPreviewCard extends StatelessWidget {
                   children: <Widget>[
                     Expanded(
                       child: Text(
-                        item.source ?? AppStrings.contentDetailsValueDash,
+                        item.source ??
+                            CollectionDetailsStrings.contentDetailsValueDash,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.meta.copyWith(
@@ -127,7 +130,7 @@ class ContentPreviewCard extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.xxs),
                     Text(
-                      '${AppStrings.contentDetailsSavedPrefix} '
+                      '${CollectionDetailsStrings.contentDetailsSavedPrefix} '
                       '${formatTimeLabel(item.createdAt)}',
                       maxLines: 1,
                       style: context.text.meta.copyWith(color: c.textSecondary),

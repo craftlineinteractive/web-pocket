@@ -38,8 +38,8 @@ class CollectionGridCard extends StatelessWidget {
         collection.iconKey == 'palette' ||
         collection.iconKey == 'smart_display';
     final String countText = itemCount == 1
-        ? '$itemCount ${AppStrings.collectionsItemSingular}'
-        : '$itemCount ${AppStrings.savedItemsSuffix}';
+        ? '$itemCount ${CollectionsStrings.collectionsItemSingular}'
+        : '$itemCount ${SavedStrings.savedItemsSuffix}';
 
     return Semantics(
       button: true,
@@ -80,7 +80,7 @@ class CollectionGridCard extends StatelessWidget {
                     ),
                     IconButton(
                       onPressed: onMoreTap,
-                      tooltip: AppStrings.collectionsMoreOptionsTooltip,
+                      tooltip: CollectionsStrings.collectionsMoreOptionsTooltip,
                       iconSize: 18,
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(

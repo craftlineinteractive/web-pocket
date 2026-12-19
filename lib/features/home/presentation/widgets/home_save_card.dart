@@ -26,13 +26,13 @@ class HomeSaveCard extends StatelessWidget {
       child: Column(
         children: <Widget>[
           PrimaryButton(
-            label: AppStrings.homeSaveButton,
+            label: HomeStrings.homeSaveButton,
             icon: AppIcons.addCircle,
             onPressed: onSaveTap,
           ),
           const SizedBox(height: AppSpacing.x10),
           Text(
-            AppStrings.homeSaveHelper,
+            HomeStrings.homeSaveHelper,
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

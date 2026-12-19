@@ -34,13 +34,13 @@ class SaveCollectionSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          AppStrings.saveToCollection,
+          SaveStrings.saveToCollection,
           style: context.text.fieldLabel.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: AppSpacing.xs),
         Semantics(
           button: true,
-          label: collectionName ?? AppStrings.saveCollectionEmptyTitle,
+          label: collectionName ?? SaveStrings.saveCollectionEmptyTitle,
           child: Material(
             color: c.surfaceAlt,
             borderRadius: AppRadii.inputRadius,
@@ -76,7 +76,7 @@ class SaveCollectionSection extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             collectionName ??
-                                AppStrings.saveCollectionEmptyTitle,
+                                SaveStrings.saveCollectionEmptyTitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.labelMediumStrong.copyWith(
@@ -86,9 +86,9 @@ class SaveCollectionSection extends StatelessWidget {
                           const SizedBox(height: AppSpacing.x2),
                           Text(
                             collectionName == null
-                                ? AppStrings.saveCollectionEmptySubtitle
+                                ? SaveStrings.saveCollectionEmptySubtitle
                                 : '$itemCount '
-                                      '${AppStrings.saveItemsSavedSuffix}',
+                                      '${SaveStrings.saveItemsSavedSuffix}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.meta.copyWith(
@@ -116,7 +116,7 @@ class SaveCollectionSection extends StatelessWidget {
           ),
           icon: const Icon(AppIcons.add, size: 15),
           label: Text(
-            AppStrings.saveCreateCollection,
+            SaveStrings.saveCreateCollection,
             style: context.text.bodySm.copyWith(
               color: c.primary,
               fontWeight: FontWeight.w600,

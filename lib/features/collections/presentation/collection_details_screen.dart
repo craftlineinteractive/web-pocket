@@ -84,9 +84,9 @@ class _CollectionDetailsScreenState
           AppBackHeader(
             title: collection.name,
             subtitle: items.length == 1
-                ? '1 ${AppStrings.collectionDetailsSavedItemSingular}'
+                ? '1 ${CollectionDetailsStrings.collectionDetailsSavedItemSingular}'
                 : '${items.length} '
-                      '${AppStrings.collectionDetailsSavedItemsSuffix}',
+                      '${CollectionDetailsStrings.collectionDetailsSavedItemsSuffix}',
             onProTap: () => AppNavigator.openSubscription(context),
           ),
           Expanded(
@@ -168,7 +168,7 @@ class _CollectionDetailsBody extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               AppSearchField(
-                hint: AppStrings.collectionDetailsSearchHint,
+                hint: CollectionDetailsStrings.collectionDetailsSearchHint,
                 onTap: () => AppNavigator.openSearch(
                   context,
                   scopeCollectionId: collection.id,
@@ -205,9 +205,10 @@ class _CollectionDetailsBody extends StatelessWidget {
             sliver: SliverToBoxAdapter(
               child: EmptyState(
                 icon: AppIcons.folderOff,
-                title: AppStrings.collectionDetailsEmptyTitle,
-                message: AppStrings.collectionDetailsEmptyBody,
-                actionLabel: AppStrings.collectionDetailsAddContent,
+                title: CollectionDetailsStrings.collectionDetailsEmptyTitle,
+                message: CollectionDetailsStrings.collectionDetailsEmptyBody,
+                actionLabel:
+                    CollectionDetailsStrings.collectionDetailsAddContent,
                 onActionTap: () => AppNavigator.openSaveContent(
                   context,
                   preselectedCollectionId: collection.id,
@@ -231,9 +232,9 @@ class _CollectionDetailsBody extends StatelessWidget {
               itemBuilder: (BuildContext context, int index) {
                 final SavedItem item = items[index];
                 final String meta = item.source != null
-                    ? '${item.source}${AppStrings.metaSeparator}'
+                    ? '${item.source}${CollectionDetailsStrings.metaSeparator}'
                           '${formatTimeLabel(item.createdAt)}'
-                    : '${AppStrings.savedPrefix} '
+                    : '${SharedStrings.savedPrefix} '
                           '${formatTimeLabel(item.createdAt)}';
                 return SavedContentTile(
                   item: item,
@@ -268,13 +269,16 @@ class _NotFound extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: <Widget>[
-          AppBackHeader(title: AppStrings.navCollections, onProTap: onProTap),
+          AppBackHeader(
+            title: SharedStrings.navCollections,
+            onProTap: onProTap,
+          ),
           Expanded(
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Text(
-                  AppStrings.collectionDetailsNotFound,
+                  CollectionDetailsStrings.collectionDetailsNotFound,
                   textAlign: TextAlign.center,
                   style: context.text.bodyMd.copyWith(
                     color: context.colors.textSecondary,

@@ -59,8 +59,8 @@ class _ContentDetailsScreenState extends ConsumerState<ContentDetailsScreen> {
       body: Column(
         children: <Widget>[
           AppBackHeader(
-            title: AppStrings.contentDetailsTitle,
-            subtitle: AppStrings.contentDetailsSubtitle,
+            title: ContentDetailsStrings.contentDetailsTitle,
+            subtitle: ContentDetailsStrings.contentDetailsSubtitle,
             largeTitle: false,
             onProTap: () => AppNavigator.openSubscription(context),
           ),
@@ -119,7 +119,7 @@ class _ActionsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget openButton = PrimaryButton(
-      label: AppStrings.contentDetailsOpenOriginal,
+      label: ContentDetailsStrings.contentDetailsOpenOriginal,
       icon: AppIcons.openInNew,
       height: AppSpacing.compactButtonHeight,
       iconSize: 18,
@@ -127,7 +127,7 @@ class _ActionsRow extends StatelessWidget {
       onPressed: () {},
     );
     final Widget shareButton = SecondaryButton(
-      label: AppStrings.contentDetailsShare,
+      label: ContentDetailsStrings.contentDetailsShare,
       icon: AppIcons.share,
       height: AppSpacing.compactButtonHeight,
       // TODO(logic): open the system share sheet for this item.
@@ -135,7 +135,7 @@ class _ActionsRow extends StatelessWidget {
     );
     final Widget favoriteButton = IconActionButton(
       icon: item.isFavorite ? AppIcons.star : AppIcons.starOutline,
-      tooltip: AppStrings.contentDetailsFavoriteTooltip,
+      tooltip: ContentDetailsStrings.contentDetailsFavoriteTooltip,
       active: item.isFavorite,
       // TODO(logic): toggle the favorite flag on this item.
       onPressed: () {},
@@ -144,7 +144,7 @@ class _ActionsRow extends StatelessWidget {
       builder: (BuildContext anchorContext) {
         return IconActionButton(
           icon: AppIcons.moreVert,
-          tooltip: AppStrings.itemActionsTooltip,
+          tooltip: SharedStrings.itemActionsTooltip,
           onPressed: () => ItemActionMenu.show(
             anchorContext,
             showRemoveFromCollection: item.collectionId != null,
@@ -203,7 +203,7 @@ class _NotFound extends StatelessWidget {
       body: Column(
         children: <Widget>[
           AppBackHeader(
-            title: AppStrings.contentDetailsTitle,
+            title: ContentDetailsStrings.contentDetailsTitle,
             largeTitle: false,
             onProTap: onProTap,
           ),
@@ -212,7 +212,7 @@ class _NotFound extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Text(
-                  AppStrings.contentDetailsNotFound,
+                  ContentDetailsStrings.contentDetailsNotFound,
                   textAlign: TextAlign.center,
                   style: context.text.bodyMd.copyWith(
                     color: context.colors.textSecondary,

@@ -54,7 +54,7 @@ class CollectionsSectionControls extends StatelessWidget {
               children: <Widget>[
                 Flexible(
                   child: Text(
-                    AppStrings.collectionsMyCollections,
+                    CollectionsStrings.collectionsMyCollections,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.sectionTitle.copyWith(
@@ -91,7 +91,7 @@ class CollectionsSectionControls extends StatelessWidget {
               ],
             );
             final Widget sortButton = ToolbarSortButton(
-              label: AppStrings.collectionsSortLabel,
+              label: CollectionsStrings.collectionsSortLabel,
               compact: compactSort,
               onTap: onSortTap,
             );
@@ -127,7 +127,7 @@ class CollectionsSectionControls extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         PrimaryButton(
-          label: AppStrings.collectionsCreateButton,
+          label: CollectionsStrings.collectionsCreateButton,
           icon: AppIcons.add,
           height: AppSpacing.compactButtonHeight,
           onPressed: onCreateTap,

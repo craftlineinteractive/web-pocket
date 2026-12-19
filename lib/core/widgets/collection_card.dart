@@ -35,7 +35,8 @@ class CollectionCard extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: '${collection.name}, $itemCount ${AppStrings.itemsCountSemantics}',
+      label:
+          '${collection.name}, $itemCount ${SharedStrings.itemsCountSemantics}',
       child: Material(
         color: c.surface,
         borderRadius: AppRadii.largeCardRadius,
@@ -84,7 +85,7 @@ class CollectionCard extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.x2),
                       Text(
-                        '$itemCount ${AppStrings.savedItemsSuffix}',
+                        '$itemCount ${SavedStrings.savedItemsSuffix}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.meta.copyWith(

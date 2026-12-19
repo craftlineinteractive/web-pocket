@@ -22,13 +22,13 @@ class SaveContentTypeSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          AppStrings.saveContentTypeLabel,
+          SaveStrings.saveContentTypeLabel,
           style: context.text.fieldLabel.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: AppSpacing.xs),
         Semantics(
           button: true,
-          label: AppStrings.saveContentTypeLabel,
+          label: SaveStrings.saveContentTypeLabel,
           child: Material(
             color: c.surfaceAlt,
             borderRadius: AppRadii.inputRadius,
@@ -45,7 +45,7 @@ class SaveContentTypeSection extends StatelessWidget {
                     const SizedBox(width: AppSpacing.xs),
                     Flexible(
                       child: Text(
-                        AppStrings.saveContentTypeAutomatic,
+                        SaveStrings.saveContentTypeAutomatic,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.bodyMd.copyWith(
@@ -66,7 +66,7 @@ class SaveContentTypeSection extends StatelessWidget {
                           borderRadius: AppRadii.pillRadius,
                         ),
                         child: Text(
-                          AppStrings.saveContentTypeBadge,
+                          SaveStrings.saveContentTypeBadge,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.text.meta.copyWith(
@@ -87,7 +87,7 @@ class SaveContentTypeSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
           child: Text(
-            AppStrings.saveContentTypeHelper,
+            SaveStrings.saveContentTypeHelper,
             style: context.text.bodySm.copyWith(color: c.textTertiary),
           ),
         ),

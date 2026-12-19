@@ -99,13 +99,13 @@ class _CollectionsBody extends StatelessWidget {
           sliver: SliverList(
             delegate: SliverChildListDelegate(<Widget>[
               ScreenHeader(
-                title: AppStrings.collectionsTitle,
-                subtitle: AppStrings.collectionsSubtitle,
+                title: CollectionsStrings.collectionsTitle,
+                subtitle: CollectionsStrings.collectionsSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
               const SizedBox(height: AppSpacing.x14),
               AppSearchField(
-                hint: AppStrings.collectionsSearchHint,
+                hint: CollectionsStrings.collectionsSearchHint,
                 radius: AppRadii.lg,
                 onTap: () =>
                     AppNavigator.openSearch(context, tabIndex: tabIndex),
@@ -142,9 +142,9 @@ class _CollectionsBody extends StatelessWidget {
             sliver: SliverToBoxAdapter(
               child: EmptyState(
                 icon: AppIcons.folder,
-                title: AppStrings.collectionsEmptyTitle,
-                message: AppStrings.collectionsEmptyBody,
-                actionLabel: AppStrings.collectionsCreateButton,
+                title: CollectionsStrings.collectionsEmptyTitle,
+                message: CollectionsStrings.collectionsEmptyBody,
+                actionLabel: CollectionsStrings.collectionsCreateButton,
                 onActionTap: () =>
                     AppNavigator.showCreateCollectionSheet(context),
               ),

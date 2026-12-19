@@ -46,7 +46,7 @@ String formatTimeLabel(DateTime time, {DateTime? now}) {
   final Duration diff = reference.difference(instant);
 
   if (diff.isNegative || diff.inMinutes < 1) {
-    return AppStrings.timeJustNow;
+    return SharedStrings.timeJustNow;
   }
   if (diff.inMinutes < 60) {
     return _plural(diff.inMinutes, 'minute');
@@ -55,13 +55,13 @@ String formatTimeLabel(DateTime time, {DateTime? now}) {
     return _plural(diff.inHours, 'hour');
   }
   if (diff.inHours < 48) {
-    return AppStrings.timeYesterday;
+    return SharedStrings.timeYesterday;
   }
   if (diff.inDays < 7) {
     return _plural(diff.inDays, 'day');
   }
   if (diff.inDays < 14) {
-    return AppStrings.timeOneWeekAgo;
+    return SharedStrings.timeOneWeekAgo;
   }
   if (diff.inDays < 28) {
     return _plural(diff.inDays ~/ 7, 'week');
@@ -86,5 +86,5 @@ String formatDateTimeLabel(DateTime time) {
   final String hour = local.hour.toString().padLeft(2, '0');
   final String minute = local.minute.toString().padLeft(2, '0');
   return '${_monthShort[local.month - 1]} ${local.day}, ${local.year}'
-      '${AppStrings.dateTimeSeparator}$hour:$minute';
+      '${CollectionDetailsStrings.dateTimeSeparator}$hour:$minute';
 }

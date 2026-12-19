@@ -35,18 +35,18 @@ class SaveLinkCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Text(
-            AppStrings.saveAddLinkTitle,
+            SaveStrings.saveAddLinkTitle,
             style: context.text.cardHeading.copyWith(color: c.textPrimary),
           ),
           const SizedBox(height: AppSpacing.xxs),
           Text(
-            AppStrings.saveAddLinkHelper,
+            SaveStrings.saveAddLinkHelper,
             style: context.text.bodyCompact.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: AppSpacing.sm),
           AppTextField(
             controller: urlController,
-            hint: AppStrings.saveUrlHint,
+            hint: SaveStrings.saveUrlHint,
             prefixIcon: AppIcons.link,
             height: AppSpacing.urlFieldHeight,
             backgroundColor: c.surfaceAlt,
@@ -80,7 +80,7 @@ class SaveLinkCard extends StatelessWidget {
                           const SizedBox(width: AppSpacing.x6),
                           Flexible(
                             child: Text(
-                              AppStrings.savePasteClipboard,
+                              SaveStrings.savePasteClipboard,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: context.text.bodySm.copyWith(
@@ -96,7 +96,7 @@ class SaveLinkCard extends StatelessWidget {
                 ),
               );
               final Widget helper = Text(
-                AppStrings.savePasteHelper,
+                SaveStrings.savePasteHelper,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: stack ? TextAlign.start : TextAlign.end,
@@ -134,7 +134,7 @@ class _PasteButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: AppStrings.savePaste,
+      label: SaveStrings.savePaste,
       child: Material(
         color: c.surface,
         borderRadius: AppRadii.chipRadius,
@@ -156,7 +156,7 @@ class _PasteButton extends StatelessWidget {
                 Icon(AppIcons.contentPaste, size: 13, color: c.primary),
                 const SizedBox(width: AppSpacing.xxs),
                 Text(
-                  AppStrings.savePaste,
+                  SaveStrings.savePaste,
                   maxLines: 1,
                   style: context.text.badge.copyWith(color: c.primary),
                 ),

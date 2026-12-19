@@ -100,13 +100,13 @@ class _HomeBody extends StatelessWidget {
           sliver: SliverList(
             delegate: SliverChildListDelegate(<Widget>[
               ScreenHeader(
-                title: AppStrings.homeTitle,
-                subtitle: AppStrings.homeSubtitle,
+                title: HomeStrings.homeTitle,
+                subtitle: HomeStrings.homeSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
               const SizedBox(height: AppSpacing.x14),
               AppSearchField(
-                hint: AppStrings.homeSearchHint,
+                hint: HomeStrings.homeSearchHint,
                 onTap: () =>
                     AppNavigator.openSearch(context, tabIndex: tabIndex),
                 // TODO(logic): open the search filters sheet.
@@ -124,8 +124,8 @@ class _HomeBody extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sectionGap),
               SectionHeader(
-                title: AppStrings.homeRecentlySaved,
-                actionLabel: AppStrings.seeAll,
+                title: HomeStrings.homeRecentlySaved,
+                actionLabel: HomeStrings.seeAll,
                 onActionTap: () => AppNavigator.switchTab(
                   context,
                   tabIndex,
@@ -141,8 +141,8 @@ class _HomeBody extends StatelessWidget {
             sliver: SliverToBoxAdapter(
               child: EmptyState(
                 icon: AppIcons.bookmarkBorder,
-                title: AppStrings.homeEmptyRecentTitle,
-                message: AppStrings.homeEmptyRecentBody,
+                title: HomeStrings.homeEmptyRecentTitle,
+                message: HomeStrings.homeEmptyRecentBody,
               ),
             ),
           )
@@ -185,8 +185,8 @@ class _HomeBody extends StatelessWidget {
           sliver: SliverList(
             delegate: SliverChildListDelegate(<Widget>[
               SectionHeader(
-                title: AppStrings.homeMyCollections,
-                actionLabel: AppStrings.seeAll,
+                title: HomeStrings.homeMyCollections,
+                actionLabel: HomeStrings.seeAll,
                 onActionTap: () => AppNavigator.switchTab(
                   context,
                   tabIndex,
@@ -207,8 +207,8 @@ class _HomeBody extends StatelessWidget {
               ? const SliverToBoxAdapter(
                   child: EmptyState(
                     icon: AppIcons.folder,
-                    title: AppStrings.homeEmptyCollectionsTitle,
-                    message: AppStrings.homeEmptyCollectionsBody,
+                    title: HomeStrings.homeEmptyCollectionsTitle,
+                    message: HomeStrings.homeEmptyCollectionsBody,
                   ),
                 )
               : SliverLayoutBuilder(

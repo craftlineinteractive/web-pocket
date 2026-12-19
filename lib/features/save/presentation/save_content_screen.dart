@@ -50,13 +50,13 @@ class _SaveContentScreenState extends State<SaveContentScreen> {
 
   late final Future<LibrarySnapshot> _future = LibraryLoader.load();
   late final TextEditingController _urlController = TextEditingController(
-    text: AppStrings.saveUrlInitial,
+    text: SaveStrings.saveUrlInitial,
   );
   late final TextEditingController _titleController = TextEditingController(
-    text: AppStrings.saveTitleInitial,
+    text: SaveStrings.saveTitleInitial,
   );
   late final TextEditingController _descriptionController =
-      TextEditingController(text: AppStrings.saveDescriptionInitial);
+      TextEditingController(text: SaveStrings.saveDescriptionInitial);
 
   int _selectedType = 0;
   bool _favorite = true;
@@ -94,8 +94,8 @@ class _SaveContentScreenState extends State<SaveContentScreen> {
           body: Column(
             children: <Widget>[
               AppBackHeader(
-                title: AppStrings.saveTitle,
-                subtitle: AppStrings.saveSubtitle,
+                title: SaveStrings.saveTitle,
+                subtitle: SaveStrings.saveSubtitle,
                 backgroundColor: context.colors.background,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
@@ -159,7 +159,7 @@ class _SaveContentScreenState extends State<SaveContentScreen> {
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       PrimaryButton(
-                        label: AppStrings.saveToLibrary,
+                        label: SaveStrings.saveToLibrary,
                         icon: AppIcons.bookmark,
                         height: AppSpacing.tallFieldHeight,
                         // TODO(logic): validate and save the new content.
