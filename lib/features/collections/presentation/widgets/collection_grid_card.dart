@@ -5,20 +5,21 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../data/models/collection.dart';
-import '../../../../data/models/saved_item.dart';
 import '../../../../core/utils/time_label.dart';
+import '../../../../data/models/collection.dart';
+import '../../../../data/models/item_type.dart';
 
 /// Grid collection card for S03 (MOCKUP.md 4.7, S03 variant).
 ///
-/// Displays a 96px cover preview derived from up to 2 preview items (or the
-/// collection icon when empty), bottom-right derived count pill, title with
-/// `more_vert`, 1-line description, divider, and `schedule` relative time.
+/// Displays a 96px cover preview derived from up to 2 preview item types (or
+/// the collection icon when empty), bottom-right derived count pill, title
+/// with `more_vert`, 1-line description, divider, and `schedule` relative
+/// time.
 class CollectionGridCard extends StatelessWidget {
   const CollectionGridCard({
     required this.collection,
     required this.itemCount,
-    required this.previewItems,
+    required this.previewTypes,
     this.onTap,
     this.onMoreTap,
     super.key,
@@ -26,7 +27,7 @@ class CollectionGridCard extends StatelessWidget {
 
   final Collection collection;
   final int itemCount;
-  final List<SavedItem> previewItems;
+  final List<ItemType> previewTypes;
   final VoidCallback? onTap;
   final VoidCallback? onMoreTap;
 
@@ -60,7 +61,7 @@ class CollectionGridCard extends StatelessWidget {
               children: <Widget>[
                 _CoverPreview(
                   collection: collection,
-                  previewItems: previewItems,
+                  previewTypes: previewTypes,
                   countText: countText,
                   neutral: neutral,
                 ),
@@ -134,13 +135,13 @@ class CollectionGridCard extends StatelessWidget {
 class _CoverPreview extends StatelessWidget {
   const _CoverPreview({
     required this.collection,
-    required this.previewItems,
+    required this.previewTypes,
     required this.countText,
     required this.neutral,
   });
 
   final Collection collection;
-  final List<SavedItem> previewItems;
+  final List<ItemType> previewTypes;
   final String countText;
   final bool neutral;
 
@@ -161,17 +162,17 @@ class _CoverPreview extends StatelessWidget {
       child: Stack(
         children: <Widget>[
           Center(
-            child: previewItems.length >= 2
+            child: previewTypes.length >= 2
                 ? Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       _MiniTypeTile(
-                        icon: AppIcons.forItemType(previewItems[0].type),
+                        icon: AppIcons.forItemType(previewTypes[0]),
                         fg: c.primary,
                       ),
                       const SizedBox(width: AppSpacing.x6),
                       _MiniTypeTile(
-                        icon: AppIcons.forItemType(previewItems[1].type),
+                        icon: AppIcons.forItemType(previewTypes[1]),
                         fg: c.textSecondary,
                       ),
                     ],

@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
@@ -6,28 +7,28 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/utils/time_label.dart';
 import '../../../core/widgets/app_back_header.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
 import '../../../core/widgets/app_search_field.dart';
+import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/filter_chip_bar.dart';
 import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/saved_content_tile.dart';
-import '../../../data/dummy/library_loader.dart';
-import '../../../data/dummy/library_snapshot.dart';
 import '../../../data/models/collection.dart';
 import '../../../data/models/saved_item.dart';
+import '../providers/collections_providers.dart';
 import 'widgets/collection_cover_card.dart';
 import 'widgets/collection_items_toolbar.dart';
-import '../../../core/utils/time_label.dart';
 
 /// S04 - Collection Details ("Reading List").
 ///
-/// Shows the designed empty state when a collection has 0 items (Flutter
-/// Notes) and the item list otherwise. Filter, sort and grid toggle are
-/// visual-only state; item taps push S05 and `more_vert` opens the anchored
-/// [ItemActionMenu].
-class CollectionDetailsScreen extends StatefulWidget {
+/// Reads one collection and its items from the local database through
+/// Riverpod. Shows the designed empty state when the collection has 0 items
+/// and the not-found state for a missing id. Filter, sort and grid toggle are
+/// visual-only state.
+class CollectionDetailsScreen extends ConsumerStatefulWidget {
   const CollectionDetailsScreen({
     required this.collectionId,
     this.tabIndex,
@@ -38,12 +39,12 @@ class CollectionDetailsScreen extends StatefulWidget {
   final ValueNotifier<int>? tabIndex;
 
   @override
-  State<CollectionDetailsScreen> createState() =>
+  ConsumerState<CollectionDetailsScreen> createState() =>
       _CollectionDetailsScreenState();
 }
 
-class _CollectionDetailsScreenState extends State<CollectionDetailsScreen> {
-  late final Future<LibrarySnapshot> _future = LibraryLoader.load();
+class _CollectionDetailsScreenState
+    extends ConsumerState<CollectionDetailsScreen> {
   int _selectedFilter = 0;
   bool _isGrid = false;
   String? _menuItemId;
@@ -57,69 +58,67 @@ class _CollectionDetailsScreenState extends State<CollectionDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<LibrarySnapshot>(
-      future: _future,
-      builder: (BuildContext context, AsyncSnapshot<LibrarySnapshot> snap) {
-        final LibrarySnapshot? data = snap.data;
-        if (data == null) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        final Collection? collection = data.collectionById(widget.collectionId);
-        if (collection == null) {
-          return _NotFound(
+    final AsyncValue<Collection?> collectionAsync = ref.watch(
+      collectionByIdProvider(widget.collectionId),
+    );
+    final AsyncValue<List<SavedItem>> itemsAsync = ref.watch(
+      collectionItemsProvider(widget.collectionId),
+    );
+
+    if (collectionAsync.hasError || itemsAsync.hasError) {
+      return const Scaffold(body: AppErrorView());
+    }
+    if (!collectionAsync.hasValue || !itemsAsync.hasValue) {
+      return const Scaffold(body: AppLoadingView());
+    }
+
+    final Collection? collection = collectionAsync.requireValue;
+    if (collection == null) {
+      return _NotFound(onProTap: () => AppNavigator.openSubscription(context));
+    }
+    final List<SavedItem> items = itemsAsync.requireValue;
+
+    return Scaffold(
+      body: Column(
+        children: <Widget>[
+          AppBackHeader(
+            title: collection.name,
+            subtitle: items.length == 1
+                ? '1 ${AppStrings.collectionDetailsSavedItemSingular}'
+                : '${items.length} '
+                      '${AppStrings.collectionDetailsSavedItemsSuffix}',
             onProTap: () => AppNavigator.openSubscription(context),
-          );
-        }
-        final List<SavedItem> items = data.itemsInCollection(
-          widget.collectionId,
-        );
-        return Scaffold(
-          body: Column(
-            children: <Widget>[
-              AppBackHeader(
-                title: collection.name,
-                subtitle: items.length == 1
-                    ? '1 ${AppStrings.collectionDetailsSavedItemSingular}'
-                    : '${items.length} '
-                          '${AppStrings.collectionDetailsSavedItemsSuffix}',
-                onProTap: () => AppNavigator.openSubscription(context),
-              ),
-              Expanded(
-                child: _CollectionDetailsBody(
-                  data: data,
-                  collection: collection,
-                  items: items,
-                  selectedFilter: _selectedFilter,
-                  isGrid: _isGrid,
-                  menuItemId: _menuItemId,
-                  tabIndex: widget.tabIndex,
-                  onFilterSelected: (int i) {
-                    setState(() => _selectedFilter = i);
-                  },
-                  onViewModeChanged: (bool isGrid) {
-                    setState(() => _isGrid = isGrid);
-                  },
-                  onMenuOpen: _openMenu,
-                ),
-              ),
-            ],
           ),
-          bottomNavigationBar: AppBottomNav(
-            selectedIndex: AppNavigator.collectionsTab,
-            onSelected: (int index) =>
-                AppNavigator.switchTab(context, widget.tabIndex, index),
+          Expanded(
+            child: _CollectionDetailsBody(
+              collection: collection,
+              items: items,
+              selectedFilter: _selectedFilter,
+              isGrid: _isGrid,
+              menuItemId: _menuItemId,
+              tabIndex: widget.tabIndex,
+              onFilterSelected: (int i) {
+                setState(() => _selectedFilter = i);
+              },
+              onViewModeChanged: (bool isGrid) {
+                setState(() => _isGrid = isGrid);
+              },
+              onMenuOpen: _openMenu,
+            ),
           ),
-        );
-      },
+        ],
+      ),
+      bottomNavigationBar: AppBottomNav(
+        selectedIndex: AppNavigator.collectionsTab,
+        onSelected: (int index) =>
+            AppNavigator.switchTab(context, widget.tabIndex, index),
+      ),
     );
   }
 }
 
 class _CollectionDetailsBody extends StatelessWidget {
   const _CollectionDetailsBody({
-    required this.data,
     required this.collection,
     required this.items,
     required this.selectedFilter,
@@ -131,7 +130,6 @@ class _CollectionDetailsBody extends StatelessWidget {
     this.tabIndex,
   });
 
-  final LibrarySnapshot data;
   final Collection collection;
   final List<SavedItem> items;
   final int selectedFilter;
@@ -235,7 +233,8 @@ class _CollectionDetailsBody extends StatelessWidget {
                 final String meta = item.source != null
                     ? '${item.source}${AppStrings.metaSeparator}'
                           '${formatTimeLabel(item.createdAt)}'
-                    : '${AppStrings.savedPrefix} ${formatTimeLabel(item.createdAt)}';
+                    : '${AppStrings.savedPrefix} '
+                          '${formatTimeLabel(item.createdAt)}';
                 return SavedContentTile(
                   item: item,
                   subtitle: meta,
