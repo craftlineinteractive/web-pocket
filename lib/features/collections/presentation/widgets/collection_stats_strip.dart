@@ -8,7 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 
 /// Overview stat strip on S03 Collections: total folders and total saved items.
 ///
-/// Counts are passed in from [LibrarySnapshot], never hardcoded. Uses Light
+/// Counts are passed in from `LibraryTotals` (SQL), never hardcoded. Uses Light
 /// copy ("COLLECTIONS / N Folders", "SAVED ITEMS / N Items") and Light's
 /// primary/neutral tile tint pairing.
 class CollectionStatsStrip extends StatelessWidget {

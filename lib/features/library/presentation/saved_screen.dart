@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../core/widgets/async_state_view.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/filter_chip_bar.dart';
 import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/saved_content_tile.dart';
@@ -76,8 +76,6 @@ class _SavedBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppColors c = context.colors;
-
     return CustomScrollView(
       slivers: <Widget>[
         SliverPadding(
@@ -119,16 +117,18 @@ class _SavedBody extends StatelessWidget {
           ),
         ),
         if (items.isEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Text(
-                  AppStrings.savedSubtitle,
-                  textAlign: TextAlign.center,
-                  style: context.text.bodyMd.copyWith(color: c.textSecondary),
-                ),
+          const SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.screenPadding,
+              AppSpacing.md,
+              AppSpacing.screenPadding,
+              AppSpacing.bottomNavClearance,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: EmptyState(
+                icon: AppIcons.bookmarkBorder,
+                title: AppStrings.savedEmptyTitle,
+                message: AppStrings.savedEmptyBody,
               ),
             ),
           )

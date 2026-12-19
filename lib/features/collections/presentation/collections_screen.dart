@@ -2,11 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/collection_card.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/screen_header.dart';
 import '../../../data/models/collection_summary.dart';
 import '../../../data/models/library_totals.dart';
@@ -129,58 +131,78 @@ class _CollectionsBody extends StatelessWidget {
             ]),
           ),
         ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.screenPadding,
-            0,
-            AppSpacing.screenPadding,
-            AppSpacing.bottomNavClearance,
-          ),
-          sliver: isGrid
-              ? SliverGrid(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: AppSpacing.gridGap,
-                    crossAxisSpacing: AppSpacing.gridGap,
-                    mainAxisExtent: cardExtent,
+        if (collections.isEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screenPadding,
+              0,
+              AppSpacing.screenPadding,
+              AppSpacing.bottomNavClearance,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: EmptyState(
+                icon: AppIcons.folder,
+                title: AppStrings.collectionsEmptyTitle,
+                message: AppStrings.collectionsEmptyBody,
+                actionLabel: AppStrings.collectionsCreateButton,
+                onActionTap: () =>
+                    AppNavigator.showCreateCollectionSheet(context),
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screenPadding,
+              0,
+              AppSpacing.screenPadding,
+              AppSpacing.bottomNavClearance,
+            ),
+            sliver: isGrid
+                ? SliverGrid(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: AppSpacing.gridGap,
+                      crossAxisSpacing: AppSpacing.gridGap,
+                      mainAxisExtent: cardExtent,
+                    ),
+                    delegate: SliverChildBuilderDelegate((
+                      BuildContext context,
+                      int index,
+                    ) {
+                      final CollectionSummary summary = collections[index];
+                      return CollectionGridCard(
+                        collection: summary.collection,
+                        itemCount: summary.itemCount,
+                        previewTypes: summary.previewTypes,
+                        onTap: () => AppNavigator.openCollection(
+                          context,
+                          summary.collection.id,
+                          tabIndex: tabIndex,
+                        ),
+                        // TODO(logic): open collection options menu.
+                        onMoreTap: () {},
+                      );
+                    }, childCount: collections.length),
+                  )
+                : SliverList.separated(
+                    itemCount: collections.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(height: AppSpacing.listGap),
+                    itemBuilder: (BuildContext context, int index) {
+                      final CollectionSummary summary = collections[index];
+                      return CollectionCard(
+                        collection: summary.collection,
+                        itemCount: summary.itemCount,
+                        onTap: () => AppNavigator.openCollection(
+                          context,
+                          summary.collection.id,
+                          tabIndex: tabIndex,
+                        ),
+                      );
+                    },
                   ),
-                  delegate: SliverChildBuilderDelegate((
-                    BuildContext context,
-                    int index,
-                  ) {
-                    final CollectionSummary summary = collections[index];
-                    return CollectionGridCard(
-                      collection: summary.collection,
-                      itemCount: summary.itemCount,
-                      previewTypes: summary.previewTypes,
-                      onTap: () => AppNavigator.openCollection(
-                        context,
-                        summary.collection.id,
-                        tabIndex: tabIndex,
-                      ),
-                      // TODO(logic): open collection options menu.
-                      onMoreTap: () {},
-                    );
-                  }, childCount: collections.length),
-                )
-              : SliverList.separated(
-                  itemCount: collections.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: AppSpacing.listGap),
-                  itemBuilder: (BuildContext context, int index) {
-                    final CollectionSummary summary = collections[index];
-                    return CollectionCard(
-                      collection: summary.collection,
-                      itemCount: summary.itemCount,
-                      onTap: () => AppNavigator.openCollection(
-                        context,
-                        summary.collection.id,
-                        tabIndex: tabIndex,
-                      ),
-                    );
-                  },
-                ),
-        ),
+          ),
       ],
     );
   }

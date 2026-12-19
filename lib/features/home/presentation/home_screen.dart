@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/collection_card.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/filter_chip_bar.dart';
 import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/saved_content_tile.dart';
@@ -133,31 +135,46 @@ class _HomeBody extends StatelessWidget {
             ]),
           ),
         ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.screenPadding,
-            0,
-            AppSpacing.screenPadding,
-            0,
+        if (recentItems.isEmpty)
+          const SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
+            sliver: SliverToBoxAdapter(
+              child: EmptyState(
+                icon: AppIcons.bookmarkBorder,
+                title: AppStrings.homeEmptyRecentTitle,
+                message: AppStrings.homeEmptyRecentBody,
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screenPadding,
+              0,
+              AppSpacing.screenPadding,
+              0,
+            ),
+            sliver: SliverList.separated(
+              itemCount: recentItems.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: AppSpacing.listGap),
+              itemBuilder: (BuildContext context, int index) {
+                final SavedItem item = recentItems[index];
+                return SavedContentTile(
+                  item: item,
+                  onTap: () => AppNavigator.openItem(
+                    context,
+                    item.id,
+                    tabIndex: tabIndex,
+                  ),
+                  onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
+                    anchor,
+                    showRemoveFromCollection: false,
+                  ),
+                );
+              },
+            ),
           ),
-          sliver: SliverList.separated(
-            itemCount: recentItems.length,
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: AppSpacing.listGap),
-            itemBuilder: (BuildContext context, int index) {
-              final SavedItem item = recentItems[index];
-              return SavedContentTile(
-                item: item,
-                onTap: () =>
-                    AppNavigator.openItem(context, item.id, tabIndex: tabIndex),
-                onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
-                  anchor,
-                  showRemoveFromCollection: false,
-                ),
-              );
-            },
-          ),
-        ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.screenPadding,
@@ -186,38 +203,50 @@ class _HomeBody extends StatelessWidget {
             AppSpacing.screenPadding,
             AppSpacing.bottomNavClearance,
           ),
-          sliver: SliverLayoutBuilder(
-            builder: (BuildContext context, SliverConstraints constraints) {
-              final List<Widget> cards = collections
-                  .map(
-                    (CollectionSummary summary) => CollectionCard(
-                      collection: summary.collection,
-                      itemCount: summary.itemCount,
-                      onTap: () => AppNavigator.openCollection(
-                        context,
-                        summary.collection.id,
-                        tabIndex: tabIndex,
-                      ),
-                    ),
-                  )
-                  .toList();
+          sliver: collections.isEmpty
+              ? const SliverToBoxAdapter(
+                  child: EmptyState(
+                    icon: AppIcons.folder,
+                    title: AppStrings.homeEmptyCollectionsTitle,
+                    message: AppStrings.homeEmptyCollectionsBody,
+                  ),
+                )
+              : SliverLayoutBuilder(
+                  builder:
+                      (BuildContext context, SliverConstraints constraints) {
+                        final List<Widget> cards = collections
+                            .map(
+                              (CollectionSummary summary) => CollectionCard(
+                                collection: summary.collection,
+                                itemCount: summary.itemCount,
+                                onTap: () => AppNavigator.openCollection(
+                                  context,
+                                  summary.collection.id,
+                                  tabIndex: tabIndex,
+                                ),
+                              ),
+                            )
+                            .toList();
 
-              // Two-column grid built from slivers so it scrolls as one list.
-              return SliverGrid(
-                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent:
-                      (constraints.crossAxisExtent - AppSpacing.gridGap) / 2,
-                  mainAxisSpacing: AppSpacing.gridGap,
-                  crossAxisSpacing: AppSpacing.gridGap,
-                  mainAxisExtent: 66,
+                        // Two-column grid built from slivers so it scrolls as one list.
+                        return SliverGrid(
+                          gridDelegate:
+                              SliverGridDelegateWithMaxCrossAxisExtent(
+                                maxCrossAxisExtent:
+                                    (constraints.crossAxisExtent -
+                                        AppSpacing.gridGap) /
+                                    2,
+                                mainAxisSpacing: AppSpacing.gridGap,
+                                crossAxisSpacing: AppSpacing.gridGap,
+                                mainAxisExtent: 66,
+                              ),
+                          delegate: SliverChildBuilderDelegate(
+                            (BuildContext context, int index) => cards[index],
+                            childCount: cards.length,
+                          ),
+                        );
+                      },
                 ),
-                delegate: SliverChildBuilderDelegate(
-                  (BuildContext context, int index) => cards[index],
-                  childCount: cards.length,
-                ),
-              );
-            },
-          ),
         ),
       ],
     );
