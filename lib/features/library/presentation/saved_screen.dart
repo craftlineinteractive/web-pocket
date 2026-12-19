@@ -91,22 +91,20 @@ class _SavedBody extends StatelessWidget {
                 subtitle: AppStrings.savedSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               AppSearchField(
                 hint: AppStrings.savedSearchHint,
-                onTap: () => AppNavigator.openSearch(
-                  context,
-                  tabIndex: tabIndex,
-                ),
+                onTap: () =>
+                    AppNavigator.openSearch(context, tabIndex: tabIndex),
                 // TODO(logic): open the search filters sheet.
                 onFilterTap: () {},
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               FilterChipBar(
                 selectedIndex: selectedFilter,
                 onSelected: onFilterSelected,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               SavedListToolbar(
                 itemCount: data.itemsOfType(null).length,
                 // TODO(logic): open the sort menu (Recently Saved / Oldest...).
@@ -152,8 +150,7 @@ class _SavedBody extends StatelessWidget {
                     item.id,
                     tabIndex: tabIndex,
                   ),
-                  onMorePressed: (BuildContext anchor) =>
-                      ItemActionMenu.show(
+                  onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
                     anchor,
                     showRemoveFromCollection: item.collectionId != null,
                   ),

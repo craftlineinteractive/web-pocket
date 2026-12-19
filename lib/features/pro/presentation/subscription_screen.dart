@@ -8,6 +8,8 @@ import '../../../core/theme/app_typography.dart';
 import '../../../data/dummy/dummy_pricing.dart';
 import 'widgets/benefit_row.dart';
 import 'widgets/plan_option_card.dart';
+import 'widgets/subscription_footer.dart';
+import 'widgets/subscription_hero.dart';
 
 /// S10 - Subscription / "Go Pro" paywall.
 ///
@@ -54,8 +56,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       alignment: Alignment.centerRight,
                       child: TextButton(
                         style: TextButton.styleFrom(
-                          minimumSize:
-                              const Size(AppSpacing.minTapTarget, 44),
+                          minimumSize: const Size(
+                            AppSpacing.minTapTarget,
+                            AppSpacing.compactButtonHeight,
+                          ),
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.xs,
                           ),
@@ -89,9 +93,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    _Hero(c: c),
+                    const SubscriptionHero(),
                     const SizedBox(height: AppSpacing.lg),
-                    _SectionHeader(label: AppStrings.proBenefitsHeader),
+                    const SubscriptionSectionHeader(
+                      label: AppStrings.proBenefitsHeader,
+                    ),
                     const SizedBox(height: AppSpacing.xs),
                     Container(
                       padding: const EdgeInsets.all(AppSpacing.x14),
@@ -108,7 +114,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           ),
                           Divider(
                             height: AppSpacing.lg,
-                            thickness: 1,
+                            thickness: AppSpacing.dividerThickness,
                             color: c.divider,
                           ),
                           const BenefitRow(
@@ -118,7 +124,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           ),
                           Divider(
                             height: AppSpacing.lg,
-                            thickness: 1,
+                            thickness: AppSpacing.dividerThickness,
                             color: c.divider,
                           ),
                           const BenefitRow(
@@ -132,19 +138,22 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     const SizedBox(height: AppSpacing.lg),
                     Row(
                       children: <Widget>[
-                        Expanded(
-                          child: _SectionHeader(label: AppStrings.proChoosePlan),
+                        const Expanded(
+                          child: SubscriptionSectionHeader(
+                            label: AppStrings.proChoosePlan,
+                          ),
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         Text(
                           AppStrings.proCancelAnytime,
                           maxLines: 1,
-                          style: context.text.bodySm
-                              .copyWith(color: c.textTertiary),
+                          style: context.text.bodySm.copyWith(
+                            color: c.textTertiary,
+                          ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: AppSpacing.x10),
                     PlanOptionCard(
                       title: AppStrings.proYearlyTitle,
                       period: AppStrings.proYearlyPeriod,
@@ -187,8 +196,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                             Text(
                               AppStrings.proContinue,
                               maxLines: 1,
-                              style: context.text.buttonLarge
-                                  .copyWith(color: c.onPrimary),
+                              style: context.text.buttonLarge.copyWith(
+                                color: c.onPrimary,
+                              ),
                             ),
                             const SizedBox(width: AppSpacing.xs),
                             Icon(
@@ -204,8 +214,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     Wrap(
                       alignment: WrapAlignment.center,
                       crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 6,
-                      runSpacing: 2,
+                      spacing: AppSpacing.x6,
+                      runSpacing: AppSpacing.x2,
                       children: <Widget>[
                         Icon(
                           AppIcons.verifiedUser,
@@ -215,17 +225,24 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         Text(
                           AppStrings.proBillingNote,
                           textAlign: TextAlign.center,
-                          style: context.text.bodySm
-                              .copyWith(color: c.textSecondary),
+                          style: context.text.bodySm.copyWith(
+                            color: c.textSecondary,
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    Divider(height: 1, thickness: 1, color: c.divider),
+                    Divider(
+                      height: AppSpacing.dividerThickness,
+                      thickness: AppSpacing.dividerThickness,
+                      color: c.divider,
+                    ),
                     const SizedBox(height: AppSpacing.sm),
                     Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 320),
+                        constraints: const BoxConstraints(
+                          maxWidth: AppSpacing.renewalNoteMaxWidth,
+                        ),
                         child: Text(
                           AppStrings.proRenewalNote,
                           textAlign: TextAlign.center,
@@ -237,147 +254,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: <Widget>[
-                        _LegalLink(
-                          label: AppStrings.proTerms,
-                          // TODO(logic): open the Terms of Service page.
-                          onTap: () {},
-                        ),
-                        Text(
-                          AppStrings.proBullet,
-                          style: context.text.bodySm
-                              .copyWith(color: c.textTertiary),
-                        ),
-                        _LegalLink(
-                          label: AppStrings.proPrivacy,
-                          // TODO(logic): open the Privacy Policy page.
-                          onTap: () {},
-                        ),
-                      ],
-                    ),
+                    const SubscriptionLegalFooter(),
                   ],
                 ),
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Hero extends StatelessWidget {
-  const _Hero({required this.c});
-
-  final AppColors c;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Stack(
-          clipBehavior: Clip.none,
-          children: <Widget>[
-            Container(
-              width: AppSpacing.emblemSize,
-              height: AppSpacing.emblemSize,
-              decoration: BoxDecoration(
-                color: c.primaryContainer,
-                borderRadius: AppRadii.largeCardRadius,
-                border: Border.all(
-                  color: c.primary.withValues(alpha: 0.2),
-                ),
-              ),
-              child: Icon(
-                AppIcons.workspacePremium,
-                size: 30,
-                color: c.primary,
-              ),
-            ),
-            Positioned(
-              top: -4,
-              right: -4,
-              child: Container(
-                width: 14,
-                height: 14,
-                decoration: BoxDecoration(
-                  color: c.primary,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: c.background, width: 2),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          AppStrings.proHeroTitle,
-          textAlign: TextAlign.center,
-          style: context.text.heroTitle.copyWith(color: c.textPrimary),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 300),
-          child: Text(
-            AppStrings.proHeroSubtitle,
-            textAlign: TextAlign.center,
-            style: context.text.bodyMd.copyWith(
-              color: c.textSecondary,
-              height: 1.5,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: AppSpacing.xxs),
-      child: Text(
-        label,
-        style: context.text.sectionCaptionSm.copyWith(
-          color: context.colors.textSecondary,
-        ),
-      ),
-    );
-  }
-}
-
-class _LegalLink extends StatelessWidget {
-  const _LegalLink({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppColors c = context.colors;
-
-    return TextButton(
-      onPressed: onTap,
-      style: TextButton.styleFrom(
-        minimumSize: const Size(44, 40),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-        foregroundColor: c.textSecondary,
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        style: context.text.bodySm.copyWith(
-          color: c.textSecondary,
-          fontWeight: FontWeight.w500,
-          decoration: TextDecoration.underline,
         ),
       ),
     );

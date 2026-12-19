@@ -12,10 +12,7 @@ import '../theme/app_typography.dart';
 /// on scrim tap or action selection. All actions are visual-only placeholders in
 /// the UI-only phase.
 class ItemActionMenu extends StatelessWidget {
-  const ItemActionMenu({
-    this.showRemoveFromCollection = true,
-    super.key,
-  });
+  const ItemActionMenu({this.showRemoveFromCollection = true, super.key});
 
   final bool showRemoveFromCollection;
 
@@ -30,15 +27,18 @@ class ItemActionMenu extends StatelessWidget {
     if (box != null && overlay != null) {
       final RenderBox overlayBox =
           overlay.context.findRenderObject()! as RenderBox;
-      final Offset topLeft =
-          box.localToGlobal(Offset.zero, ancestor: overlayBox);
+      final Offset topLeft = box.localToGlobal(
+        Offset.zero,
+        ancestor: overlayBox,
+      );
       anchorRect = topLeft & box.size;
     }
 
     return showGeneralDialog<void>(
       context: anchorContext,
       barrierDismissible: true,
-      barrierLabel: MaterialLocalizations.of(anchorContext).modalBarrierDismissLabel,
+      barrierLabel: MaterialLocalizations.of(anchorContext)
+          .modalBarrierDismissLabel,
       barrierColor: AppColors.transparent,
       transitionDuration: const Duration(milliseconds: 140),
       pageBuilder: (BuildContext dialogContext, _, _) {
@@ -49,25 +49,21 @@ class ItemActionMenu extends StatelessWidget {
           ),
         );
       },
-      transitionBuilder: (
-        BuildContext context,
-        Animation<double> animation,
-        _,
-        Widget child,
-      ) {
-        final Animation<double> curved = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutCubic,
-        );
-        return FadeTransition(
-          opacity: curved,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.94, end: 1.0).animate(curved),
-            alignment: Alignment.topRight,
-            child: child,
-          ),
-        );
-      },
+      transitionBuilder:
+          (BuildContext context, Animation<double> animation, _, Widget child) {
+            final Animation<double> curved = CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeOutCubic,
+            );
+            return FadeTransition(
+              opacity: curved,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.94, end: 1.0).animate(curved),
+                alignment: Alignment.topRight,
+                child: child,
+              ),
+            );
+          },
     );
   }
 
@@ -78,7 +74,7 @@ class ItemActionMenu extends StatelessWidget {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      width: 224,
+      width: AppSpacing.menuWidth,
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: AppRadii.cardRadius,
@@ -110,7 +106,11 @@ class ItemActionMenu extends StatelessWidget {
                   ),
                 ),
               ),
-              Divider(height: 1, thickness: 1, color: c.divider),
+              Divider(
+                height: AppSpacing.hairline,
+                thickness: AppSpacing.dividerThickness,
+                color: c.divider,
+              ),
               _MenuRow(
                 icon: AppIcons.openInNew,
                 label: AppStrings.itemActionOpen,
@@ -152,7 +152,11 @@ class ItemActionMenu extends StatelessWidget {
                   // TODO(logic): open system share sheet for item.
                 },
               ),
-              Divider(height: 1, thickness: 1, color: c.divider),
+              Divider(
+                height: AppSpacing.hairline,
+                thickness: AppSpacing.dividerThickness,
+                color: c.divider,
+              ),
               _MenuRow(
                 icon: AppIcons.deleteOutline,
                 label: AppStrings.itemActionDelete,
@@ -171,10 +175,7 @@ class ItemActionMenu extends StatelessWidget {
 }
 
 class _AnchoredMenuOverlay extends StatelessWidget {
-  const _AnchoredMenuOverlay({
-    required this.anchorRect,
-    required this.child,
-  });
+  const _AnchoredMenuOverlay({required this.anchorRect, required this.child});
 
   final Rect anchorRect;
   final Widget child;
@@ -188,11 +189,8 @@ class _AnchoredMenuOverlay extends StatelessWidget {
     const double edgeMargin = 12;
 
     final double minX = padding.left + edgeMargin;
-    final double maxX =
-        (screen.width - padding.right - edgeMargin - menuWidth).clamp(
-      minX,
-      double.infinity,
-    );
+    final double maxX = (screen.width - padding.right - edgeMargin - menuWidth)
+        .clamp(minX, double.infinity);
     final double left = anchorRect == Rect.zero
         ? maxX
         : (anchorRect.right - menuWidth).clamp(minX, maxX);
@@ -203,12 +201,14 @@ class _AnchoredMenuOverlay extends StatelessWidget {
     final double top = anchorRect == Rect.zero
         ? minY + 56
         : availableBelow >= estimatedMaxHeight
-            ? anchorRect.bottom + 6
-            : (anchorRect.top - estimatedMaxHeight - 6).clamp(
-                minY,
-                (screen.height - padding.bottom - edgeMargin - 200)
-                    .clamp(minY, double.infinity),
-              );
+        ? anchorRect.bottom + 6
+        : (anchorRect.top - estimatedMaxHeight - 6).clamp(
+            minY,
+            (screen.height - padding.bottom - edgeMargin - 200).clamp(
+              minY,
+              double.infinity,
+            ),
+          );
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -269,7 +269,7 @@ class _MenuRow extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 Icon(icon, size: 18, color: iconColor),
-                const SizedBox(width: 10),
+                const SizedBox(width: AppSpacing.x10),
                 Expanded(
                   child: Text(
                     label,

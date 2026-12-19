@@ -22,11 +22,7 @@ import 'widgets/search_result_tile.dart';
 /// six static results and the filter accordion. Typing never filters; the
 /// field text, chip selection and accordion state are visual only.
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({
-    this.scopeCollectionId,
-    this.tabIndex,
-    super.key,
-  });
+  const SearchScreen({this.scopeCollectionId, this.tabIndex, super.key});
 
   /// Collection scope requested by S04. The mockup shows no scope indicator,
   /// so it is accepted but not rendered (logged in BUILD_LOG.md).
@@ -109,9 +105,8 @@ class _SearchScreenState extends State<SearchScreen> {
                       _queryController.clear();
                       setState(() {});
                     },
-                    onFilterTap: () => setState(
-                      () => _filtersExpanded = !_filtersExpanded,
-                    ),
+                    onFilterTap: () =>
+                        setState(() => _filtersExpanded = !_filtersExpanded),
                   ),
                 ),
                 Padding(
@@ -153,7 +148,11 @@ class _SearchScreenState extends State<SearchScreen> {
                           ),
                         ],
                         const SizedBox(height: AppSpacing.md),
-                        Divider(height: 1, thickness: 1, color: c.divider),
+                        Divider(
+                          height: AppSpacing.hairline,
+                          thickness: AppSpacing.dividerThickness,
+                          color: c.divider,
+                        ),
                         const SizedBox(height: AppSpacing.sm),
                         SearchFilterAccordion(
                           expanded: _filtersExpanded,

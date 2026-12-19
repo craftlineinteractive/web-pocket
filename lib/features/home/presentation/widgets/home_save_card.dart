@@ -22,10 +22,7 @@ class HomeSaveCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: appCardDecoration(
-        context,
-        radius: AppRadii.largeCardRadius,
-      ),
+      decoration: appCardDecoration(context, radius: AppRadii.largeCardRadius),
       child: Column(
         children: <Widget>[
           PrimaryButton(
@@ -33,7 +30,7 @@ class HomeSaveCard extends StatelessWidget {
             icon: AppIcons.addCircle,
             onPressed: onSaveTap,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.x10),
           Text(
             AppStrings.homeSaveHelper,
             textAlign: TextAlign.center,

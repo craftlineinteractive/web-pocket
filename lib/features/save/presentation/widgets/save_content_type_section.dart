@@ -37,12 +37,8 @@ class SaveContentTypeSection extends StatelessWidget {
               borderRadius: AppRadii.inputRadius,
               child: Container(
                 height: AppSpacing.inputHeight,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.x14,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: AppRadii.inputRadius,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
+                decoration: BoxDecoration(borderRadius: AppRadii.inputRadius),
                 child: Row(
                   children: <Widget>[
                     Icon(AppIcons.autoAwesome, size: 18, color: c.primary),
@@ -73,8 +69,9 @@ class SaveContentTypeSection extends StatelessWidget {
                           AppStrings.saveContentTypeBadge,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style:
-                              context.text.meta.copyWith(color: c.textSecondary),
+                          style: context.text.meta.copyWith(
+                            color: c.textSecondary,
+                          ),
                         ),
                       ),
                     ),

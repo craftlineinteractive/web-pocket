@@ -28,6 +28,9 @@ abstract final class AppStrings {
   static const String savedSearchHint = 'Search your saved content...';
   static const String savedAllSaved = 'All Saved';
   static const String savedSortLabel = 'Recently Saved';
+
+  /// Tooltip of the icon-only sort control on narrow toolbars.
+  static const String sortTooltip = 'Sort';
   static const String savedItemsSuffix = 'items';
 
   // Filter chips (MOCKUP.md 4.5)
@@ -104,8 +107,7 @@ abstract final class AppStrings {
   static const String itemOptionsHeader = 'ITEM OPTIONS';
   static const String itemActionOpen = 'Open Content';
   static const String itemActionEdit = 'Edit Details';
-  static const String itemActionRemoveFromCollection =
-      'Remove from Collection';
+  static const String itemActionRemoveFromCollection = 'Remove from Collection';
   static const String itemActionAddFavorite = 'Add to Favorites';
   static const String itemActionShare = 'Share';
   static const String itemActionDelete = 'Delete Content';
@@ -201,7 +203,8 @@ abstract final class AppStrings {
   // S07 Search
   static const String searchHint = 'Search anything...';
   static const String searchInitialQuery = 'design';
-  static const String searchFilterReferenceTitle = 'Filter Interaction Reference';
+  static const String searchFilterReferenceTitle =
+      'Filter Interaction Reference';
   static const String searchFilterContentType = 'CONTENT TYPE';
   static const String searchFilterDateSaved = 'DATE SAVED';
   static const String searchFilterCollection = 'COLLECTION';

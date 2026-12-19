@@ -29,7 +29,8 @@ class CollectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final bool sand = collection.iconKey == 'palette' ||
+    final bool neutral =
+        collection.iconKey == 'palette' ||
         collection.iconKey == 'smart_display';
 
     return Semantics(
@@ -53,16 +54,20 @@ class CollectionCard extends StatelessWidget {
                   width: AppSpacing.collectionTileSize,
                   height: AppSpacing.collectionTileSize,
                   decoration: BoxDecoration(
-                    color: sand ? c.thumbnailSandBg : c.thumbnailOliveBg,
+                    color: neutral
+                        ? c.thumbnailNeutralBg
+                        : c.thumbnailPrimaryBg,
                     borderRadius: AppRadii.chipRadius,
                   ),
                   child: Icon(
                     collectionIcon(collection.iconKey),
                     size: 20,
-                    color: sand ? c.thumbnailSandFg : c.thumbnailOliveFg,
+                    color: neutral
+                        ? c.thumbnailNeutralFg
+                        : c.thumbnailPrimaryFg,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +82,7 @@ class CollectionCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AppSpacing.x2),
                       Text(
                         '$itemCount ${AppStrings.savedItemsSuffix}',
                         maxLines: 1,

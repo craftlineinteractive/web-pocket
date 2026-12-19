@@ -10,7 +10,7 @@ import '../../../../core/theme/app_typography.dart';
 ///
 /// Counts are passed in from [LibrarySnapshot], never hardcoded. Uses Light
 /// copy ("COLLECTIONS / N Folders", "SAVED ITEMS / N Items") and Light's
-/// olive/sand tile tint pairing.
+/// primary/neutral tile tint pairing.
 class CollectionStatsStrip extends StatelessWidget {
   const CollectionStatsStrip({
     required this.collectionCount,
@@ -36,18 +36,18 @@ class CollectionStatsStrip extends StatelessWidget {
         Expanded(
           child: _StatCard(
             icon: AppIcons.folder,
-            iconBg: c.thumbnailOliveBg,
-            iconFg: c.thumbnailOliveFg,
+            iconBg: c.thumbnailPrimaryBg,
+            iconFg: c.thumbnailPrimaryFg,
             label: AppStrings.collectionsStatLabel,
             value: foldersValue,
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: AppSpacing.x10),
         Expanded(
           child: _StatCard(
             icon: AppIcons.bookmarkBorder,
-            iconBg: c.thumbnailSandBg,
-            iconFg: c.thumbnailSandFg,
+            iconBg: c.thumbnailNeutralBg,
+            iconFg: c.thumbnailNeutralFg,
             label: AppStrings.collectionsSavedItemsLabel,
             value: itemsValue,
           ),
@@ -81,22 +81,19 @@ class _StatCard extends StatelessWidget {
         horizontal: AppSpacing.sm,
         vertical: AppSpacing.x10,
       ),
-      decoration: appCardDecoration(
-        context,
-        color: c.surfaceAlt,
-      ),
+      decoration: appCardDecoration(context, color: c.surfaceAlt),
       child: Row(
         children: <Widget>[
           Container(
-            width: 28,
-            height: 28,
+            width: AppSpacing.statIconSize,
+            height: AppSpacing.statIconSize,
             decoration: BoxDecoration(
               color: iconBg,
               borderRadius: AppRadii.chipRadius,
             ),
             child: Icon(icon, size: 16, color: iconFg),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AppSpacing.x10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,7 +107,7 @@ class _StatCard extends StatelessWidget {
                     color: c.textTertiary,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.x2),
                 Text(
                   value,
                   maxLines: 1,

@@ -30,10 +30,7 @@ class SaveLinkCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: appCardDecoration(
-        context,
-        radius: AppRadii.largeCardRadius,
-      ),
+      decoration: appCardDecoration(context, radius: AppRadii.largeCardRadius),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -41,7 +38,7 @@ class SaveLinkCard extends StatelessWidget {
             AppStrings.saveAddLinkTitle,
             style: context.text.cardHeading.copyWith(color: c.textPrimary),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.xxs),
           Text(
             AppStrings.saveAddLinkHelper,
             style: context.text.bodyCompact.copyWith(color: c.textSecondary),
@@ -80,7 +77,7 @@ class SaveLinkCard extends StatelessWidget {
                             size: 15,
                             color: c.primary,
                           ),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: AppSpacing.x6),
                           Flexible(
                             child: Text(
                               AppStrings.savePasteClipboard,
@@ -157,7 +154,7 @@ class _PasteButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Icon(AppIcons.contentPaste, size: 13, color: c.primary),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.xxs),
                 Text(
                   AppStrings.savePaste,
                   maxLines: 1,

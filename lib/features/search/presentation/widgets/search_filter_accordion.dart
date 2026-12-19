@@ -46,8 +46,9 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final List<String> typeOptions =
-        kFilterOptions.map((FilterOption o) => o.label).toList(growable: false);
+    final List<String> typeOptions = kFilterOptions
+        .map((FilterOption o) => o.label)
+        .toList(growable: false);
     final List<String> collectionOptions = <String>[
       AppStrings.searchAllCollections,
       ...widget.collectionNames,
@@ -66,13 +67,11 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
               onTap: widget.onToggle,
               borderRadius: AppRadii.chipRadius,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: AppSpacing.xxs,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
                 child: Row(
                   children: <Widget>[
                     Icon(AppIcons.tune, size: 16, color: c.primary),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: AppSpacing.x6),
                     Expanded(
                       child: Text(
                         AppStrings.searchFilterReferenceTitle,
@@ -98,39 +97,50 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
             ),
           ),
           if (widget.expanded) ...<Widget>[
-            const SizedBox(height: 10),
-            Divider(height: 1, thickness: 1, color: c.divider),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.x10),
+            Divider(
+              height: AppSpacing.hairline,
+              thickness: AppSpacing.dividerThickness,
+              color: c.divider,
+            ),
+            const SizedBox(height: AppSpacing.sm),
             _FilterSection(
               label: AppStrings.searchFilterContentType,
               options: typeOptions,
               selectedIndex: _typeIndex,
               onSelected: (int i) => setState(() => _typeIndex = i),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.sm),
             _FilterSection(
               label: AppStrings.searchFilterDateSaved,
               options: _dateOptions,
               selectedIndex: _dateIndex,
               onSelected: (int i) => setState(() => _dateIndex = i),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.sm),
             _FilterSection(
               label: AppStrings.searchFilterCollection,
               options: collectionOptions,
               selectedIndex: _collectionIndex,
               onSelected: (int i) => setState(() => _collectionIndex = i),
             ),
-            const SizedBox(height: 10),
-            Divider(height: 1, thickness: 1, color: c.divider),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.x10),
+            Divider(
+              height: AppSpacing.hairline,
+              thickness: AppSpacing.dividerThickness,
+              color: c.divider,
+            ),
+            const SizedBox(height: AppSpacing.xs),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: <Widget>[
                 TextButton(
                   onPressed: widget.onClear,
                   style: TextButton.styleFrom(
-                    minimumSize: const Size(44, 40),
+                    minimumSize: const Size(
+                      AppSpacing.compactMinButtonWidth,
+                      AppSpacing.compactMinButtonHeight,
+                    ),
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.sm,
                     ),
@@ -152,7 +162,9 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                     onTap: widget.onApply,
                     borderRadius: AppRadii.chipRadius,
                     child: Container(
-                      constraints: const BoxConstraints(minHeight: 40),
+                      constraints: const BoxConstraints(
+                        minHeight: AppSpacing.accordionMinHeight,
+                      ),
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.x14,
                       ),
@@ -200,7 +212,7 @@ class _FilterSection extends StatelessWidget {
           label,
           style: context.text.uppercaseLabel.copyWith(color: c.textTertiary),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppSpacing.x6),
         Wrap(
           spacing: 6,
           runSpacing: 6,

@@ -32,7 +32,8 @@ class CollectionGridCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final bool sand = collection.iconKey == 'palette' ||
+    final bool neutral =
+        collection.iconKey == 'palette' ||
         collection.iconKey == 'smart_display';
     final String countText = itemCount == 1
         ? '$itemCount ${AppStrings.collectionsItemSingular}'
@@ -60,9 +61,9 @@ class CollectionGridCard extends StatelessWidget {
                   collection: collection,
                   previewItems: previewItems,
                   countText: countText,
-                  sand: sand,
+                  neutral: neutral,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.xs),
                 Row(
                   children: <Widget>[
                     Expanded(
@@ -95,17 +96,19 @@ class CollectionGridCard extends StatelessWidget {
                     collection.description!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: context.text.bodySm.copyWith(
-                      color: c.textSecondary,
-                    ),
+                    style: context.text.bodySm.copyWith(color: c.textSecondary),
                   ),
                 const Spacer(),
-                Divider(height: 1, thickness: 1, color: c.divider),
-                const SizedBox(height: 6),
+                Divider(
+                  height: AppSpacing.hairline,
+                  thickness: AppSpacing.dividerThickness,
+                  color: c.divider,
+                ),
+                const SizedBox(height: AppSpacing.x6),
                 Row(
                   children: <Widget>[
                     Icon(AppIcons.schedule, size: 12, color: c.textTertiary),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.xxs),
                     Expanded(
                       child: Text(
                         collection.updatedAtLabel,
@@ -132,22 +135,22 @@ class _CoverPreview extends StatelessWidget {
     required this.collection,
     required this.previewItems,
     required this.countText,
-    required this.sand,
+    required this.neutral,
   });
 
   final Collection collection;
   final List<SavedItem> previewItems;
   final String countText;
-  final bool sand;
+  final bool neutral;
 
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final Color pillBg = sand ? c.thumbnailSandBg : c.primaryContainer;
-    final Color pillFg = sand ? c.thumbnailSandFg : c.primary;
+    final Color pillBg = neutral ? c.thumbnailNeutralBg : c.primaryContainer;
+    final Color pillFg = neutral ? c.thumbnailNeutralFg : c.primary;
 
     return Container(
-      height: 88,
+      height: AppSpacing.gridCardHeight,
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
@@ -165,7 +168,7 @@ class _CoverPreview extends StatelessWidget {
                         icon: AppIcons.forItemType(previewItems[0].type),
                         fg: c.primary,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: AppSpacing.x6),
                       _MiniTypeTile(
                         icon: AppIcons.forItemType(previewItems[1].type),
                         fg: c.textSecondary,
@@ -173,8 +176,8 @@ class _CoverPreview extends StatelessWidget {
                     ],
                   )
                 : Container(
-                    width: 44,
-                    height: 44,
+                    width: AppSpacing.iconWellSize,
+                    height: AppSpacing.iconWellSize,
                     decoration: BoxDecoration(
                       color: c.surface,
                       borderRadius: AppRadii.cardRadius,
@@ -183,7 +186,9 @@ class _CoverPreview extends StatelessWidget {
                     child: Icon(
                       AppIcons.forCollection(collection.iconKey),
                       size: 22,
-                      color: sand ? c.thumbnailSandFg : c.thumbnailOliveFg,
+                      color: neutral
+                          ? c.thumbnailNeutralFg
+                          : c.thumbnailPrimaryFg,
                     ),
                   ),
           ),
@@ -223,8 +228,8 @@ class _MiniTypeTile extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Container(
-      width: 30,
-      height: 30,
+      width: AppSpacing.badgeSize,
+      height: AppSpacing.badgeSize,
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: AppRadii.chipRadius,

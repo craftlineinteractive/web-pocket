@@ -90,18 +90,16 @@ class _CollectionsBody extends StatelessWidget {
                 subtitle: AppStrings.collectionsSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               AppSearchField(
                 hint: AppStrings.collectionsSearchHint,
                 radius: AppRadii.lg,
-                onTap: () => AppNavigator.openSearch(
-                  context,
-                  tabIndex: tabIndex,
-                ),
+                onTap: () =>
+                    AppNavigator.openSearch(context, tabIndex: tabIndex),
                 // TODO(logic): open collection filters.
                 onFilterTap: () {},
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
               CollectionStatsStrip(
                 collectionCount: data.collections.length,
                 itemCount: data.itemCount,
@@ -116,7 +114,7 @@ class _CollectionsBody extends StatelessWidget {
                 onCreateTap: () =>
                     AppNavigator.showCreateCollectionSheet(context),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AppSpacing.x14),
             ]),
           ),
         ),
@@ -135,25 +133,26 @@ class _CollectionsBody extends StatelessWidget {
                     crossAxisSpacing: AppSpacing.gridGap,
                     mainAxisExtent: cardExtent,
                   ),
-                  delegate: SliverChildBuilderDelegate(
-                    (BuildContext context, int index) {
-                      final Collection collection = data.collections[index];
-                      return CollectionGridCard(
-                        collection: collection,
-                        itemCount: data.countInCollection(collection.id),
-                        previewItems:
-                            data.previewItemsInCollection(collection.id),
-                        onTap: () => AppNavigator.openCollection(
-                          context,
-                          collection.id,
-                          tabIndex: tabIndex,
-                        ),
-                        // TODO(logic): open collection options menu.
-                        onMoreTap: () {},
-                      );
-                    },
-                    childCount: data.collections.length,
-                  ),
+                  delegate: SliverChildBuilderDelegate((
+                    BuildContext context,
+                    int index,
+                  ) {
+                    final Collection collection = data.collections[index];
+                    return CollectionGridCard(
+                      collection: collection,
+                      itemCount: data.countInCollection(collection.id),
+                      previewItems: data.previewItemsInCollection(
+                        collection.id,
+                      ),
+                      onTap: () => AppNavigator.openCollection(
+                        context,
+                        collection.id,
+                        tabIndex: tabIndex,
+                      ),
+                      // TODO(logic): open collection options menu.
+                      onMoreTap: () {},
+                    );
+                  }, childCount: data.collections.length),
                 )
               : SliverList.separated(
                   itemCount: data.collections.length,

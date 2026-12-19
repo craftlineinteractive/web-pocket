@@ -41,11 +41,9 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
               children: <Widget>[
                 Text(
                   AppStrings.createCollectionNameLabel,
-                  style: context.text.fieldLabel.copyWith(
-                    color: c.textPrimary,
-                  ),
+                  style: context.text.fieldLabel.copyWith(color: c.textPrimary),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.xxs),
                 Text(
                   AppStrings.createCollectionNameRequired,
                   style: context.text.fieldLabel.copyWith(
@@ -55,9 +53,9 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: AppSpacing.x6),
             Container(
-              height: 44,
+              height: AppSpacing.compactFieldHeight,
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
               decoration: BoxDecoration(
                 color: c.surfaceAlt,
@@ -67,12 +65,10 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
               child: Row(
                 children: <Widget>[
                   Icon(AppIcons.folder, size: 20, color: c.textSecondary),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSpacing.x10),
                   Expanded(
                     child: TextField(
-                      style: context.text.bodyMd.copyWith(
-                        color: c.textPrimary,
-                      ),
+                      style: context.text.bodyMd.copyWith(color: c.textPrimary),
                       cursorColor: c.primary,
                       textInputAction: TextInputAction.next,
                       decoration: _fieldDecoration(
@@ -104,14 +100,12 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
-                    style: context.text.bodySm.copyWith(
-                      color: c.textTertiary,
-                    ),
+                    style: context.text.bodySm.copyWith(color: c.textTertiary),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: AppSpacing.x6),
             Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.x14,
@@ -141,8 +135,8 @@ class _CreateCollectionSheetState extends State<CreateCollectionSheet> {
             const SizedBox(height: AppSpacing.xs),
             Row(
               children: <Widget>[
-                for (final String key in AppIcons.collectionPickerKeys) ...<
-                    Widget>[
+                for (final String key
+                    in AppIcons.collectionPickerKeys) ...<Widget>[
                   if (key != AppIcons.collectionPickerKeys.first)
                     const SizedBox(width: AppSpacing.xs),
                   Expanded(

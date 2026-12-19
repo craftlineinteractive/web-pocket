@@ -65,7 +65,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Icon(widget.icon, size: widget.iconSize, color: c.onPrimary),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.xs),
             Flexible(
               child: Text(
                 widget.label,

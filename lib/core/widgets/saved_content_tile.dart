@@ -64,7 +64,10 @@ class SavedContentTile extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: appCardDecoration(context).copyWith(
               border: highlighted
-                  ? Border.all(color: c.primary, width: 1.5)
+                  ? Border.all(
+                      color: c.primary,
+                      width: AppSpacing.focusBorderWidth,
+                    )
                   : null,
             ),
             child: Row(
@@ -73,22 +76,17 @@ class SavedContentTile extends StatelessWidget {
                   type: item.type,
                   size: thumbnailSize,
                   radius: thumbnailRadius,
-                  badgeIcon:
-                      showThumbnailBadge ? TypeThumbnail.iconFor(item.type) : null,
+                  badgeIcon: showThumbnailBadge
+                      ? TypeThumbnail.iconFor(item.type)
+                      : null,
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: AppSpacing.x14),
                 Expanded(
                   child: badgeAboveTitle
-                      ? _S04TextColumn(
-                          item: item,
-                          metaText: metaText,
-                        )
-                      : _DefaultTextColumn(
-                          item: item,
-                          metaText: metaText,
-                        ),
+                      ? _S04TextColumn(item: item, metaText: metaText)
+                      : _DefaultTextColumn(item: item, metaText: metaText),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.xxs),
                 Builder(
                   builder: (BuildContext buttonContext) {
                     return IconButton(
@@ -137,11 +135,11 @@ class _DefaultTextColumn extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: context.text.itemTitle.copyWith(color: c.textPrimary),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSpacing.xxs),
         Row(
           children: <Widget>[
             Flexible(child: TypeBadge(type: item.type)),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.xs),
             Flexible(
               child: Text(
                 metaText,
@@ -172,14 +170,14 @@ class _S04TextColumn extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         TypeBadge(type: item.type, tinted: false),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSpacing.xxs),
         Text(
           item.title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: context.text.itemTitle.copyWith(color: c.textPrimary),
         ),
-        const SizedBox(height: 2),
+        const SizedBox(height: AppSpacing.x2),
         Text(
           metaText,
           maxLines: 1,

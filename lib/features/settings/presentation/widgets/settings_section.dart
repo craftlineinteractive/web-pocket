@@ -42,7 +42,12 @@ class SettingsSection extends StatelessWidget {
           child: Column(
             children: <Widget>[
               for (int i = 0; i < children.length; i++) ...<Widget>[
-                if (i > 0) Divider(height: 1, thickness: 1, color: c.divider),
+                if (i > 0)
+                  Divider(
+                    height: AppSpacing.hairline,
+                    thickness: AppSpacing.dividerThickness,
+                    color: c.divider,
+                  ),
                 children[i],
               ],
             ],

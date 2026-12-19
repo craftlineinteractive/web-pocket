@@ -6,9 +6,6 @@ class Tag {
   final String name;
 
   factory Tag.fromJson(Map<String, dynamic> json) {
-    return Tag(
-      id: json['id'] as String,
-      name: json['name'] as String,
-    );
+    return Tag(id: json['id'] as String, name: json['name'] as String);
   }
 }

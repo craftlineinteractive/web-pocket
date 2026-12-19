@@ -30,14 +30,11 @@ class ContentPreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final bool sand = TypeThumbnail.usesSandTint(item.type);
+    final bool neutral = TypeThumbnail.usesNeutralTint(item.type);
     final String typeLabel = TypeBadge.labelFor(item.type).toUpperCase();
 
     return Container(
-      decoration: appCardDecoration(
-        context,
-        radius: AppRadii.largeCardRadius,
-      ),
+      decoration: appCardDecoration(context, radius: AppRadii.largeCardRadius),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,12 +46,16 @@ class ContentPreviewCard extends StatelessWidget {
               children: <Widget>[
                 Positioned.fill(
                   child: ColoredBox(
-                    color: sand ? c.thumbnailSandBg : c.thumbnailOliveBg,
+                    color: neutral
+                        ? c.thumbnailNeutralBg
+                        : c.thumbnailPrimaryBg,
                     child: Center(
                       child: Icon(
                         AppIcons.forItemType(item.type),
                         size: 56,
-                        color: sand ? c.thumbnailSandFg : c.thumbnailOliveFg,
+                        color: neutral
+                            ? c.thumbnailNeutralFg
+                            : c.thumbnailPrimaryFg,
                       ),
                     ),
                   ),
@@ -80,7 +81,7 @@ class ContentPreviewCard extends StatelessWidget {
                           size: 14,
                           color: c.primary,
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: AppSpacing.xxs),
                         Text(
                           typeLabel,
                           maxLines: 1,
@@ -116,25 +117,23 @@ class ContentPreviewCard extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.xs),
                     Container(
-                      width: 6,
-                      height: 6,
+                      width: AppSpacing.dotSize,
+                      height: AppSpacing.dotSize,
                       decoration: BoxDecoration(
                         color: c.primary,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.xxs),
                     Text(
                       '${AppStrings.contentDetailsSavedPrefix} '
                       '${item.savedAtLabel}',
                       maxLines: 1,
-                      style: context.text.meta.copyWith(
-                        color: c.textSecondary,
-                      ),
+                      style: context.text.meta.copyWith(color: c.textSecondary),
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   item.title,
                   maxLines: 2,
@@ -160,18 +159,16 @@ class ContentPreviewCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
                         Icon(AppIcons.link, size: 15, color: c.primary),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: AppSpacing.x6),
                         Flexible(
                           child: Text(
                             _displayUrl(item.url!),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.text.chip.copyWith(
-                              color: c.primary,
-                            ),
+                            style: context.text.chip.copyWith(color: c.primary),
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: AppSpacing.x6),
                         Icon(
                           AppIcons.openInNew,
                           size: 13,

@@ -42,10 +42,8 @@ abstract final class AppNavigator {
   }) {
     return Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) => ContentDetailsScreen(
-          itemId: itemId,
-          tabIndex: tabIndex,
-        ),
+        builder: (_) =>
+            ContentDetailsScreen(itemId: itemId, tabIndex: tabIndex),
       ),
     );
   }
@@ -87,9 +85,7 @@ abstract final class AppNavigator {
   /// Pushes S10 Subscription / paywall.
   static Future<void> openSubscription(BuildContext context) {
     return Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => const SubscriptionScreen(),
-      ),
+      MaterialPageRoute<void>(builder: (_) => const SubscriptionScreen()),
     );
   }
 

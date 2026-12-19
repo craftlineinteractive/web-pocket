@@ -27,11 +27,7 @@ import 'widgets/content_quick_actions.dart';
 /// offline type placeholder, never a network image. "More Information" expands
 /// as purely visual state; every non-navigation tap is a `TODO(logic)` stub.
 class ContentDetailsScreen extends StatefulWidget {
-  const ContentDetailsScreen({
-    required this.itemId,
-    this.tabIndex,
-    super.key,
-  });
+  const ContentDetailsScreen({required this.itemId, this.tabIndex, super.key});
 
   final String itemId;
   final ValueNotifier<int>? tabIndex;

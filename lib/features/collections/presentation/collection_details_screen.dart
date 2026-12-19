@@ -65,15 +65,15 @@ class _CollectionDetailsScreenState extends State<CollectionDetailsScreen> {
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        final Collection? collection =
-            data.collectionById(widget.collectionId);
+        final Collection? collection = data.collectionById(widget.collectionId);
         if (collection == null) {
           return _NotFound(
             onProTap: () => AppNavigator.openSubscription(context),
           );
         }
-        final List<SavedItem> items =
-            data.itemsInCollection(widget.collectionId);
+        final List<SavedItem> items = data.itemsInCollection(
+          widget.collectionId,
+        );
         return Scaffold(
           body: Column(
             children: <Widget>[
@@ -82,7 +82,7 @@ class _CollectionDetailsScreenState extends State<CollectionDetailsScreen> {
                 subtitle: items.length == 1
                     ? '1 ${AppStrings.collectionDetailsSavedItemSingular}'
                     : '${items.length} '
-                        '${AppStrings.collectionDetailsSavedItemsSuffix}',
+                          '${AppStrings.collectionDetailsSavedItemsSuffix}',
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
               Expanded(
@@ -183,7 +183,7 @@ class _CollectionDetailsBody extends StatelessWidget {
                 selectedIndex: selectedFilter,
                 onSelected: onFilterSelected,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               CollectionItemsToolbar(
                 itemCount: items.length,
                 isGrid: isGrid,
@@ -191,7 +191,7 @@ class _CollectionDetailsBody extends StatelessWidget {
                 // TODO(logic): open sort menu for collection items.
                 onSortTap: () {},
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
             ]),
           ),
         ),
@@ -233,7 +233,7 @@ class _CollectionDetailsBody extends StatelessWidget {
                 final SavedItem item = items[index];
                 final String meta = item.source != null
                     ? '${item.source}${AppStrings.metaSeparator}'
-                        '${item.savedAtLabel}'
+                          '${item.savedAtLabel}'
                     : '${AppStrings.savedPrefix} ${item.savedAtLabel}';
                 return SavedContentTile(
                   item: item,
@@ -268,10 +268,7 @@ class _NotFound extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: <Widget>[
-          AppBackHeader(
-            title: AppStrings.navCollections,
-            onProTap: onProTap,
-          ),
+          AppBackHeader(title: AppStrings.navCollections, onProTap: onProTap),
           Expanded(
             child: Center(
               child: Padding(

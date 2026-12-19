@@ -1080,3 +1080,218 @@ from Dark.
 - **Build log status**: B4 commits 0-9 logged (`2d78ab1`, `3d66732`,
   `dba50e5`, `a76089a`, `6acf2a8`, `55ea3da`, `efa3130`, `4375dab`,
   `1a9523f`, `eb0b9d4`, and this commit).
+## B5 - Final palette, polish and visual QA
+
+### B5 Commit 1 - `feat(theme): apply final blue palette and remove old palettes`
+
+- **Files**: `lib/core/theme/app_colors.dart`, `lib/core/theme/app_theme.dart`,
+  `lib/app/app.dart`, `lib/core/theme/palettes/*` (deleted),
+  `docs/restyle_previews/contrast_check.py`,
+  `docs/restyle_previews/contrast_report.txt`, `docs/BUILD_LOG.md`.
+- **Changes**:
+  - Final palette = candidate B (iOS-style blue): values are now directly in
+    `AppColors.light` / `AppColors.dark`. Deleted `palettes/` (app_palette,
+    candidate A, B, C) and removed `AppPaletteId`, `AppPalette.active` and the
+    `APP_PALETTE` dart-define. Preview images in `docs/restyle_previews/`
+    stay as history.
+  - One color adjusted after the contrast check: light `textTertiary`
+    `#7C7C86` -> `#6B6B75` (was 3.58:1 on `surfaceAlt` and 3.86:1 on
+    `background`; now 4.57:1 and 4.93:1). All other hex values unchanged.
+  - `AppTheme.overlayStyle(Brightness)` sets status bar (transparent, dark/light
+    icons) and navigation bar (`background` color, matching icon brightness)
+    from the palette; `AppBarTheme` uses it and `app.dart` wraps the app in
+    `AnnotatedRegion<SystemUiOverlayStyle>` so tabs without an AppBar follow
+    the theme too.
+  - `contrast_check.py` reads only `app_colors.dart` light/dark. It now also
+    measures `textTertiary`, hover button, error text, Go Pro chip (normal and
+    S09 soft), POPULAR pill, selected nav indicator and tooltip.
+- **Contrast result**: ALL CHECKS PASS, light and dark (report in
+  `docs/restyle_previews/contrast_report.txt`).
+- **Verification**: `flutter analyze` clean, 21/21 tests pass. Emulator
+  (release APK, 1440x3120 @ 560dpi) S01 light `/tmp/b5c1_s01_light.png` and
+  dark `/tmp/b5c1_s01_dark.png`: blue palette applied in both themes; status
+  bar icons dark on light / light on dark; navigation bar background and
+  icons follow the palette in both themes.
+- **Deviation**: none.
+### B5 Commit 2 - `refactor(theme): rename legacy color fields and remove preview switch`
+
+- **Files**: `lib/core/theme/app_colors.dart`,
+  `lib/core/widgets/collection_card.dart`, `lib/core/widgets/type_badge.dart`,
+  `lib/core/widgets/type_thumbnail.dart`,
+  `lib/features/collections/presentation/widgets/collection_grid_card.dart`,
+  `lib/features/collections/presentation/widgets/collection_stats_strip.dart`,
+  `lib/features/library/presentation/widgets/content_preview_card.dart`,
+  `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `thumbnailOliveBg/Fg` -> `thumbnailPrimaryBg/Fg`;
+    `thumbnailSandBg/Fg` -> `thumbnailNeutralBg/Fg`.
+  - `TypeThumbnail.usesSandTint` -> `usesNeutralTint`; local flags
+    `sand` -> `neutral` in the thumbnail/card widgets; comments updated.
+  - Preview switch: already removed in commit 1 (no `AppPalette`,
+    `APP_PALETTE`, `candidate` ids left).
+- **Search result**: `grep -rniE "olive|sand|candidate_?a|b|c|AppPalette|APP_PALETTE"`
+  over `lib/` and `test/` Dart files: **0 matches**. Repo-wide (excluding
+  `docs/restyle_previews/`, `docs/BUILD_LOG.md`, `web pocket mockups/`,
+  `build/`): 0 matches.
+- **Verification**: `flutter analyze` clean, 21/21 tests pass,
+  `contrast_check.py` exit 0. Emulator S01 light and dark before/after pixel
+  diff (crop 0,140..1440,2940): IDENTICAL both themes (pure rename).
+- **Deviation**: none.
+### B5 Commit 3 - `fix(ui): icon-only sort control on narrow widths for S03 and S04`
+
+- **Files**: `lib/core/widgets/toolbar_sort_button.dart` (new),
+  `lib/features/collections/presentation/widgets/collections_section_controls.dart`,
+  `lib/features/collections/presentation/widgets/collection_items_toolbar.dart`,
+  `lib/core/constants/app_icons.dart` (`sort = Icons.sort`),
+  `lib/core/constants/app_strings.dart` (`sortTooltip = 'Sort'`),
+  `lib/core/theme/app_spacing.dart` (`compactToolbarWidth = 380`),
+  `docs/BUILD_LOG.md`.
+- **Changes**:
+  - New shared `ToolbarSortButton`: wide layout keeps the current label +
+    chevron (capped at `sortControlMaxWidth`); compact layout is a 48dp
+    icon-only `IconButton` with tooltip "Sort" and semantics label
+    "Sort: <current sort>".
+  - S03 and S04 toolbars use `compactSort` when screen width <
+    `AppSpacing.compactToolbarWidth` (380dp). At text scale > 1.15 the
+    toolbar switches to a `Wrap` so controls move to a second line instead
+    of overflowing.
+  - Sort button padding set to zero and chevron 16dp so the S04 title
+    "Collection Items" fits in full at 411dp (B4 had it truncating).
+- **Verification**: `flutter analyze` clean, 21/21 tests pass (overflow matrix
+  includes 360x640, 412x915, 411x851 at scale 1.0 and 1.3, light and dark).
+  Emulator (release APK):
+  - 411dp scale 1.0 light: S03 "My Collections 8 Recently Updated [grid|list]"
+    and S04 "Collection Items 12 items Recently Saved [grid|list]" single line,
+    full titles. Dark: S03/S04 same layout, palette applied.
+  - 360dp scale 1.0 light and dark: S03 "My Collections 8 [sort icon]
+    [grid|list]" and S04 "Collection Items 12 items [sort icon] [grid|list]"
+    single line, full titles, no truncation.
+  - 360dp scale 1.3 light: S03 and S04 wrap the view toggle to a second line,
+    no overflow.
+- **Deviation**: S04 at 411dp also needed the sort button padding/chevron
+  trim to show the full title (B4 log said it fit; the screenshot showed
+  "Collection Ite..."). Logged as fixed.
+### B5 Commit 4 - `refactor(ui): split subscription screen and tokenize component sizes`
+
+- **Files**: `lib/features/pro/presentation/subscription_screen.dart`,
+  `lib/features/pro/presentation/widgets/subscription_hero.dart` (new),
+  `lib/features/pro/presentation/widgets/subscription_footer.dart` (new),
+  `lib/core/theme/app_spacing.dart` (33 new geometry tokens),
+  plus 22 widget/screen files that now read those tokens instead of
+  literals (`app_bottom_nav`, `app_bottom_sheet`, `collection_picker_row`,
+  `empty_state`, `item_action_menu`, `pro_chip`, `saved_content_tile`,
+  `screen_header`, `create_collection_sheet`, `collection_cover_card`,
+  `collection_grid_card`, `collection_stats_strip`, `content_preview_card`,
+  `plan_option_card`, `search_filter_accordion`, `search_input_field`,
+  `settings_tile`, and all `SizedBox` gap literals mapped to existing
+  spacing tokens), `docs/BUILD_LOG.md`.
+- **Changes**:
+  - `subscription_screen.dart` split from 385 to 267 lines: hero + section
+    header moved to `SubscriptionHero` / `SubscriptionSectionHeader`, legal
+    links moved to `SubscriptionLegalFooter`. No behavior or copy change.
+  - New `AppSpacing` tokens (values unchanged): `hairline`, `dividerThickness`,
+    `focusBorderWidth`, `selectedBorderWidth`, `dragHandleWidth/Height`
+    (40x4), `menuWidth` (224), `iconWellSize` (44), `compactFieldHeight`
+    (44), `gridCardHeight` (88), `compactMinButtonWidth/Height` (44x40),
+    `emptyStateIconSize` (56), `emptyStateMaxWidth` (260),
+    `pickerRowMinHeight` (36), `proChipHeight` (32), `badgeSize` (30),
+    `statIconSize` (28), `dotSize` (6), `renewalNoteMaxWidth` (320),
+    `heroSubtitleMaxWidth` (300), `heroDotSize` (14), `heroDotOffset` (4),
+    `planRadioSize` (20), `planRadioInnerSize` (10), `popularPillOffset`
+    (10), `accordionMinHeight` (40), `searchActionSize` (44),
+    `searchClearSize` (28), `searchDividerHeight` (16),
+    `searchActionRadius` (22), `settingsValueMaxWidth` (110),
+    `navInkRadius` (32).
+  - Remaining literal geometry outside the theme: only `right: 0` /
+    `bottom: 0` (zero offsets) and TextStyle `height:` line-height
+    multipliers (1.3, 1.45, 1.5), which are typography, not geometry.
+- **File sizes**: `app_strings.dart` 304 lines, `app_typography.dart` 351
+  lines. Both are plain token/lookup tables; splitting would be artificial,
+  so they stay over 300 (brief allows this). Every other file is under 300
+  (`subscription_screen.dart` 267).
+- **Verification**: `flutter analyze` clean, 21/21 tests pass. Pixel diff of
+  all 10 screens at 411dp, light and dark, release APK, before vs after
+  this commit (status bar clock excluded): 9/10 light + 10/10 dark screens
+  IDENTICAL. The one light diff was `s07_search`: the "before" capture
+  missed the tap and showed Home; the "after" capture shows the real Search
+  screen, and its dark before/after pair is IDENTICAL. No pixel change
+  from the token move.
+### B5 Commit 5 - (skipped) `fix(ui): visual QA fixes`
+
+- Visual QA of all 10 screens at 411dp and 360x640dp, light and dark
+  (40 captures in `docs/restyle_previews/final/`) found no new real bug
+  that needs a code change. The only real bug found in this batch (S04
+  toolbar title truncation at 411dp) was already fixed in commit 3.
+- The remaining findings are pre-existing copy-length ellipses and by-design
+  scrolling/overlap; they are listed as open items in the QA table below.
+  No commit was made for this step.
+
+### B5 Commit 6 - `test: update tests and build log`
+
+- **Files**: `docs/restyle_previews/final/` (new, 40 PNGs: 10 screens x
+  light/dark x 411dp/360x640dp), `docs/BUILD_LOG.md`.
+- **Tests**: no test file change was needed. The B4 overflow matrix already
+  covers all 10 screens at 360x640, 412x915 and 411x851, text scale 1.0 and
+  1.3, light and dark. `flutter analyze` clean, 21/21 tests pass.
+- **Final QA captures**: `final/411_light`, `final/411_dark`,
+  `final/360_light`, `final/360_dark`, 1440x3120 @ 560dpi for 411dp runs and
+  720x1280 @ 320dpi for 360dp runs. Every image was inspected.
+- **QA findings table** (screen | theme | issue | status):
+  - S04 | both | "Collection Items" title truncated to "Collection Ite..." at
+    411dp | FIXED in commit 3 (sort button padding/chevron trimmed).
+  - S03/S04 | both | title truncated at 360dp after adding sort label |
+    FIXED in commit 3 (icon-only sort below 380dp).
+  - S03/S04 | both | toolbar overflow at text scale 1.3 | FIXED in commit 3
+    (toolbar wraps to a second line).
+  - S01/S02 | light/dark | last filter chip is cut at the right edge | open,
+    by design: horizontal scroll row, same as mockup.
+  - S01/S02/S04/S05 | both | long item/collection titles end with "..." on
+    narrow widths | open, by design (single-line ellipsis, full text in S05).
+  - S03/S04 | both | grid card descriptions and S04 subtitle "Updated
+    recently" ellipsize | open, by design (single-line ellipsis).
+  - S06 | both | pasted URL is clipped at "Paste" (no ellipsis) | open,
+    pre-existing (single-line editable field, scrolls with cursor).
+  - S09 | both | row subtitles "Choose how the applicatio..." and "View and
+    manage application stora..." ellipsize at 411dp | open, pre-existing
+    (copy is longer than mockup; copy change out of scope).
+  - S10 | both | POPULAR pill sits on the yearly card's top border and
+    overlaps the title line at 360dp | open, matches mockup offset (-10dp);
+    still readable, both themes contrast passes.
+  - S10 | light/dark | "Restore Purchases" / benefits / plans / Continue
+    spacing and alignments | no issue.
+  - S08 sheet over S03 | both | sheet corners, drag handle, 6-icon picker |
+    no issue.
+  - Status/navigation bars | light/dark | icons and nav bar follow palette in
+    all 10 screens | no issue.
+  - Contrast | light/dark | all pairs pass (report file) | no issue.
+- **Emulator checks (release APK, 1440x3120 @ 560dpi, default palette)**:
+  - S06 opened from S04: shows "Reading List / 12 items saved" preselected
+    (`/tmp/v_s06_from_s04_bottom.png`).
+  - S06 opened from S01: shows empty picker "Select a collection / No
+    collection selected" (`/tmp/v_s06_from_s01_bottom.png`).
+  - Predictive back S05 -> S02: gesture navigation enabled; slow left-edge
+    swipe on S05 shows the Android back preview pill (round left chevron) and
+    the screen inset during the drag, release returns to S02 Saved
+    (`/tmp/v_back_mid.png`, `/tmp/v_back_after.png`). Logcat:
+    `ShellBackPreview onGestureFinished() mTriggerBack == true`,
+    `CoreBackPreview onBackNavigationDone backType=4`. The transition is a
+    live preview state, not a frame-by-frame animation check.
+  - Airplane mode ON: all 10 screens open with no network error (captures in
+    temp `airplane_411_light/`). Airplane mode OFF afterwards.
+  - Emulator reset: size/density reset (1440x3120 @ 560dpi), night `no`,
+    font scale 1.0, airplane mode off, navigation overlay back to the
+    original three-button state.
+- **Final audit (lib/, excluding `lib/core/theme/` and
+  `lib/core/constants/app_icons.dart`)**:
+  - literal `EdgeInsets` numbers: 0 (all use AppSpacing tokens; grep hits
+    are token names like `x14`)
+  - `Radius.circular`: 0; raw `Color(`/`Colors.`: 0; literal `fontSize`: 0
+  - raw `Icons.`/`IconData(`: 0 (grep hits are `AppIcons.`)
+  - blur: 0; Cupertino: 0
+  - geometry literals remaining: `right: 0`, `bottom: 0` (zero offsets) and
+    TextStyle `height:` line-height multipliers 1.3 / 1.45 / 1.5
+  - files over ~300 lines: `app_strings.dart` 304, `app_typography.dart` 351
+    (plain token tables, splitting would be artificial)
+- **TODO(logic) count**: 58 in `lib/` (S09 settings 15, S06 save 7 +
+  widgets 3, S05 content details 7, item action menu 6, S04 4, S10 3 + footer
+  2, S02 3, S03 3, S07 2 + accordion 1, S01 1, S08 1).

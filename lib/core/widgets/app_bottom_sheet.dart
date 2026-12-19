@@ -46,8 +46,8 @@ class AppBottomSheet extends StatelessWidget {
                       bottom: AppSpacing.x6,
                     ),
                     child: Container(
-                      width: 40,
-                      height: 4,
+                      width: AppSpacing.dragHandleWidth,
+                      height: AppSpacing.dragHandleHeight,
                       decoration: BoxDecoration(
                         color: c.border,
                         borderRadius: AppRadii.pillRadius,
@@ -81,7 +81,7 @@ class AppBottomSheet extends StatelessWidget {
                                 ),
                               ),
                               if (subtitle != null) ...<Widget>[
-                                const SizedBox(height: 2),
+                                const SizedBox(height: AppSpacing.x2),
                                 Text(
                                   subtitle!,
                                   maxLines: 2,
@@ -97,8 +97,7 @@ class AppBottomSheet extends StatelessWidget {
                       ),
                       const SizedBox(width: AppSpacing.xs),
                       IconButton(
-                        onPressed:
-                            onClose ?? () => Navigator.of(context).pop(),
+                        onPressed: onClose ?? () => Navigator.of(context).pop(),
                         tooltip: AppStrings.closeTooltip,
                         iconSize: 18,
                         style: IconButton.styleFrom(

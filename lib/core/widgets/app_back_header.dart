@@ -74,13 +74,14 @@ class AppBackHeader extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: (largeTitle
-                              ? context.text.backHeaderTitle
-                              : context.text.headlineSm)
-                          .copyWith(color: c.textPrimary),
+                      style:
+                          (largeTitle
+                                  ? context.text.backHeaderTitle
+                                  : context.text.headlineSm)
+                              .copyWith(color: c.textPrimary),
                     ),
                     if (subtitle != null) ...<Widget>[
-                      const SizedBox(height: 1),
+                      const SizedBox(height: AppSpacing.hairline),
                       Text(
                         subtitle!,
                         maxLines: 1,

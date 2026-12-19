@@ -26,12 +26,11 @@ class ProChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
     final Color background = soft ? c.surfaceAlt : c.primaryContainer;
-    final Color border = soft
-        ? c.border
-        : c.primary.withValues(alpha: 0.2);
+    final Color border = soft ? c.border : c.primary.withValues(alpha: 0.2);
     final TextStyle labelStyle =
-        (soft ? context.text.proChipLarge : context.text.proChip)
-            .copyWith(color: c.primary);
+        (soft ? context.text.proChipLarge : context.text.proChip).copyWith(
+          color: c.primary,
+        );
 
     return Semantics(
       button: true,
@@ -43,7 +42,7 @@ class ProChip extends StatelessWidget {
           onTap: onTap,
           customBorder: const StadiumBorder(),
           child: Container(
-            height: 32,
+            height: AppSpacing.proChipHeight,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             alignment: Alignment.center,
             child: Row(

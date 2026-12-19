@@ -33,7 +33,7 @@ class SaveDetailsSection extends StatelessWidget {
           AppStrings.saveTitleLabel.toUpperCase(),
           style: context.text.uppercaseLabel.copyWith(color: c.textTertiary),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppSpacing.x6),
         AppTextField(
           controller: titleController,
           hint: AppStrings.saveTitleHint,
@@ -45,7 +45,7 @@ class SaveDetailsSection extends StatelessWidget {
           AppStrings.saveDescriptionLabel.toUpperCase(),
           style: context.text.uppercaseLabel.copyWith(color: c.textTertiary),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppSpacing.x6),
         AppTextField(
           controller: descriptionController,
           hint: AppStrings.saveDescriptionHint,

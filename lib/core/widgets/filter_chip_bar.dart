@@ -26,27 +26,40 @@ class FilterOption {
 const List<FilterOption> kFilterOptions = <FilterOption>[
   FilterOption(label: AppStrings.filterAll, icon: AppIcons.gridView),
   FilterOption(
-      label: AppStrings.filterLinks, icon: AppIcons.link, type: ItemType.website),
+    label: AppStrings.filterLinks,
+    icon: AppIcons.link,
+    type: ItemType.website,
+  ),
   FilterOption(
-      label: AppStrings.filterSocial,
-      icon: AppIcons.chatBubbleOutline,
-      type: ItemType.social),
+    label: AppStrings.filterSocial,
+    icon: AppIcons.chatBubbleOutline,
+    type: ItemType.social,
+  ),
   FilterOption(
-      label: AppStrings.filterVideos,
-      icon: AppIcons.playCircleOutline,
-      type: ItemType.video),
+    label: AppStrings.filterVideos,
+    icon: AppIcons.playCircleOutline,
+    type: ItemType.video,
+  ),
   FilterOption(
-      label: AppStrings.filterImages, icon: AppIcons.image, type: ItemType.image),
+    label: AppStrings.filterImages,
+    icon: AppIcons.image,
+    type: ItemType.image,
+  ),
   FilterOption(
-      label: AppStrings.filterArticles,
-      icon: AppIcons.article,
-      type: ItemType.article),
+    label: AppStrings.filterArticles,
+    icon: AppIcons.article,
+    type: ItemType.article,
+  ),
   FilterOption(
-      label: AppStrings.filterNotes, icon: AppIcons.description, type: ItemType.note),
+    label: AppStrings.filterNotes,
+    icon: AppIcons.description,
+    type: ItemType.note,
+  ),
   FilterOption(
-      label: AppStrings.filterOther,
-      icon: AppIcons.moreHoriz,
-      type: ItemType.custom),
+    label: AppStrings.filterOther,
+    icon: AppIcons.moreHoriz,
+    type: ItemType.custom,
+  ),
 ];
 
 /// Horizontally scrolling filter chips (MOCKUP.md 4.5).
@@ -85,7 +98,7 @@ class FilterChipBar extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.zero,
         itemCount: options.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
         itemBuilder: (BuildContext context, int index) {
           final FilterOption option = options[index];
           final bool selected = index == selectedIndex;
@@ -145,20 +158,17 @@ class _FilterChip extends StatelessWidget {
             padding: EdgeInsets.symmetric(
               horizontal: pill && !selected ? 12 : 14,
             ),
-            decoration: BoxDecoration(
-              color: background,
-              borderRadius: radius,
-            ),
+            decoration: BoxDecoration(color: background, borderRadius: radius),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 if (showCheck) ...<Widget>[
                   Icon(AppIcons.check, size: 16, color: foreground),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSpacing.x6),
                 ],
                 if (showIcons) ...<Widget>[
                   Icon(option.icon, size: 16, color: foreground),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSpacing.x6),
                 ],
                 Text(
                   option.label,

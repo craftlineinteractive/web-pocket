@@ -41,12 +41,9 @@ class SettingsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final TextStyle valueStyle = (compactValue
-            ? context.text.bodySm
-            : context.text.labelMediumStrong)
-        .copyWith(
-          color: valueEmphasis ? c.textSecondary : c.textTertiary,
-        );
+    final TextStyle valueStyle =
+        (compactValue ? context.text.bodySm : context.text.labelMediumStrong)
+            .copyWith(color: valueEmphasis ? c.textSecondary : c.textTertiary);
 
     return Semantics(
       button: trailing == null,
@@ -81,16 +78,18 @@ class SettingsTile extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: context.text.resultTitle
-                          .copyWith(color: c.textPrimary),
+                      style: context.text.resultTitle.copyWith(
+                        color: c.textPrimary,
+                      ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSpacing.x2),
                     Text(
                       subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: context.text.bodySm
-                          .copyWith(color: c.textSecondary),
+                      style: context.text.bodySm.copyWith(
+                        color: c.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -104,7 +103,9 @@ class SettingsTile extends StatelessWidget {
                   children: <Widget>[
                     if (value != null)
                       ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 110),
+                        constraints: const BoxConstraints(
+                          maxWidth: AppSpacing.settingsValueMaxWidth,
+                        ),
                         child: Text(
                           value!,
                           maxLines: 1,
@@ -112,7 +113,7 @@ class SettingsTile extends StatelessWidget {
                           style: valueStyle,
                         ),
                       ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacing.xxs),
                     Icon(
                       AppIcons.chevronRight,
                       size: 19,

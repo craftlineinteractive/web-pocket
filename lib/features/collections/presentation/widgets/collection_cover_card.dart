@@ -34,15 +34,13 @@ class CollectionCoverCard extends StatelessWidget {
     final String countLabel = itemCount == 1
         ? '$itemCount ${AppStrings.collectionDetailsSavedItemSingular}'
         : '$itemCount ${AppStrings.collectionDetailsSavedItemsSuffix}';
-    final String meta = '$countLabel${AppStrings.metaSeparator}'
+    final String meta =
+        '$countLabel${AppStrings.metaSeparator}'
         '${AppStrings.collectionDetailsUpdatedRecently}';
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: appCardDecoration(
-        context,
-        radius: AppRadii.largeCardRadius,
-      ),
+      decoration: appCardDecoration(context, radius: AppRadii.largeCardRadius),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -51,8 +49,8 @@ class CollectionCoverCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Container(
-                width: 44,
-                height: 44,
+                width: AppSpacing.iconWellSize,
+                height: AppSpacing.iconWellSize,
                 decoration: BoxDecoration(
                   color: c.primaryContainer,
                   borderRadius: AppRadii.cardRadius,
@@ -77,7 +75,7 @@ class CollectionCoverCard extends StatelessWidget {
                         color: c.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSpacing.x2),
                     Text(
                       meta,
                       maxLines: 1,
@@ -106,7 +104,11 @@ class CollectionCoverCard extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.sm),
-          Divider(height: 1, thickness: 1, color: c.divider),
+          Divider(
+            height: AppSpacing.hairline,
+            thickness: AppSpacing.dividerThickness,
+            color: c.divider,
+          ),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: <Widget>[

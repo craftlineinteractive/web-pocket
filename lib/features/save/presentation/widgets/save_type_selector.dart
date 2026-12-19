@@ -48,7 +48,7 @@ class SaveTypeSelector extends StatelessWidget {
                   onTap: () => onSelected(0),
                 ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AppSpacing.x6),
               Expanded(
                 child: _TypeButton(
                   icon: AppIcons.editNote,
@@ -57,7 +57,7 @@ class SaveTypeSelector extends StatelessWidget {
                   onTap: () => onSelected(1),
                 ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AppSpacing.x6),
               Expanded(
                 child: _TypeButton(
                   icon: AppIcons.addCircle,
@@ -115,7 +115,7 @@ class _TypeButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 Icon(icon, size: 18, color: foreground),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppSpacing.x6),
                 Flexible(
                   child: Text(
                     label,
@@ -123,8 +123,7 @@ class _TypeButton extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: context.text.fieldLabel.copyWith(
                       color: foreground,
-                      fontWeight:
-                          selected ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                     ),
                   ),
                 ),

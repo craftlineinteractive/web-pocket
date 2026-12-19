@@ -42,14 +42,15 @@ class SaveOptionsCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Icon(AppIcons.star, size: 20, color: c.primary),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSpacing.x10),
               Expanded(
                 child: Text(
                   AppStrings.saveAddToFavorites,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: context.text.labelMediumStrong
-                      .copyWith(color: c.textPrimary),
+                  style: context.text.labelMediumStrong.copyWith(
+                    color: c.textPrimary,
+                  ),
                 ),
               ),
               AppSwitch(
@@ -80,10 +81,7 @@ class SaveOptionsCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
               for (final Tag tag in tags)
-                TagChip(
-                  label: tag.name,
-                  onRemove: () => onRemoveTag(tag),
-                ),
+                TagChip(label: tag.name, onRemove: () => onRemoveTag(tag)),
               _AddTagChip(onTap: onAddTagTap),
             ],
           ),
@@ -124,7 +122,7 @@ class _AddTagChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Icon(AppIcons.add, size: 14, color: c.primary),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpacing.xxs),
                 Text(
                   AppStrings.saveAddTag,
                   maxLines: 1,
