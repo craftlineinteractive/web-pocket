@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
@@ -8,14 +9,12 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_back_header.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
+import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/secondary_button.dart';
-import '../../../data/dummy/library_loader.dart';
-import '../../../data/dummy/library_snapshot.dart';
-import '../../../data/models/collection.dart';
 import '../../../data/models/saved_item.dart';
-import '../../../data/models/tag.dart';
+import '../providers/library_providers.dart';
 import 'widgets/content_more_info_card.dart';
 import 'widgets/content_organization_card.dart';
 import 'widgets/content_preview_card.dart';
@@ -23,95 +22,90 @@ import 'widgets/content_quick_actions.dart';
 
 /// S05 - Content Details.
 ///
-/// Single unified Light/Dark layout (conflict row 9). The hero area is a local
-/// offline type placeholder, never a network image. "More Information" expands
-/// as purely visual state; every non-navigation tap is a `TODO(logic)` stub.
-class ContentDetailsScreen extends StatefulWidget {
+/// Reads one item (with its tags and collection name) from the database
+/// through Riverpod. "More Information" expands as purely visual state; every
+/// non-navigation tap is a `TODO(logic)` stub.
+class ContentDetailsScreen extends ConsumerStatefulWidget {
   const ContentDetailsScreen({required this.itemId, this.tabIndex, super.key});
 
   final String itemId;
   final ValueNotifier<int>? tabIndex;
 
   @override
-  State<ContentDetailsScreen> createState() => _ContentDetailsScreenState();
+  ConsumerState<ContentDetailsScreen> createState() =>
+      _ContentDetailsScreenState();
 }
 
-class _ContentDetailsScreenState extends State<ContentDetailsScreen> {
-  late final Future<LibrarySnapshot> _future = LibraryLoader.load();
-
+class _ContentDetailsScreenState extends ConsumerState<ContentDetailsScreen> {
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<LibrarySnapshot>(
-      future: _future,
-      builder: (BuildContext context, AsyncSnapshot<LibrarySnapshot> snap) {
-        final LibrarySnapshot? data = snap.data;
-        if (data == null) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        final SavedItem? item = data.itemById(widget.itemId);
-        if (item == null) {
-          return _NotFound(
-            onProTap: () => AppNavigator.openSubscription(context),
-          );
-        }
-        final Collection? collection = data.collectionById(item.collectionId);
-        final List<Tag> tags = data.tagsFor(item);
+    final AsyncValue<SavedItem?> itemAsync = ref.watch(
+      itemByIdProvider(widget.itemId),
+    );
 
-        return Scaffold(
-          body: Column(
-            children: <Widget>[
-              AppBackHeader(
-                title: AppStrings.contentDetailsTitle,
-                subtitle: AppStrings.contentDetailsSubtitle,
-                largeTitle: false,
-                onProTap: () => AppNavigator.openSubscription(context),
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.screenPadding,
-                    AppSpacing.md,
-                    AppSpacing.screenPadding,
-                    AppSpacing.lg,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      ContentPreviewCard(item: item),
-                      const SizedBox(height: AppSpacing.md),
-                      _ActionsRow(item: item, tabIndex: widget.tabIndex),
-                      const SizedBox(height: AppSpacing.md),
-                      ContentOrganizationCard(
-                        item: item,
-                        tags: tags,
-                        collectionName: collection?.name,
-                        // TODO(logic): open the collection picker for this item.
-                        onCollectionTap: () {},
-                        // TODO(logic): open the tag editor for this item.
-                        onEditTagsTap: () {},
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      ContentMoreInfoCard(item: item),
-                      const SizedBox(height: AppSpacing.md),
-                      ContentQuickActions(
-                        // TODO(logic): delete this item after confirmation.
-                        onDeleteTap: () {},
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+    if (itemAsync.hasError) {
+      return const Scaffold(body: AppErrorView());
+    }
+    if (!itemAsync.hasValue) {
+      return const Scaffold(body: AppLoadingView());
+    }
+
+    final SavedItem? item = itemAsync.requireValue;
+    if (item == null) {
+      return _NotFound(onProTap: () => AppNavigator.openSubscription(context));
+    }
+
+    return Scaffold(
+      body: Column(
+        children: <Widget>[
+          AppBackHeader(
+            title: AppStrings.contentDetailsTitle,
+            subtitle: AppStrings.contentDetailsSubtitle,
+            largeTitle: false,
+            onProTap: () => AppNavigator.openSubscription(context),
           ),
-          bottomNavigationBar: AppBottomNav(
-            selectedIndex: AppNavigator.savedTab,
-            onSelected: (int index) =>
-                AppNavigator.switchTab(context, widget.tabIndex, index),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.screenPadding,
+                AppSpacing.md,
+                AppSpacing.screenPadding,
+                AppSpacing.lg,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  ContentPreviewCard(item: item),
+                  const SizedBox(height: AppSpacing.md),
+                  _ActionsRow(item: item, tabIndex: widget.tabIndex),
+                  const SizedBox(height: AppSpacing.md),
+                  ContentOrganizationCard(
+                    item: item,
+                    tags: item.tags,
+                    collectionName: item.collectionName,
+                    // TODO(logic): open the collection picker for this item.
+                    onCollectionTap: () {},
+                    // TODO(logic): open the tag editor for this item.
+                    onEditTagsTap: () {},
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  ContentMoreInfoCard(item: item),
+                  const SizedBox(height: AppSpacing.md),
+                  ContentQuickActions(
+                    // TODO(logic): delete this item after confirmation.
+                    onDeleteTap: () {},
+                  ),
+                ],
+              ),
+            ),
           ),
-        );
-      },
+        ],
+      ),
+      bottomNavigationBar: AppBottomNav(
+        selectedIndex: AppNavigator.savedTab,
+        onSelected: (int index) =>
+            AppNavigator.switchTab(context, widget.tabIndex, index),
+      ),
     );
   }
 }

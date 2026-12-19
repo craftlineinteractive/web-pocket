@@ -1295,3 +1295,133 @@ from Dark.
 - **TODO(logic) count**: 58 in `lib/` (S09 settings 15, S06 save 7 +
   widgets 3, S05 content details 7, item action menu 6, S04 4, S10 3 + footer
   2, S02 3, S03 3, S07 2 + accordion 1, S01 1, S08 1).
+---
+
+# LOGIC PHASE — BATCH C1: Architecture, Drift Database, Repositories, READ Paths
+
+Date: 2026-12-19
+Branch: `logic/c1-data-layer` (created from `main` at `a1e3f1e merge: B5 palette and polish`; local commits only, never pushed).
+Scope: READ paths only (S01-S05). No write feature, no search filtering, no sorting, no settings persistence, no billing, S06-S10 untouched.
+
+## Step 0 — Pre-flight
+- `git status` on `ui/b5-palette-polish`: clean except untracked `assets/web-pocket.png` (allowed).
+- Merged `ui/b5-palette-polish` into `main` with `--no-ff`, message `merge: B5 palette and polish` (`a1e3f1e`). Branch `logic/c1-data-layer` created from `main`.
+- Baseline before coding: `flutter analyze` 0 issues, `flutter test` 21/21 pass.
+- Toolchain: Flutter 3.50.1 / Dart 3.14.0, `material_ui` 1.12.0.
+- Dependencies added (only the allowed set): `flutter_riverpod` 3.5.0 (pulls `riverpod` 3.5.0), `drift` 2.36.0, `drift_flutter` 0.3.1 (pulls `sqlite3` 3.9.3 with native assets, `sqlite3_flutter_libs` 0.6.0+eol, `path_provider` 2.1.7), `path` 1.9.1, `uuid` 4.7.0; dev: `drift_dev` 2.36.0, `build_runner` 2.17.2. Resolution succeeded with the toolchain and `material_ui`.
+- Toolchain check: minimal Drift table + `dart run build_runner build` generated `*.g.dart`, in-memory host test passed, `flutter build apk --debug` passed. No blocker, no fallback needed.
+- Host SQLite: Drift tests run on this Windows host. `drift_flutter`/`sqlite3` uses native assets and the test runner bundles `build/native_assets/windows/sqlite3.dll`; in-memory `NativeDatabase.memory()` works in `flutter test` with no platform channels (a `sqlite3` DLL is not taken from the system). Widget tests use `DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true)`.
+
+## Confirmed plan and commit list (actual, in order)
+Deviations from the proposed order (explained below):
+1. `1510ca7` `chore(deps): add riverpod, drift and build tooling` — `pubspec.yaml`, `pubspec.lock`.
+2. `cf83d68` `docs: add architecture notes` — `docs/ARCHITECTURE.md` (113 lines).
+3. `dff1593` `feat(db): add Drift schema, DAOs and schema dump` — `lib/data/database/app_database.dart` (+`.g.dart`), `connection.dart`, `tables/{items,collections,tags,item_tags}.dart`, `daos/{item,collection,tag}_dao.dart` (+`.g.dart`), `drift_schemas/drift_schema_v1.json`.
+4. `4d74c84` `feat(core): add time label helper` — `lib/core/utils/time_label.dart`, `app_strings.dart` date/time strings, `test/time_label_test.dart`.
+5. `7b811c7` `feat(data): add repository interfaces and Drift implementations` — `lib/data/models/*`, `mappers/*`, `repositories/*`, `database/streams.dart`, DAO typed wrappers, `dummy_data_source.dart`, `library_snapshot.dart`.
+6. `d2b94c7` `refactor(data): format model dates through the time helper` — 6 widget/screen call sites that still used removed label fields.
+7. `d55bad7` `feat(state): add providers and ProviderScope` — `lib/app/providers/{database_provider,repository_providers}.dart`, `lib/features/{home,library,collections}/providers/*.dart`, `lib/core/widgets/async_state_view.dart`, `lib/main.dart`.
+8. `61a2ecc` `feat(seed): add debug-only sample data seeder` — `lib/data/seed/{debug_seed,sample_library_data}.dart`, `lib/main.dart`.
+9. `efb30f6` `feat(home): read home screen from database` — `lib/features/home/presentation/home_screen.dart`, `test/widget_test.dart` (in-memory seeded harness).
+10. `e06737f` `feat(library): read saved screen from database` — `lib/features/library/presentation/saved_screen.dart`.
+11. `e006d18` `feat(collections): read collections, details and content details from database` — `collections_screen.dart`, `collection_details_screen.dart`, `content_details_screen.dart`, `collection_grid_card.dart`.
+12. `a8601d3` `feat(ui): add first-run empty states for home, saved and collections` — `home_screen.dart`, `saved_screen.dart`, `collections_screen.dart`, `collection_stats_strip.dart` (zero-state counts).
+13. `fb86498` `test: add repository, provider and screen tests` — `test/database_test.dart`, `test/mappers_test.dart`, `test/widget_test.dart`.
+14. `bb4d557` `test: cover neutral error view` — `test/widget_test.dart` (one rendering test for `AppErrorView`).
+
+### Deviations and why
+- **Time helper before repositories (commit 4 instead of 5):** `SavedItem` and `Collection` now store `DateTime createdAt/updatedAt` (the temporary `savedAtLabel`/`updatedAtLabel` fields are removed), so widgets need the formatter before the repository commit; `d2b94c7` converts the call sites that still used label fields.
+- **Commit 5 split into `7b811c7` + `d2b94c7`:** the model field removal affects widget call sites outside `lib/data`; `7b811c7` alone does not compile until `d2b94c7` is applied. Both are local commits and were verified together (analyze + tests + emulator) before continuing.
+- **Seed before screen conversions:** widget tests seed an in-memory DB with the same `seedSampleData()` function, so the seeder was needed before S01-S03 could be tested against populated data.
+- **Extra commit `bb4d557`:** render test for the invented neutral error view, added during final QA.
+- The rest of the commit list matches the requested order and messages.
+
+## Schema (schemaVersion 1)
+- `items`: `id TEXT PK`, `type TEXT NOT NULL`, `title TEXT NOT NULL`, `url TEXT NULL`, `source TEXT NULL`, `description TEXT NULL`, `collection_id TEXT NULL REFERENCES collections(id) ON DELETE SET NULL`, `is_favorite INTEGER NOT NULL DEFAULT 0`, `created_at INTEGER NOT NULL` (UTC epoch ms), `updated_at INTEGER NOT NULL` (UTC epoch ms), `thumbnail_key TEXT NULL`.
+- `collections`: `id TEXT PK`, `name TEXT NOT NULL`, `icon_key TEXT NOT NULL`, `color_hex TEXT NULL`, `description TEXT NULL`, `created_at INTEGER NOT NULL`, `updated_at INTEGER NOT NULL`.
+- `tags`: `id TEXT PK`, `name TEXT NOT NULL UNIQUE COLLATE NOCASE`, `created_at INTEGER NOT NULL`.
+- `item_tags`: `item_id TEXT NOT NULL REFERENCES items(id) ON DELETE CASCADE`, `tag_id TEXT NOT NULL REFERENCES tags(id) ON DELETE CASCADE`, composite PK (`item_id`, `tag_id`).
+- Indexes: `items(collection_id)`, `items(created_at)`, `items(type)`, `items(is_favorite)`, `item_tags(tag_id)`.
+- Foreign keys: `connection.dart` sets `PRAGMA foreign_keys = ON` in `DriftNativeOptions(setup: ...)`; `AppDatabase.migration.beforeOpen` also runs `customStatement('PRAGMA foreign_keys = ON')` for other open paths. Proven by `test/database_test.dart` (delete collection -> items unfiled, delete item -> item_tags cascade).
+- Counts: collection item counts, preview types, per-type counts and library totals are always computed with SQL `COUNT`/`GROUP BY`; nothing is stored.
+- Migration strategy: skeleton in `AppDatabase` (`onCreate` createAll + seed handled outside; `onUpgrade` stub with comment for future migration steps). Schema dump: `drift_schemas/drift_schema_v1.json` (drift_dev schema dump) for future schema tests.
+- IDs: uuid v4 strings (`uuid` 4.7.0), generated in Dart (no DB default).
+
+## N+1 avoidance
+- Items (all / recent / by collection / by id): `items LEFT JOIN collections` (one query) + one batched `item_tags JOIN tags` query for the visible item ids; combined in Dart via `combineLatest2` in `lib/data/database/streams.dart`. `watchById` uses two filtered queries (item+collection, tags for that id). No per-row queries.
+- Collections: one collections query + one batched `(collection_id, type)` `GROUP BY` query for preview types; item counts via `LEFT JOIN items ... GROUP BY`; totals via SQL `COUNT`.
+- Item rows carry `collectionName` and `tags` in the read model (`SavedItem`), so tiles/cards do not query again.
+
+## Models, repositories and providers
+- Models stay in `lib/data/models` (no `lib/domain`; documented in `docs/ARCHITECTURE.md`).
+- `SavedItem`: `id, type, title, url, source, description, collectionId, collectionName, isFavorite, createdAt, updatedAt, thumbnailKey, tags`; `tagIds` getter derived from `tags`. `Collection`: `id, name, iconKey, colorHex, description, createdAt, updatedAt`. Added `CollectionSummary` (collection, itemCount, previewTypes) and `LibraryTotals` (totalItems, totalCollections). `Tag` unchanged.
+- Repositories (pure Dart interfaces, no Flutter imports): `ItemRepository` (`watchRecent({limit})`, `watchAll()`, `watchByCollection(id)`, `watchById(id)`, `watchCountByType()`), `CollectionRepository` (`watchAll()`, `watchById(id)`, `watchTotals()`), `TagRepository` (`watchAll()`, `watchForItem(itemId)`); Drift implementations in `drift_*_repository.dart` using DAO streams.
+- Ordering: `watchAll`/`watchByCollection` order by `createdAt DESC, id ASC`; `watchRecent` adds `LIMIT`.
+- Riverpod: `databaseProvider` (single `AppDatabase`, closed via `ref.onDispose`), `repositoryProvider`s, per-feature providers: `recentItemsProvider`, `homeCollectionsProvider`, `allItemsProvider`, `itemByIdProvider(id)`, `itemCountsByTypeProvider`, `allTagsProvider`, `collectionsProvider`, `libraryTotalsProvider`, `collectionByIdProvider(id)`, `collectionItemsProvider(id)`. App wrapped in `ProviderScope` in `main.dart`. No codegen for Riverpod, no freezed, no json_serializable.
+
+## Screens converted (READ paths)
+- S01 Home: `recentItemsProvider(limit: 3)` + `homeCollectionsProvider(limit: 4)`; chips/sort/view toggle stay visual-only.
+- S02 Saved: `allItemsProvider` (30 items), `itemCountsByTypeProvider`; search/sort/filter chips remain visual-only TODO(logic).
+- S03 Collections: `collectionsProvider` + `libraryTotalsProvider` (folders/items strip).
+- S04 Collection Details: `collectionByIdProvider(id)` + `collectionItemsProvider(id)`; unknown id -> existing not-found state; empty collection -> existing empty state.
+- S05 Content Details: `itemByIdProvider(id)` + `allTagsProvider`; unknown id -> existing not-found state. Favorite/tag edit/menu actions remain visual-only TODO(logic).
+- Still on dummy data (untouched): S06 Save Content (uses `LibraryLoader`/`LibrarySnapshot` from `assets/dummy/*.json`), S07 Search (`dummy_search.dart` + `LibraryLoader`), S08 Create Collection sheet (static UI), S09 Settings (`settings_snapshot.dart`), S10 Subscription (`dummy_pricing.dart`).
+- Dummy files kept: `dummy_data_source.dart` (now also maps old label strings to `DateTime` models for S06/S07), `library_loader.dart`, `library_snapshot.dart`, `dummy_search.dart`, `dummy_pricing.dart`, `settings_snapshot.dart`. `assets/dummy/{items,collections,tags}.json` kept.
+
+## Invented copy and first-run empty states (NOT in mockups)
+All copy lives in `lib/core/constants/app_strings.dart`:
+- Loading: existing minimal spinner via `AppLoadingView` (same as B5).
+- Error (INVENTED): `loadError = 'Could not load your library.'` shown by `AppErrorView` in `lib/core/widgets/async_state_view.dart`. Neutral text, no retry button (no write/refresh logic in C1). Verified by widget test `neutral error view renders the invented error message`; no device screenshot (not triggerable in a healthy build).
+- S01 Home, recent section empty (INVENTED): title `No saved content yet`, body `Save links, posts, videos, notes and more. They will show up here.`; no action button (S01 has no existing save-entry navigation wired to logic).
+- S01 Home, collections section empty (INVENTED): title `No collections yet`, body `Create collections to keep related saves together.`; no action button on S01.
+- S02 Saved, whole list empty (INVENTED): title `Nothing saved yet`, body `Content you save will appear here, ready to organize.`; shown inside the existing list area; no CTA.
+- S03 Collections, whole grid empty (INVENTED): title `No collections yet`, body `Create a collection to organize your saved content.`; includes one `Create Collection` action that reuses the existing S08 `CreateCollectionSheet` navigation already present on S03 (no new logic).
+- S04 already had its designed empty state; unchanged. S05 not-found unchanged.
+- Screenshots: `docs/c1_previews/empty_light/{s01_home,s02_saved,s03_collections}.png`, `docs/c1_previews/empty_dark/{s01_home,s02_saved,s03_collections}.png` (411dp, release build without flag, fresh install). Light and dark reviewed.
+
+## Debug seed and JSON assets finding
+- Sample data moved to `lib/data/seed/sample_library_data.dart` (raw JSON strings, 69 lines) + `lib/data/seed/debug_seed.dart`: `seedDebugDataIfEnabled()` runs `seedSampleDataIfEmpty()` only when `kDebugMode || kProfileMode` (guard is compile-time: `kReleaseMode || !const bool.fromEnvironment('SEED_SAMPLE_DATA')` returns immediately). `SEED_SAMPLE_DATA=true` is supplied with `--dart-define`.
+- Idempotent: checks `items` count == 0 in a transaction; a second launch inserts nothing (`30 items, 8 collections, 10 tags, 48 item_tags` after relaunch).
+- Seed timestamps: `createdAt = now - ageMinutes`, `updatedAt = now - ageMinutes + offset`; offsets chosen so B5 relative labels ("2 hours ago", "Yesterday", "2 days ago" ...) match. `WatchAll` orders by `createdAt DESC`, so a few rows reorder compared to B5 JSON order (see pixel diff).
+- `assets/dummy/*.json` still ship in the release APK because S06/S07 still use them: raw size 16,062 bytes (`items.json` 14,024 + `collections.json` 1,551 + `tags.json` 487 + `.gitkeep` 0), well under the ~100 KB threshold, so they stay for now (no question needed). They should be removed when S06/S07 are converted (C2/C3).
+- Release seed reachability: release build with no flag starts empty (verified on emulator, light + dark). The seed sample string `Minimal Workspace Inspiration` appears 0 times in `lib/arm64-v8a/libapp.so` of the release APK (tree-shaken since the guard is const), so the seed data is not even bundled in release code.
+
+## Verification
+- Analyze: `flutter analyze` -> No issues found.
+- Tests: `flutter test` -> 55/55 pass on Windows host (13 database, 10 time_label, 5 mappers, 27 widget).
+- Emulator: `emulator-5554`, Android phone 1440x3120@560dpi (original), captures at 1080x2400@420 (411dp).
+- Check 1 — Fresh install (release APK, no flag; installed after uninstall): S01 shows both new empty states, S02 "Nothing saved yet", S03 "No collections yet" with Create Collection; captured light and dark. Screenshots reviewed.
+- Check 2 — Seeded debug build (`--dart-define=SEED_SAMPLE_DATA=true`): S01-S05 populated, captured light and dark at 411dp (`docs/c1_previews/seeded_411_{light,dark}/`, all 10 screens). Pixel diff against `docs/restyle_previews/final/411_{light,dark}/` with Pillow (channel delta > 8 counts as changed); report at `docs/c1_previews/pixel_diff_report.txt`:
+  - S01 Home: light 0.057%, dark 0.037% — bbox only status-bar clock area (y 39-71); content pixel-identical.
+  - S03 Collections: light 0.057%, dark 0.037% — status-bar clock only; content pixel-identical (8 Folders / 30 Items / collection item counts and preview types identical).
+  - S04 Collection Details: light 0.044%, dark 0.037% — status-bar clock only; content pixel-identical.
+  - S02 Saved: light 2.218%, dark 4.189% — row order differs below row 3 (newest-first by `createdAt`; seeded items with equal labels now interleave: "How to Build Better Reading H..." and "Useful Productivity Techniques" appear before older items; B5 used JSON array order). Visual design and labels unchanged; remaining pixels are the clock.
+  - S05 Content Details (same item "Useful Design Resources"): light 0.176%, dark 0.156% — only date strings differ because dates are now real relative to today (`December 17, 2026` / real Saved Date, Last Updated vs mock `November 28, 2026`); layout, icons, colors unchanged. Clock also contributes.
+- Check 3 — Force-stop and relaunch: after `am force-stop` + relaunch, DB pulled from `app_flutter/web_pocket.sqlite` has `items 30, collections 8, tags 10, item_tags 48`; S03 shows 8 Folders / 30 Items; no duplicate rows. Seed idempotency also unit-tested (`seedSampleDataIfEmpty` true then false, counts unchanged).
+- Check 4 — Airplane mode ON (`airplane_mode_on=1`): all 10 screens open with data and no error view; S06/S07/S08/S09/S10 still dummy and working; `adb logcat -s flutter:E` -> 0 bytes after the full pass. Contact sheet: `docs/c1_previews/airplane_contact_sheet.png`.
+- Check 5 — Release build (`flutter build apk --release`, no flag): installs and starts empty (same as check 1); seed path unreachable by compile-time const guard; seed sample string absent from release `libapp.so`.
+- Emulator reset: `wm size reset` (1440x3120), `wm density reset` (560), airplane mode off, `cmd uimode night no`, `font_scale 1.0`, three-button nav unchanged; debug build uninstalled, fresh release APK installed.
+- Debug seeded dark-mode checks are captured in `seeded_411_dark`; light/dark visual checks done for empty and seeded states.
+
+## Release APK size before/after
+- B5 release APK: 48,894,999 bytes (46.6 MB).
+- C1 release APK (no flag): 56,991,767 bytes (54.4 MB). Delta +8,096,768 bytes (+7.7 MB), mostly `libsqlite3.so` (~1.7 MB per ABI) and Drift/Riverpod Dart code.
+- `assets/dummy/*.json` still in APK: ~16 KB raw (see above).
+- Debug APK with seed flag: built to `build/app/outputs/flutter-apk/app-debug.apk` for the emulator checks only; not a release artifact.
+
+## Tests added
+- `test/time_label_test.dart` (10): just now, minutes, hours, Yesterday, days, weeks, older, date and date-time formatting across boundaries.
+- `test/database_test.dart` (13): schema creates; FK enforcement; collection delete -> `collectionId` null; item delete -> `item_tags` cascade; tag name unique case-insensitive; derived counts for empty DB, collection with 0 items, unfiled items; `watchRecent` ordering and limit; `watchByCollection`; repository totals; seed idempotency.
+- `test/mappers_test.dart` (5): item type parsing, item row mapping with collection name/tags, collection mapper, tag mapper, date/UTC mapping.
+- `test/widget_test.dart` (27): existing overflow matrix (all 10 screens, small size), empty vs populated S01/S02/S03, S04 empty vs populated, S04/S05 not-found, error view rendering; uses `ProviderScope` overrides with `NativeDatabase.memory()` and `seedSampleData()`, no platform channels.
+- Note: `test/widget_test.dart` is longer than 300 lines (test harness, pre-existing growth); new `lib/` files are under 300 lines, `app_strings.dart` is 326 lines (pre-existing plus C1 copy).
+
+## TODO(logic) markers
+- Count unchanged: 58 in `lib/` before C1 and 58 after; only read paths were converted, no write/search/sort/settings marker was removed.
+- Per file (grouped in final report by screen/batch): item_action_menu 6, content_details_screen 7, collection_details_screen 4, collections_screen 3, saved_screen 3, home_screen 1, create_collection_sheet 1, save_content_screen 7, save_content_type_section 1, save_link_card 1, save_options_card 1, search_screen 2, search_filter_accordion 1, settings_screen 15, subscription_screen 3, subscription_footer 2.
+
+## Screenshots committed with this log
+- `docs/c1_previews/empty_light/*.png`, `docs/c1_previews/empty_dark/*.png` (6): first-run empty states, release APK no flag.
+- `docs/c1_previews/seeded_411_light/*.png`, `docs/c1_previews/seeded_411_dark/*.png` (20): seeded debug build, all 10 screens at 411dp.
+- `docs/c1_previews/airplane_contact_sheet.png`: 10-screen pass in airplane mode.
+- `docs/c1_previews/pixel_diff_report.txt`: raw pixel-diff output (changed pixels > 8, bbox) for S01-S05 light and dark.

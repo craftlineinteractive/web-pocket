@@ -1,0 +1,86 @@
+import 'package:drift/drift.dart';
+
+import '../app_database.dart';
+import '../tables/collections.dart';
+import '../tables/items.dart';
+
+part 'collection_dao.g.dart';
+
+/// One `(collectionId, type)` pair from the items table, ordered newest first.
+class CollectionItemTypeRow {
+  const CollectionItemTypeRow({required this.collectionId, required this.type});
+
+  final String collectionId;
+  final String type;
+}
+
+/// Drift data access for collections.
+@DriftAccessor(tables: <Type>[Collections, Items])
+class CollectionDao extends DatabaseAccessor<AppDatabase>
+    with _$CollectionDaoMixin {
+  CollectionDao(super.db);
+
+  /// All collections, most recently updated first.
+  Stream<List<CollectionRow>> watchAllRows() {
+    return (select(collections)
+          ..orderBy(<OrderClauseGenerator<$CollectionsTable>>[
+            ($CollectionsTable t) => OrderingTerm.desc(t.updatedAt),
+            ($CollectionsTable t) => OrderingTerm.asc(t.id),
+          ]))
+        .watch();
+  }
+
+  /// One collection row, or `null` when missing.
+  Stream<CollectionRow?> watchByIdRow(String id) {
+    return (select(
+      collections,
+    )..where(($CollectionsTable t) => t.id.equals(id))).watchSingleOrNull();
+  }
+
+  /// Every filed item's `(collectionId, type)`, newest first. Used to derive
+  /// counts and cover preview tiles in one batched query (no N+1).
+  Stream<List<CollectionItemTypeRow>> watchItemTypesByCollection() {
+    return customSelect(
+      'SELECT collection_id, type FROM items '
+      'WHERE collection_id IS NOT NULL '
+      'ORDER BY created_at DESC, id ASC',
+      readsFrom: <ResultSetImplementation<dynamic, dynamic>>{items},
+    ).watch().map((List<QueryRow> rows) {
+      return rows
+          .map(
+            (QueryRow row) => CollectionItemTypeRow(
+              collectionId: row.read<String>('collection_id'),
+              type: row.read<String>('type'),
+            ),
+          )
+          .toList(growable: false);
+    });
+  }
+
+  /// Total items and total collections as one SQL row.
+  Stream<({int totalItems, int totalCollections})> watchTotals() {
+    return customSelect(
+      'SELECT '
+      '(SELECT COUNT(*) FROM items) AS total_items, '
+      '(SELECT COUNT(*) FROM collections) AS total_collections',
+      readsFrom: <ResultSetImplementation<dynamic, dynamic>>{
+        items,
+        collections,
+      },
+    ).watchSingle().map((QueryRow row) {
+      return (
+        totalItems: row.read<int>('total_items'),
+        totalCollections: row.read<int>('total_collections'),
+      );
+    });
+  }
+
+  /// Total number of collections (used by the debug seeder).
+  Future<int> countAll() async {
+    final countExp = collections.id.count();
+    final query = selectOnly(collections)
+      ..addColumns(<Expression<Object>>[countExp]);
+    final TypedResult row = await query.getSingle();
+    return row.read(countExp) ?? 0;
+  }
+}

@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/type_badge.dart';
 import '../../../../data/models/saved_item.dart';
+import '../../../../core/utils/time_label.dart';
 
 /// S05 "More Information" expandable card.
 ///
@@ -103,11 +104,11 @@ class _ContentMoreInfoCardState extends State<ContentMoreInfoCard> {
                   ),
                   _InfoRow(
                     label: AppStrings.contentDetailsDateAdded,
-                    value: item.dateAddedLabel,
+                    value: formatDateTimeLabel(item.createdAt),
                   ),
                   _InfoRow(
                     label: AppStrings.contentDetailsLastUpdated,
-                    value: item.savedAtLabel,
+                    value: formatTimeLabel(item.updatedAt),
                   ),
                   _InfoRow(
                     label: AppStrings.contentDetailsSource,

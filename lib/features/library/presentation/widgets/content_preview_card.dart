@@ -8,6 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/type_badge.dart';
 import '../../../../core/widgets/type_thumbnail.dart';
 import '../../../../data/models/saved_item.dart';
+import '../../../../core/utils/time_label.dart';
 
 /// S05 preview card: offline 16:9 type placeholder with overlaid type badge,
 /// source + saved time, title, URL chip and description.
@@ -127,7 +128,7 @@ class ContentPreviewCard extends StatelessWidget {
                     const SizedBox(width: AppSpacing.xxs),
                     Text(
                       '${AppStrings.contentDetailsSavedPrefix} '
-                      '${item.savedAtLabel}',
+                      '${formatTimeLabel(item.createdAt)}',
                       maxLines: 1,
                       style: context.text.meta.copyWith(color: c.textSecondary),
                     ),

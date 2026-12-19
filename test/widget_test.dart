@@ -1,10 +1,17 @@
+import 'package:drift/drift.dart' show DatabaseConnection;
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webpocket/app/app.dart';
 import 'package:webpocket/app/app_shell.dart';
+import 'package:webpocket/app/providers/database_provider.dart';
 import 'package:webpocket/core/theme/app_theme.dart';
+import 'package:webpocket/core/widgets/async_state_view.dart';
+import 'package:webpocket/data/database/app_database.dart';
 import 'package:webpocket/data/dummy/library_loader.dart';
 import 'package:webpocket/data/dummy/library_snapshot.dart';
+import 'package:webpocket/data/seed/debug_seed.dart';
 import 'package:webpocket/features/collections/presentation/collection_details_screen.dart';
 import 'package:webpocket/features/collections/presentation/collections_screen.dart';
 import 'package:webpocket/features/collections/presentation/create_collection_sheet.dart';
@@ -16,11 +23,30 @@ import 'package:webpocket/features/save/presentation/save_content_screen.dart';
 import 'package:webpocket/features/search/presentation/search_screen.dart';
 import 'package:webpocket/features/settings/presentation/settings_screen.dart';
 
-/// Smoke + B2 screen tests.
+/// Widget tests for all screens.
 ///
-/// The dummy JSON is loaded once through `runAsync` and primed into the loader,
-/// because asset platform-channel replies do not complete in fake async.
+/// S01-S05 read from a seeded in-memory Drift database through a
+/// `databaseProvider` override. S06/S07 still use the dummy JSON snapshot,
+/// loaded once through `runAsync` and primed into the loader, because asset
+/// platform-channel replies do not complete in fake async.
 void main() {
+  late AppDatabase database;
+
+  setUp(() async {
+    LibraryLoader.reset();
+    database = AppDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    await seedSampleData(database, now: DateTime.now());
+  });
+
+  tearDown(() async {
+    await database.close();
+  });
+
   Future<void> primeSnapshot(WidgetTester tester) async {
     final LibrarySnapshot? snapshot = await tester.runAsync(() {
       LibraryLoader.reset();
@@ -29,18 +55,38 @@ void main() {
     LibraryLoader.prime(snapshot!);
   }
 
-  Future<void> pumpApp(WidgetTester tester, {Widget? home}) async {
+  Future<AppDatabase> openEmptyDatabase() async {
+    final AppDatabase empty = AppDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    addTearDown(empty.close);
+    return empty;
+  }
+
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    Widget? home,
+    AppDatabase? withDatabase,
+  }) async {
     await primeSnapshot(tester);
     await tester.pumpWidget(
-      home == null
-          ? const WebPocketApp()
-          : MaterialApp(
-              debugShowCheckedModeBanner: false,
-              theme: AppTheme.light,
-              darkTheme: AppTheme.dark,
-              themeMode: ThemeMode.dark,
-              home: home,
-            ),
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(withDatabase ?? database),
+        ],
+        child: home == null
+            ? const WebPocketApp()
+            : MaterialApp(
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.light,
+                darkTheme: AppTheme.dark,
+                themeMode: ThemeMode.dark,
+                home: home,
+              ),
+      ),
     );
     await tester.pumpAndSettle();
   }
@@ -51,6 +97,7 @@ void main() {
     Brightness brightness = Brightness.light,
     Size? size,
     double textScale = 1.0,
+    AppDatabase? withDatabase,
   }) async {
     await primeSnapshot(tester);
     if (size != null) {
@@ -59,25 +106,28 @@ void main() {
       addTearDown(tester.view.reset);
     }
     await tester.pumpWidget(
-      MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        themeMode: brightness == Brightness.dark
-            ? ThemeMode.dark
-            : ThemeMode.light,
-        builder: (BuildContext context, Widget? child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(textScale)),
-          child: child ?? const SizedBox.shrink(),
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(withDatabase ?? database),
+        ],
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: brightness == Brightness.dark
+              ? ThemeMode.dark
+              : ThemeMode.light,
+          builder: (BuildContext context, Widget? child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child ?? const SizedBox.shrink(),
+          ),
+          home: Scaffold(body: screen),
         ),
-        home: Scaffold(body: screen),
       ),
     );
     await tester.pumpAndSettle();
   }
-
-  setUp(LibraryLoader.reset);
 
   testWidgets('builds in light and shows the bottom navigation', (
     WidgetTester tester,
@@ -242,15 +292,18 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        builder: (BuildContext context, Widget? child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: const TextScaler.linear(1.3)),
-          child: child ?? const SizedBox.shrink(),
+      ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(database)],
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          builder: (BuildContext context, Widget? child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.3)),
+            child: child ?? const SizedBox.shrink(),
+          ),
+          home: const AppShell(),
         ),
-        home: const AppShell(),
       ),
     );
     await tester.pumpAndSettle();
@@ -508,4 +561,73 @@ void main() {
       }
     },
   );
+
+  testWidgets('S01 shows first-run empty states with an empty database', (
+    WidgetTester tester,
+  ) async {
+    final AppDatabase empty = await openEmptyDatabase();
+    await pumpScreen(
+      tester,
+      const HomeScreen(),
+      withDatabase: empty,
+      size: const Size(411, 1400),
+    );
+
+    expect(find.text('No saved content yet'), findsOneWidget);
+    expect(find.text('No collections yet'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S02 shows the empty state with an empty database', (
+    WidgetTester tester,
+  ) async {
+    final AppDatabase empty = await openEmptyDatabase();
+    await pumpScreen(tester, const SavedScreen(), withDatabase: empty);
+
+    expect(find.text('Nothing saved yet'), findsOneWidget);
+    expect(find.text('0 items'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S03 shows the empty state with an empty database', (
+    WidgetTester tester,
+  ) async {
+    final AppDatabase empty = await openEmptyDatabase();
+    await pumpScreen(tester, const CollectionsScreen(), withDatabase: empty);
+
+    expect(find.text('No collections yet'), findsOneWidget);
+    expect(find.text('Create Collection'), findsWidgets);
+    expect(find.text('0 Folders'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S04 shows not-found for an unknown collection id', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      const CollectionDetailsScreen(collectionId: 'missing-collection'),
+    );
+
+    expect(find.text('Collection not found'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S05 shows not-found for an unknown item id', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(tester, const ContentDetailsScreen(itemId: 'missing'));
+
+    expect(find.text('Content not found'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('neutral error view renders the invented error message', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(tester, const Scaffold(body: AppErrorView()));
+
+    expect(find.text('Could not load your library.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

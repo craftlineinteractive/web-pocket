@@ -8,6 +8,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'type_badge.dart';
 import 'type_thumbnail.dart';
+import '../utils/time_label.dart';
 
 /// One saved item in a list (MOCKUP.md 4.6).
 ///
@@ -49,7 +50,8 @@ class SavedContentTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
     final String metaText =
-        subtitle ?? '${AppStrings.savedPrefix} ${item.savedAtLabel}';
+        subtitle ??
+        '${AppStrings.savedPrefix} ${formatTimeLabel(item.createdAt)}';
 
     return Semantics(
       button: true,

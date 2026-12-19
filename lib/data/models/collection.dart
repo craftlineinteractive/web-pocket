@@ -1,11 +1,13 @@
-/// A user-created collection of saved items.
+/// A user-created collection of saved items. Pure Dart, no code generation.
 class Collection {
   const Collection({
     required this.id,
     required this.name,
     required this.iconKey,
+    required this.createdAt,
+    required this.updatedAt,
+    this.colorHex,
     this.description,
-    this.updatedAtLabel = 'Recently',
   });
 
   final String id;
@@ -14,16 +16,10 @@ class Collection {
   /// One of: folder, auto_stories, star, image, smart_display, work,
   /// collections_bookmark, palette (MOCKUP.md section 8).
   final String iconKey;
+  final String? colorHex;
   final String? description;
-  final String updatedAtLabel;
 
-  factory Collection.fromJson(Map<String, dynamic> json) {
-    return Collection(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      iconKey: json['iconKey'] as String? ?? 'folder',
-      description: json['description'] as String?,
-      updatedAtLabel: json['updatedAtLabel'] as String? ?? 'Recently',
-    );
-  }
+  /// UTC creation and last-update times.
+  final DateTime createdAt;
+  final DateTime updatedAt;
 }

@@ -9,6 +9,7 @@ import '../../../../core/widgets/collection_picker_row.dart';
 import '../../../../core/widgets/tag_chip.dart';
 import '../../../../data/models/saved_item.dart';
 import '../../../../data/models/tag.dart';
+import '../../../../core/utils/time_label.dart';
 
 /// S05 "Organization" card: collection picker, tag chips + Edit, saved date.
 class ContentOrganizationCard extends StatelessWidget {
@@ -168,7 +169,7 @@ class ContentOrganizationCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(
-                  item.savedDateLabel,
+                  formatDateLabel(item.createdAt),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.end,
