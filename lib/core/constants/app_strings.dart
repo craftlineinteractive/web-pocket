@@ -102,6 +102,7 @@ abstract final class AppStrings {
   static const String contentDetailsSavedPrefix = 'Saved';
   static const String contentDetailsValueDash = '-';
   static const String contentDetailsUrlScheme = 'https://';
+  static const String dateTimeSeparator = ' · ';
 
   // Item action menu (MOCKUP.md 4.16)
   static const String itemOptionsHeader = 'ITEM OPTIONS';
@@ -301,4 +302,25 @@ abstract final class AppStrings {
       'applicable subscription terms.';
   static const String proTerms = 'Terms of Service';
   static const String proPrivacy = 'Privacy Policy';
+  // Time labels (lib/core/utils/time_label.dart)
+  static const String timeJustNow = 'Just now';
+  static const String timeYesterday = 'Yesterday';
+  static const String timeOneWeekAgo = '1 week ago';
+
+  // INVENTED (C1): loading error message for database-backed screens.
+  static const String loadError = 'Could not load your library.';
+
+  // INVENTED (C1): first-run empty states for S01, S02 and S03.
+  static const String homeEmptyRecentTitle = 'No saved content yet';
+  static const String homeEmptyRecentBody =
+      'Save links, posts, videos, notes and more. They will appear here.';
+  static const String homeEmptyCollectionsTitle = 'No collections yet';
+  static const String homeEmptyCollectionsBody =
+      'Create a collection to group your saved content.';
+  static const String savedEmptyTitle = 'Nothing saved yet';
+  static const String savedEmptyBody =
+      'Content you save will appear here, ready to organize.';
+  static const String collectionsEmptyTitle = 'No collections yet';
+  static const String collectionsEmptyBody =
+      'Create a collection to organize your saved content.';
 }
