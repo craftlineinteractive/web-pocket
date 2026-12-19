@@ -1308,7 +1308,7 @@ Scope: READ paths only (S01-S05). No write feature, no search filtering, no sort
 - Merged `ui/b5-palette-polish` into `main` with `--no-ff`, message `merge: B5 palette and polish` (`a1e3f1e`). Branch `logic/c1-data-layer` created from `main`.
 - Baseline before coding: `flutter analyze` 0 issues, `flutter test` 21/21 pass.
 - Toolchain: Flutter 3.50.1 / Dart 3.14.0, `material_ui` 1.12.0.
-- Dependencies added (only the allowed set): `flutter_riverpod` 3.5.0 (pulls `riverpod` 3.5.0), `drift` 2.36.0, `drift_flutter` 0.3.1 (pulls `sqlite3` 3.13.x? resolved 3.9.3 native assets, `sqlite3_flutter_libs` 0.6.0+eol, `path_provider` 2.1.7), `path` 1.9.1, `uuid` 4.7.0; dev: `drift_dev` 2.36.0, `build_runner` 2.17.2. Resolution succeeded with the toolchain and `material_ui`.
+- Dependencies added (only the allowed set): `flutter_riverpod` 3.5.0 (pulls `riverpod` 3.5.0), `drift` 2.36.0, `drift_flutter` 0.3.1 (pulls `sqlite3` 3.9.3 with native assets, `sqlite3_flutter_libs` 0.6.0+eol, `path_provider` 2.1.7), `path` 1.9.1, `uuid` 4.7.0; dev: `drift_dev` 2.36.0, `build_runner` 2.17.2. Resolution succeeded with the toolchain and `material_ui`.
 - Toolchain check: minimal Drift table + `dart run build_runner build` generated `*.g.dart`, in-memory host test passed, `flutter build apk --debug` passed. No blocker, no fallback needed.
 - Host SQLite: Drift tests run on this Windows host. `drift_flutter`/`sqlite3` uses native assets and the test runner bundles `build/native_assets/windows/sqlite3.dll`; in-memory `NativeDatabase.memory()` works in `flutter test` with no platform channels (a `sqlite3` DLL is not taken from the system). Widget tests use `DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true)`.
 
