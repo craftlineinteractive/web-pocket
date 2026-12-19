@@ -12,3 +12,4 @@ export 'strings/save_strings.dart';
 export 'strings/search_strings.dart';
 export 'strings/settings_strings.dart';
 export 'strings/pro_strings.dart';
+export 'strings/validation_strings.dart';

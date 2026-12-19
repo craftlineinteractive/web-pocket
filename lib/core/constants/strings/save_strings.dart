@@ -40,4 +40,22 @@ abstract final class SaveStrings {
   static const String saveAddTag = 'Add Tag';
   static const String saveToLibrary = 'Save to Library';
   static const String saveFavoriteTooltip = 'Add to Favorites';
+
+  // INVENTED (C2): write flow copy for S06 (save, edit, duplicate, discard).
+  static const String saveEditTitle = 'Edit details';
+  static const String saveEditSubtitle = 'Update your saved content.';
+  static const String saveChanges = 'Save Changes';
+  static const String saveSavedMessage = 'Saved';
+  static const String saveChangesSavedMessage = 'Saved changes';
+  static const String saveDuplicateTitle = 'Already saved';
+  static const String saveDuplicateBody = 'You already saved this. Save anyway?';
+  static const String saveDuplicateConfirm = 'Save Anyway';
+  static const String saveDiscardTitle = 'Discard changes?';
+  static const String saveDiscardBody = 'Your changes will not be saved.';
+  static const String saveDiscardConfirm = 'Discard';
+  static const String savePastedMessage = 'Pasted from clipboard';
+  static const String saveClipboardEmpty = 'No link found in the clipboard.';
+  static const String saveTypePickerTitle = 'Choose Content Type';
+  static const String saveTitleErrorLabel = 'Title';
+  static const String saveLinkFieldLabel = 'Link';
 }

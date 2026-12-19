@@ -53,4 +53,7 @@ abstract final class SharedStrings {
 
   // INVENTED (C1)
   static const String loadError = 'Could not load your library.';
+
+  // INVENTED (C2): shared dialog / feedback copy.
+  static const String cancelLabel = 'Cancel';
 }

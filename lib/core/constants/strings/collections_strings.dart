@@ -37,4 +37,28 @@ abstract final class CollectionsStrings {
   static const String collectionsEmptyTitle = 'No collections yet';
   static const String collectionsEmptyBody =
       'Create a collection to organize your saved content.';
+
+  // INVENTED (C2): collection write copy.
+  static const String collectionsEditTitle = 'Edit Collection';
+  static const String collectionsEditSubtitle = 'Update your collection details.';
+  static const String collectionsSaveChanges = 'Save Changes';
+  static const String collectionsCreatedMessage = 'Collection created';
+  static const String collectionsUpdatedMessage = 'Collection updated';
+  static const String collectionsDeletedMessage = 'Collection deleted';
+  static const String collectionsDeleteTitle = 'Delete collection?';
+  static const String collectionsDeleteBody =
+      'Items in this collection will be kept and become unfiled.';
+  static const String collectionsOptionsEdit = 'Edit Collection';
+  static const String collectionsOptionsDelete = 'Delete Collection';
+  static const String collectionsOptionsHeader = 'COLLECTION OPTIONS';
+  static const String collectionsDeleteConfirm = 'Delete';
+  static const String collectionsPickerNoCollection = 'No collection';
+  static const String collectionsPickerTitle = 'Choose a collection';
+  static const String collectionsTagEditorTitle = 'Edit tags';
+  static const String collectionsTagEditorAdd = 'Add';
+  static const String collectionsTagEditorDone = 'Done';
+  static const String collectionsTagEditorHint = 'Add a tag';
+  static const String collectionsTagEditorSuggestions = 'Suggestions';
+  static const String collectionsTagEditorNoSuggestions =
+      'No more suggestions';
 }
