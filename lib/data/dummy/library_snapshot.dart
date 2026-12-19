@@ -3,10 +3,10 @@ import '../models/item_type.dart';
 import '../models/saved_item.dart';
 import '../models/tag.dart';
 
-/// Everything a screen needs in one object, with counts derived from the items.
+/// Everything the dummy-backed screens (S06, S07) need in one object, with
+/// counts derived from the items.
 ///
-/// Counts are never stored in JSON: they are computed here so the mockup's
-/// "12 vs 18 vs 14" contradiction cannot recur (MOCKUP.md section 9 item 3).
+/// Screens S01-S05 read from the database through repositories instead.
 class LibrarySnapshot {
   const LibrarySnapshot({
     required this.items,
@@ -34,11 +34,9 @@ class LibrarySnapshot {
       items.where((SavedItem i) => i.collectionId == null).length;
 
   /// Tags resolved from ids, used by cards that show tag chips.
-  List<Tag> tagsFor(SavedItem item) =>
-      tags.where((Tag t) => item.tagIds.contains(t.id)).toList(growable: false);
+  List<Tag> tagsFor(SavedItem item) => item.tags;
 
-  /// Most recent items first, using the dummy preformatted label ordering as-is
-  /// (the JSON is already authored newest-first).
+  /// Most recent items first (the JSON is authored newest-first).
   List<SavedItem> get recentItems => items;
 
   /// Collections in JSON order.

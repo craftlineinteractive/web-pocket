@@ -6,6 +6,14 @@ import '../tables/items.dart';
 
 part 'item_dao.g.dart';
 
+/// An item row joined with its collection row (nullable).
+class ItemWithCollectionRow {
+  const ItemWithCollectionRow({required this.item, this.collection});
+
+  final ItemRow item;
+  final CollectionRow? collection;
+}
+
 /// Drift data access for saved items.
 @DriftAccessor(tables: <Type>[Items, Collections])
 class ItemDao extends DatabaseAccessor<AppDatabase> with _$ItemDaoMixin {
@@ -39,15 +47,31 @@ class ItemDao extends DatabaseAccessor<AppDatabase> with _$ItemDaoMixin {
     return query;
   }
 
+  ItemWithCollectionRow _mapRow(TypedResult row) {
+    return ItemWithCollectionRow(
+      item: row.readTable(items),
+      collection: row.readTableOrNull(collections),
+    );
+  }
+
   /// Items joined with their collection row (for the collection name),
   /// newest first. Emits again whenever items or collections change.
-  Stream<List<TypedResult>> watchItemRows({String? collectionId, int? limit}) {
-    return _itemQuery(collectionId: collectionId, limit: limit).watch();
+  Stream<List<ItemWithCollectionRow>> watchItemRows({
+    String? collectionId,
+    int? limit,
+  }) {
+    return _itemQuery(collectionId: collectionId, limit: limit).watch().map((
+      List<TypedResult> rows,
+    ) {
+      return rows.map(_mapRow).toList(growable: false);
+    });
   }
 
   /// One item joined with its collection row, or `null` when missing.
-  Stream<TypedResult?> watchItemRow(String id) {
-    return _itemQuery(itemId: id).watchSingleOrNull();
+  Stream<ItemWithCollectionRow?> watchItemRow(String id) {
+    return _itemQuery(itemId: id).watchSingleOrNull().map((TypedResult? row) {
+      return row == null ? null : _mapRow(row);
+    });
   }
 
   /// SQL GROUP BY count per stored type value.
