@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../data/models/collection.dart';
 import '../../../../data/models/saved_item.dart';
+import '../../../../core/utils/time_label.dart';
 
 /// Grid collection card for S03 (MOCKUP.md 4.7, S03 variant).
 ///
@@ -111,7 +112,7 @@ class CollectionGridCard extends StatelessWidget {
                     const SizedBox(width: AppSpacing.xxs),
                     Expanded(
                       child: Text(
-                        collection.updatedAtLabel,
+                        formatTimeLabel(collection.updatedAt),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.meta.copyWith(

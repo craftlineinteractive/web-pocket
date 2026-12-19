@@ -19,6 +19,7 @@ import '../../../data/models/collection.dart';
 import '../../../data/models/saved_item.dart';
 import 'widgets/collection_cover_card.dart';
 import 'widgets/collection_items_toolbar.dart';
+import '../../../core/utils/time_label.dart';
 
 /// S04 - Collection Details ("Reading List").
 ///
@@ -233,8 +234,8 @@ class _CollectionDetailsBody extends StatelessWidget {
                 final SavedItem item = items[index];
                 final String meta = item.source != null
                     ? '${item.source}${AppStrings.metaSeparator}'
-                          '${item.savedAtLabel}'
-                    : '${AppStrings.savedPrefix} ${item.savedAtLabel}';
+                          '${formatTimeLabel(item.createdAt)}'
+                    : '${AppStrings.savedPrefix} ${formatTimeLabel(item.createdAt)}';
                 return SavedContentTile(
                   item: item,
                   subtitle: meta,
