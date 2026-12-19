@@ -54,11 +54,28 @@ void main() {
     LibraryLoader.prime(snapshot!);
   }
 
-  Future<void> pumpApp(WidgetTester tester, {Widget? home}) async {
+  Future<AppDatabase> openEmptyDatabase() async {
+    final AppDatabase empty = AppDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    addTearDown(empty.close);
+    return empty;
+  }
+
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    Widget? home,
+    AppDatabase? withDatabase,
+  }) async {
     await primeSnapshot(tester);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(database)],
+        overrides: [
+          databaseProvider.overrideWithValue(withDatabase ?? database),
+        ],
         child: home == null
             ? const WebPocketApp()
             : MaterialApp(
@@ -79,6 +96,7 @@ void main() {
     Brightness brightness = Brightness.light,
     Size? size,
     double textScale = 1.0,
+    AppDatabase? withDatabase,
   }) async {
     await primeSnapshot(tester);
     if (size != null) {
@@ -88,7 +106,9 @@ void main() {
     }
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(database)],
+        overrides: [
+          databaseProvider.overrideWithValue(withDatabase ?? database),
+        ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
@@ -540,4 +560,64 @@ void main() {
       }
     },
   );
+
+  testWidgets('S01 shows first-run empty states with an empty database', (
+    WidgetTester tester,
+  ) async {
+    final AppDatabase empty = await openEmptyDatabase();
+    await pumpScreen(
+      tester,
+      const HomeScreen(),
+      withDatabase: empty,
+      size: const Size(411, 1400),
+    );
+
+    expect(find.text('No saved content yet'), findsOneWidget);
+    expect(find.text('No collections yet'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S02 shows the empty state with an empty database', (
+    WidgetTester tester,
+  ) async {
+    final AppDatabase empty = await openEmptyDatabase();
+    await pumpScreen(tester, const SavedScreen(), withDatabase: empty);
+
+    expect(find.text('Nothing saved yet'), findsOneWidget);
+    expect(find.text('0 items'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S03 shows the empty state with an empty database', (
+    WidgetTester tester,
+  ) async {
+    final AppDatabase empty = await openEmptyDatabase();
+    await pumpScreen(tester, const CollectionsScreen(), withDatabase: empty);
+
+    expect(find.text('No collections yet'), findsOneWidget);
+    expect(find.text('Create Collection'), findsWidgets);
+    expect(find.text('0 Folders'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S04 shows not-found for an unknown collection id', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      const CollectionDetailsScreen(collectionId: 'missing-collection'),
+    );
+
+    expect(find.text('Collection not found'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S05 shows not-found for an unknown item id', (
+    WidgetTester tester,
+  ) async {
+    await pumpScreen(tester, const ContentDetailsScreen(itemId: 'missing'));
+
+    expect(find.text('Content not found'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
