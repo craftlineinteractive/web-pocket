@@ -8,11 +8,21 @@ import '../../../../core/theme/app_typography.dart';
 
 /// S06 "Content Type" automatic-classification row + helper caption.
 ///
-/// The row is a select-looking control; its tap is a `TODO(logic)` stub.
+/// The row is a select-looking control; a tap opens [ContentTypePickerSheet]
+/// in create mode and is hidden in edit mode.
 class SaveContentTypeSection extends StatelessWidget {
-  const SaveContentTypeSection({required this.onTap, super.key});
+  const SaveContentTypeSection({
+    required this.onTap,
+    this.label = SaveStrings.saveContentTypeAutomatic,
+    this.badge = SaveStrings.saveContentTypeBadge,
+    super.key,
+  });
 
   final VoidCallback onTap;
+
+  /// INVENTED (C2): selected type label shown in the badge slot.
+  final String label;
+  final String badge;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +55,7 @@ class SaveContentTypeSection extends StatelessWidget {
                     const SizedBox(width: AppSpacing.xs),
                     Flexible(
                       child: Text(
-                        SaveStrings.saveContentTypeAutomatic,
+                        label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.bodyMd.copyWith(
@@ -66,7 +76,7 @@ class SaveContentTypeSection extends StatelessWidget {
                           borderRadius: AppRadii.pillRadius,
                         ),
                         child: Text(
-                          SaveStrings.saveContentTypeBadge,
+                          badge,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.text.meta.copyWith(

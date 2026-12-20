@@ -11,11 +11,17 @@ class SaveDetailsSection extends StatelessWidget {
   const SaveDetailsSection({
     required this.titleController,
     required this.descriptionController,
+    this.titleError,
+    this.descriptionError,
     super.key,
   });
 
   final TextEditingController titleController;
   final TextEditingController descriptionController;
+
+  /// INVENTED (C2): inline validation messages.
+  final String? titleError;
+  final String? descriptionError;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +46,13 @@ class SaveDetailsSection extends StatelessWidget {
           height: AppSpacing.inputHeight,
           textInputAction: TextInputAction.next,
         ),
+        if (titleError != null) ...<Widget>[
+          const SizedBox(height: AppSpacing.xxs),
+          Text(
+            titleError!,
+            style: context.text.bodySm.copyWith(color: c.error),
+          ),
+        ],
         const SizedBox(height: AppSpacing.sm),
         Text(
           SaveStrings.saveDescriptionLabel.toUpperCase(),
@@ -51,6 +64,13 @@ class SaveDetailsSection extends StatelessWidget {
           hint: SaveStrings.saveDescriptionHint,
           multiline: true,
         ),
+        if (descriptionError != null) ...<Widget>[
+          const SizedBox(height: AppSpacing.xxs),
+          Text(
+            descriptionError!,
+            style: context.text.bodySm.copyWith(color: c.error),
+          ),
+        ],
       ],
     );
   }

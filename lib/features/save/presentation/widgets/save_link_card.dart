@@ -14,14 +14,19 @@ class SaveLinkCard extends StatelessWidget {
     required this.urlController,
     required this.onPasteTap,
     required this.onPasteClipboardTap,
+    this.errorText,
     super.key,
   });
 
   final TextEditingController urlController;
 
-  /// TODO(logic) callbacks; both are empty in the UI-only phase.
+  /// Paste callbacks: [onPasteTap] focuses the field, [onPasteClipboardTap]
+  /// reads text from the clipboard.
   final VoidCallback onPasteTap;
   final VoidCallback onPasteClipboardTap;
+
+  /// INVENTED (C2): inline validation message shown under the URL field.
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +59,13 @@ class SaveLinkCard extends StatelessWidget {
             textInputAction: TextInputAction.next,
             suffix: _PasteButton(onTap: onPasteTap),
           ),
+          if (errorText != null) ...<Widget>[
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              errorText!,
+              style: context.text.bodySm.copyWith(color: c.error),
+            ),
+          ],
           const SizedBox(height: AppSpacing.xs),
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {

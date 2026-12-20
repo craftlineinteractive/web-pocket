@@ -7,12 +7,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_switch.dart';
 import '../../../../core/widgets/tag_chip.dart';
-import '../../../../data/models/tag.dart';
 
 /// S06 "Additional Options" card: "Add to Favorites" switch and tag chips.
 ///
-/// Both are visual state only: the switch toggles in place, removing a tag
-/// updates the local chip list, and "Add Tag" is a `TODO(logic)` stub.
+/// The switch and tag chips reflect form state; removing a tag updates the
+/// list and "Add Tag" opens the tag editor sheet.
 class SaveOptionsCard extends StatelessWidget {
   const SaveOptionsCard({
     required this.favorite,
@@ -25,8 +24,8 @@ class SaveOptionsCard extends StatelessWidget {
 
   final bool favorite;
   final ValueChanged<bool> onFavoriteChanged;
-  final List<Tag> tags;
-  final ValueChanged<Tag> onRemoveTag;
+  final List<String> tags;
+  final ValueChanged<String> onRemoveTag;
   final VoidCallback onAddTagTap;
 
   @override
@@ -80,8 +79,8 @@ class SaveOptionsCard extends StatelessWidget {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
-              for (final Tag tag in tags)
-                TagChip(label: tag.name, onRemove: () => onRemoveTag(tag)),
+              for (final String tag in tags)
+                TagChip(label: tag, onRemove: () => onRemoveTag(tag)),
               _AddTagChip(onTap: onAddTagTap),
             ],
           ),
