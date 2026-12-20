@@ -6,19 +6,18 @@ import '../database/app_database.dart';
 import '../database/daos/collection_dao.dart';
 import '../database/daos/item_dao.dart';
 import '../database/daos/tag_dao.dart';
-import '../database/streams.dart';
 import '../domain/domain_exceptions.dart';
 import '../domain/tag_normalizer.dart';
 import '../domain/url_normalizer.dart';
 import '../domain/validators.dart';
 import '../mappers/item_mapper.dart';
-import '../mappers/tag_mapper.dart';
 import '../models/item_type.dart';
 import '../models/new_item.dart';
 import '../models/saved_item.dart';
-import '../models/tag.dart';
 import '../policy/limit_policy.dart';
 import 'item_repository.dart';
+import 'support/item_read_assembler.dart';
+import 'support/item_write_support.dart';
 
 /// Drift-backed [ItemRepository] (reads and writes).
 ///
@@ -36,11 +35,15 @@ class DriftItemRepository implements ItemRepository {
     this.uuid = const Uuid(),
   }) : _items = itemDao,
        _tags = tagDao,
-       _collections = collectionDao;
+       _support = ItemWriteSupport(
+         tagDao: tagDao,
+         collectionDao: collectionDao,
+         uuid: uuid,
+       );
 
   final ItemDao _items;
   final TagDao _tags;
-  final CollectionDao _collections;
+  final ItemWriteSupport _support;
   final Clock clock;
   final LimitPolicy limitPolicy;
   final Uuid uuid;
@@ -50,60 +53,29 @@ class DriftItemRepository implements ItemRepository {
 
   int _nowMs() => clock().toUtc().millisecondsSinceEpoch;
 
-  Stream<List<SavedItem>> _assemble(
-    Stream<List<ItemWithCollectionRow>> itemRows,
-  ) {
-    return combineLatest2(itemRows, _tags.watchItemTagRows(), (
-      List<ItemWithCollectionRow> rows,
-      List<ItemTagLinkRow> links,
-    ) {
-      final Map<String, List<Tag>> tagsByItem = <String, List<Tag>>{};
-      for (final ItemTagLinkRow link in links) {
-        tagsByItem
-            .putIfAbsent(link.itemId, () => <Tag>[])
-            .add(mapTagRow(link.tag));
-      }
-      return rows
-          .map((ItemWithCollectionRow row) {
-            return mapItemRow(
-              row.item,
-              collectionName: row.collection?.name,
-              tags: tagsByItem[row.item.id] ?? const <Tag>[],
-            );
-          })
-          .toList(growable: false);
-    });
-  }
+  @override
+  Stream<List<SavedItem>> watchRecent({int limit = 3}) => assembleSavedItems(
+    _items.watchItemRows(limit: limit),
+    _tags.watchItemTagRows(),
+  );
 
   @override
-  Stream<List<SavedItem>> watchRecent({int limit = 3}) =>
-      _assemble(_items.watchItemRows(limit: limit));
-
-  @override
-  Stream<List<SavedItem>> watchAll() => _assemble(_items.watchItemRows());
+  Stream<List<SavedItem>> watchAll() =>
+      assembleSavedItems(_items.watchItemRows(), _tags.watchItemTagRows());
 
   @override
   Stream<List<SavedItem>> watchByCollection(String collectionId) =>
-      _assemble(_items.watchItemRows(collectionId: collectionId));
+      assembleSavedItems(
+        _items.watchItemRows(collectionId: collectionId),
+        _tags.watchItemTagRows(),
+      );
 
   @override
   Stream<SavedItem?> watchById(String id) {
-    return combineLatest2<
-      ItemWithCollectionRow?,
-      List<ItemTagLinkRow>,
-      SavedItem?
-    >(_items.watchItemRow(id), _tags.watchItemTagRows(itemId: id), (
-      ItemWithCollectionRow? row,
-      List<ItemTagLinkRow> links,
-    ) {
+    return _items.watchItemRow(id).asyncMap((ItemWithCollectionRow? row) async {
       if (row == null) return null;
-      return mapItemRow(
-        row.item,
-        collectionName: row.collection?.name,
-        tags: links
-            .map((ItemTagLinkRow link) => mapTagRow(link.tag))
-            .toList(growable: false),
-      );
+      final List<TagRow> tagRows = await _tags.tagsForItem(id);
+      return _support.saved(row.item, tagRows, row.collection?.name);
     });
   }
 
@@ -122,43 +94,6 @@ class DriftItemRepository implements ItemRepository {
 
   // --- Writes ---
 
-  Future<List<TagRow>> _resolveTags(List<String> names, int nowMs) async {
-    final List<TagRow> out = <TagRow>[];
-    for (final String name in names) {
-      TagRow? row = await _tags.findByName(name);
-      if (row == null) {
-        row = TagRow(id: uuid.v4(), name: name, createdAt: nowMs);
-        await _tags.insertTag(row.toCompanion(false));
-      }
-      out.add(row);
-    }
-    return out;
-  }
-
-  Future<void> _replaceLinks(String itemId, List<TagRow> tags) async {
-    await _tags.deleteLinksForItem(itemId);
-    await _tags.insertLinks(<ItemTagsCompanion>[
-      for (final TagRow tag in tags)
-        ItemTagsCompanion.insert(itemId: itemId, tagId: tag.id),
-    ]);
-  }
-
-  Future<String?> _collectionName(String? collectionId) async {
-    if (collectionId == null) return null;
-    return (await _collections.findById(collectionId))?.name;
-  }
-
-  Future<void> _requireCollection(String? collectionId) async {
-    if (collectionId == null) return;
-    if (await _collections.findById(collectionId) == null) {
-      throw NotFoundException(collectionId);
-    }
-  }
-
-  Future<void> _touchCollection(String? collectionId, int nowMs) async {
-    if (collectionId != null) await _collections.touch(collectionId, nowMs);
-  }
-
   @override
   Future<SavedItem> create(NewItem item) async {
     final String? url = validateUrl(
@@ -172,7 +107,7 @@ class DriftItemRepository implements ItemRepository {
     );
     final String? description = validateDescription(item.description);
     final List<String> tagNames = validateTagNames(item.tagNames);
-    await _requireCollection(item.collectionId);
+    await _support.requireCollection(item.collectionId);
     if (!await limitPolicy.canAddItem()) throw const LimitReachedException();
 
     final int now = _nowMs();
@@ -180,7 +115,7 @@ class DriftItemRepository implements ItemRepository {
     final String? normalized = url == null ? null : normalizeUrl(url);
 
     return _items.attachedDatabase.transaction<SavedItem>(() async {
-      final List<TagRow> tagRows = await _resolveTags(tagNames, now);
+      final List<TagRow> tagRows = await _support.resolveTags(tagNames, now);
       final ItemRow row = ItemRow(
         id: id,
         type: item.type.name,
@@ -200,17 +135,13 @@ class DriftItemRepository implements ItemRepository {
         for (final TagRow tag in tagRows)
           ItemTagsCompanion.insert(itemId: id, tagId: tag.id),
       ]);
-      await _touchCollection(item.collectionId, now);
-      return _saved(row, tagRows, await _collectionName(item.collectionId));
+      await _support.touchCollection(item.collectionId, now);
+      return _support.saved(
+        row,
+        tagRows,
+        await _support.collectionName(item.collectionId),
+      );
     });
-  }
-
-  SavedItem _saved(ItemRow row, List<TagRow> tags, String? collectionName) {
-    return mapItemRow(
-      row,
-      collectionName: collectionName,
-      tags: tags.map(mapTagRow).toList(growable: false),
-    );
   }
 
   @override
@@ -228,7 +159,7 @@ class DriftItemRepository implements ItemRepository {
     final List<String>? tagNames = update.tagNames == null
         ? null
         : validateTagNames(update.tagNames!);
-    await _requireCollection(update.collectionId);
+    await _support.requireCollection(update.collectionId);
 
     final int now = _nowMs();
     return _items.attachedDatabase.transaction<SavedItem>(() async {
@@ -244,14 +175,18 @@ class DriftItemRepository implements ItemRepository {
       await _items.updateItem(row.id, row.toCompanion(false));
       List<TagRow> tagRows = await _tags.tagsForItem(row.id);
       if (tagNames != null) {
-        tagRows = await _resolveTags(tagNames, now);
-        await _replaceLinks(row.id, tagRows);
+        tagRows = await _support.resolveTags(tagNames, now);
+        await _support.replaceLinks(row.id, tagRows);
       }
       if (existing.collectionId != update.collectionId) {
-        await _touchCollection(existing.collectionId, now);
-        await _touchCollection(update.collectionId, now);
+        await _support.touchCollection(existing.collectionId, now);
+        await _support.touchCollection(update.collectionId, now);
       }
-      return _saved(row, tagRows, await _collectionName(update.collectionId));
+      return _support.saved(
+        row,
+        tagRows,
+        await _support.collectionName(update.collectionId),
+      );
     });
   }
 
@@ -261,7 +196,7 @@ class DriftItemRepository implements ItemRepository {
     if (existing == null) throw NotFoundException(id);
     await _items.attachedDatabase.transaction<void>(() async {
       await _items.deleteItem(id);
-      await _touchCollection(existing.collectionId, _nowMs());
+      await _support.touchCollection(existing.collectionId, _nowMs());
     });
   }
 
@@ -282,7 +217,7 @@ class DriftItemRepository implements ItemRepository {
   Future<void> moveToCollection(String id, String? collectionId) async {
     final ItemRow? existing = await _items.findById(id);
     if (existing == null) throw NotFoundException(id);
-    await _requireCollection(collectionId);
+    await _support.requireCollection(collectionId);
     final int now = _nowMs();
     await _items.attachedDatabase.transaction<void>(() async {
       await _items.updateItem(
@@ -293,8 +228,8 @@ class DriftItemRepository implements ItemRepository {
         ),
       );
       if (existing.collectionId != collectionId) {
-        await _touchCollection(existing.collectionId, now);
-        await _touchCollection(collectionId, now);
+        await _support.touchCollection(existing.collectionId, now);
+        await _support.touchCollection(collectionId, now);
       }
     });
   }
@@ -306,8 +241,8 @@ class DriftItemRepository implements ItemRepository {
     final List<String> names = normalizeTagNames(tagNames);
     final int now = _nowMs();
     await _items.attachedDatabase.transaction<void>(() async {
-      final List<TagRow> tagRows = await _resolveTags(names, now);
-      await _replaceLinks(id, tagRows);
+      final List<TagRow> tagRows = await _support.resolveTags(names, now);
+      await _support.replaceLinks(id, tagRows);
       await _items.updateItem(id, ItemsCompanion(updatedAt: Value<int>(now)));
     });
   }
@@ -318,10 +253,10 @@ class DriftItemRepository implements ItemRepository {
     if (normalized == null) return null;
     final ItemRow? row = await _items.findByNormalizedUrl(normalized);
     if (row == null) return null;
-    return _saved(
+    return _support.saved(
       row,
       await _tags.tagsForItem(row.id),
-      await _collectionName(row.collectionId),
+      await _support.collectionName(row.collectionId),
     );
   }
 }
