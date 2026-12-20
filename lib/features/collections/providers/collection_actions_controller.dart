@@ -39,12 +39,7 @@ class CollectionActionsController extends Notifier<AsyncValue<void>> {
     try {
       final Collection saved = await ref
           .read(collectionRepositoryProvider)
-          .update(
-            id,
-            name: name,
-            iconKey: iconKey,
-            description: description,
-          );
+          .update(id, name: name, iconKey: iconKey, description: description);
       state = const AsyncData<void>(null);
       return saved;
     } catch (error, stack) {

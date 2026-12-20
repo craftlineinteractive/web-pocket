@@ -36,8 +36,5 @@ final Provider<TagRepository> tagRepositoryProvider = Provider<TagRepository>((
   Ref ref,
 ) {
   final db = ref.watch(databaseProvider);
-  return DriftTagRepository(
-    tagDao: db.tagDao,
-    clock: ref.watch(clockProvider),
-  );
+  return DriftTagRepository(tagDao: db.tagDao, clock: ref.watch(clockProvider));
 });

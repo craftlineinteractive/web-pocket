@@ -32,9 +32,7 @@ class ItemActionsController extends Notifier<AsyncValue<void>> {
 
   Future<void> moveToCollection(String id, String? collectionId) {
     return _run(
-      () => ref
-          .read(itemRepositoryProvider)
-          .moveToCollection(id, collectionId),
+      () => ref.read(itemRepositoryProvider).moveToCollection(id, collectionId),
     );
   }
 

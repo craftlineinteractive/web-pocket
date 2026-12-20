@@ -17,9 +17,9 @@ class SaveItemController extends Notifier<AsyncValue<void>> {
     if (state.isLoading) return null;
     state = const AsyncLoading<void>();
     try {
-      final SavedItem created = await ref.read(itemRepositoryProvider).create(
-        item,
-      );
+      final SavedItem created = await ref
+          .read(itemRepositoryProvider)
+          .create(item);
       state = const AsyncData<void>(null);
       return created;
     } catch (error, stack) {
@@ -33,9 +33,9 @@ class SaveItemController extends Notifier<AsyncValue<void>> {
     if (state.isLoading) return null;
     state = const AsyncLoading<void>();
     try {
-      final SavedItem saved = await ref.read(itemRepositoryProvider).update(
-        update,
-      );
+      final SavedItem saved = await ref
+          .read(itemRepositoryProvider)
+          .update(update);
       state = const AsyncData<void>(null);
       return saved;
     } catch (error, stack) {

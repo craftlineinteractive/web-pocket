@@ -40,7 +40,8 @@ abstract final class CollectionsStrings {
 
   // INVENTED (C2): collection write copy.
   static const String collectionsEditTitle = 'Edit Collection';
-  static const String collectionsEditSubtitle = 'Update your collection details.';
+  static const String collectionsEditSubtitle =
+      'Update your collection details.';
   static const String collectionsSaveChanges = 'Save Changes';
   static const String collectionsCreatedMessage = 'Collection created';
   static const String collectionsUpdatedMessage = 'Collection updated';
@@ -59,6 +60,5 @@ abstract final class CollectionsStrings {
   static const String collectionsTagEditorDone = 'Done';
   static const String collectionsTagEditorHint = 'Add a tag';
   static const String collectionsTagEditorSuggestions = 'Suggestions';
-  static const String collectionsTagEditorNoSuggestions =
-      'No more suggestions';
+  static const String collectionsTagEditorNoSuggestions = 'No more suggestions';
 }

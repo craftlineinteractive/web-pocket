@@ -48,7 +48,8 @@ abstract final class SaveStrings {
   static const String saveSavedMessage = 'Saved';
   static const String saveChangesSavedMessage = 'Saved changes';
   static const String saveDuplicateTitle = 'Already saved';
-  static const String saveDuplicateBody = 'You already saved this. Save anyway?';
+  static const String saveDuplicateBody =
+      'You already saved this. Save anyway?';
   static const String saveDuplicateConfirm = 'Save Anyway';
   static const String saveDiscardTitle = 'Discard changes?';
   static const String saveDiscardBody = 'Your changes will not be saved.';
