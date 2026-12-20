@@ -1425,3 +1425,156 @@ All copy lives in `lib/core/constants/app_strings.dart`:
 - `docs/c1_previews/seeded_411_light/*.png`, `docs/c1_previews/seeded_411_dark/*.png` (20): seeded debug build, all 10 screens at 411dp.
 - `docs/c1_previews/airplane_contact_sheet.png`: 10-screen pass in airplane mode.
 - `docs/c1_previews/pixel_diff_report.txt`: raw pixel-diff output (changed pixels > 8, bbox) for S01-S05 light and dark.
+# Batch C2 - Write paths (save, edit, delete, favorite, move, tags, collections, Open Original)
+
+Branch: `logic/c2-write-paths` (local only, never pushed), base `43081f9 merge: C1 data layer and read paths`.
+Stack unchanged: Drift + flutter_riverpod 3.x plain `Notifier`/`Provider` (no codegen, no freezed), `AppNavigator` push routing. Only new dependency: `url_launcher`. Share stays a TODO(C5) stub. C3 (search/sort/filter/settings) not started.
+
+## Commits in this batch
+
+| Hash | Message | Main files | Decisions / deviations |
+| --- | --- | --- | --- |
+| `e4d6d3f` | refactor(strings): split app_strings.dart by feature (zero visual change) | `lib/core/constants/app_strings.dart` (barrel) + `strings/*.dart` (13 files), 35 files with import-only changes | Committed BEFORE the deps commit (plan order swapped so all later UI files import the split strings). No string text changed. |
+| `3e77b79` | chore(deps): add url_launcher and android queries | `pubspec.yaml`, `pubspec.lock`, `AndroidManifest.xml` | `url_launcher ^6.3.3`; `<queries>` VIEW intents for https and http (Android 11+ package visibility). |
+| `18e1179` | feat(domain): add validators, url normalization, type detection, exceptions | `lib/data/domain/*.dart`, `lib/data/models/new_item.dart`, `lib/data/policy/limit_policy.dart` | Pure Dart. `NewItem`/`ItemUpdate` inputs; `LimitPolicy` interface + `AlwaysAllowLimitPolicy`. |
+| `bdd0b8e` | feat(db): schema tweaks (unique collection name, normalizedUrl) and dump | tables, DAOs (+`.g`), `drift_schemas/drift_schema_v1.json`, `debug_seed.dart` | Schema v1 edited in place (no version bump). DAO write helpers added. Seed fills `normalizedUrl`. |
+| `c6f79eb` | feat(data): add write APIs, limit policy hook and clock provider | repo interfaces + Drift implementations, `clock.dart`, `clock_provider.dart`, `repository_providers.dart`, `test/database_test.dart` | Writes validate, use injected Clock/UUID, run in one transaction. |
+| `2356e7f` | feat(state): add write controllers with submitting state | `save_item_controller.dart`, `item_actions_controller.dart`, `collection_actions_controller.dart`, `error_message.dart`, `validation_strings.dart`, C2 strings | `Notifier<AsyncValue<void>>`, `state.isLoading` blocks a second call. |
+| `e171937` | chore(build): disable Kotlin incremental compilation | `android/gradle.properties` | Workaround for "Could not close incremental caches" when compiling `url_launcher_android`. Deviation: not in the original commit plan; needed for local builds. |
+| `e9979a4` | feat(ui): add shared C2 widgets, open original helper and strings | `app_feedback.dart`, `confirm_dialog.dart`, `tag_editor_sheet.dart`, `collection_picker_sheet.dart`, `open_url.dart`, `app_navigator.dart`, controllers (format only) | All SnackBars through `AppFeedback`. Navigator `showCreateCollectionSheet(context, {collection})` and `openEditItem(...)`. |
+| `30979be` | feat(save): wire S06 create and edit form to SaveItemController | `save_content_screen.dart`, `save_form.dart`, `save_form_actions.dart` (part), `content_type_picker_sheet.dart`, save widgets | S06 create mode starts empty. Edit mode reuses S06 (`itemId`), hides type selector. |
+| `bcd07f1` | feat(collections): wire create/edit/delete collection and options sheet | `create_collection_sheet.dart`, `collection_options_sheet.dart`, `collections_screen.dart`, `collection_details_screen.dart` | S08 sheet used for create + edit; delete confirms and keeps items unfiled. |
+| `2d52636` | feat(library): wire item actions, S05 details, S03/S04 wiring and empty CTAs | `item_action_menu.dart`, `content_details_screen.dart`, `saved_screen.dart`, `home_screen.dart` | Action menu static `show(...)` returns action then runs via `ItemActionsController`. S01 empty states now have CTAs. |
+| `d743a01` | fix(ui): make invented sheets scrollable and ignore second submit result | tag editor, collection picker, content type picker, create collection sheet, `save_form_actions.dart` | Found by widget tests: 65% height cap overflowed at 600px height; double tap on Save popped twice because the second `null` result was not ignored. |
+| `6513b37` | test(write): add domain, repository, controller and widget tests for C2 | `test/domain_test.dart`, `test/write_repository_test.dart`, `test/controllers_test.dart`, `test/write_widget_test.dart`, `test/widget_test.dart` (1 updated test) | 75 new tests; all 130 tests pass. |
+| (this commit) | docs(c2): update architecture and record C2 write paths in build log | `docs/BUILD_LOG.md`, `docs/ARCHITECTURE.md`, `docs/c2_previews/**` | Screenshots from the debug and release APK runs. |
+
+Deviations from the plan:
+- Commit order: strings refactor (`e4d6d3f`) landed before the deps commit (`3e77b79`).
+- Planned commits 7-11 were grouped into five feature commits (`e9979a4`, `30979be`, `bcd07f1`, `2d52636`); the empty-state CTAs for S01 travelled with `2d52636`.
+- Two extra fix/chore commits were needed (`e171937` build workaround, `d743a01` overflow + double-pop fix found by tests).
+- `assets/web-pocket.png` is an untracked leftover from earlier batches and is NOT part of C2.
+- File length: `content_details_screen.dart` 323, `drift_item_repository.dart` 327, `item_action_menu.dart` 342, `create_collection_sheet.dart` 349 lines (slightly over the ~300 guideline; layout/test coverage kept in the same files).
+
+## Schema v1 edits (in place, no version bump)
+
+- `collections.name`: `NOT NULL COLLATE NOCASE` + unique index `idx_collections_name_unique`.
+- `items.normalized_url`: nullable TEXT + index `idx_items_normalized_url`; filled by repository writes and by the debug seed.
+- `drift_schemas/drift_schema_v1.json` regenerated; `app_database.g.dart` rebuilt with build_runner.
+- Comment added in `app_database.dart`: schema version 1 because the app has not had its first public release; from the first public release every schema change needs a version bump, a migration and a migration test.
+
+## Validation and normalization (domain layer)
+
+All writes are validated inside the repository call before any insert/update.
+
+| Field | Rule | Error (`field`,`reason`) |
+| --- | --- | --- |
+| Item URL | trimmed; required for link types (website, social, video, image, article); optional for note/custom | url: required / invalid / unsupportedScheme / emptyHost |
+| URL scheme | only http and https with non-empty host | unsupportedScheme / emptyHost / invalid |
+| Item title | trimmed; 1-200 chars; link types may be empty and then derive the host (without `www.`) | title: required / tooLong |
+| Description | optional; trimmed; max 2000 chars | description: tooLong |
+| Collection name | trimmed; 1-40 chars; unique case-insensitively | name: required / tooLong; duplicate -> `DuplicateException(existingId)` |
+| Collection description | same as description (max 2000) | description: tooLong |
+| Tags | trimmed, inner whitespace collapsed; 1-30 chars; case-insensitive unique within a list (first spelling kept; existing tag reused case-insensitively) | tag: required / tooLong |
+
+Other rules:
+- `normalizeUrl`: lowercase scheme and host; strip fragment; strip default ports 80/443; keep non-default ports; remove tracking params `utm_*`, `fbclid`, `gclid`; keep other query params in order; remove trailing `/` on a bare path only. Original URL is stored, displayed and opened.
+- Type detection (preselection only, no network): video hosts -> video; social hosts -> social; image file extensions -> image; otherwise website. The user can change the type before saving.
+- Title derived from host is persisted as the title (marked `derived` only in `ResolvedTitle`, not persisted as a flag).
+- Time: `clockProvider` (UTC). Writes set `updatedAt` from the clock; `createdAt` never changes; moving/adding/removing items also touches affected collections' `updatedAt`.
+- IDs: UUID v4 (`package:uuid`).
+- Duplicate URL warning: S06 calls `findDuplicate` (normalized URL) before create; if an existing item matches (and is not the item being edited), `ConfirmDialog` "Already saved" / "You already saved this. Save anyway?" lets the user cancel or save anyway (duplicates are allowed, not blocked).
+- `LimitPolicy` is checked before item and collection inserts; `LimitReachedException` if denied, with no row written. Default policy always allows. No numbers/prices added; S10 untouched.
+- Transactions: item + tags + tag links + collection touch (create/update), delete + collection touch, move + two collection touches, tags replace + item touch all run in one Drift transaction. A failure rolls everything back.
+- Double submit: controllers ignore a second call while `state.isLoading` and return `null`; forms disable primary buttons while submitting and ignore a `null` result (so the second tap never pops a second route). Verified by unit and widget tests and on the emulator with two rapid taps.
+- Open Original: `openOriginalUrl` checks url non-null, normalizes/validates, calls `launchUrl(..., LaunchMode.externalApplication)`. Missing/invalid/launch failure -> one SnackBar, never throws. Share is still TODO(C5).
+
+## Invented UI (not in mockups; built minimally from existing tokens/widgets)
+
+Logged as INVENTED in code comments:
+- `ConfirmDialog` (destructive confirm uses `c.error` bg / `c.surface` fg) - item delete, collection delete, discard changes, duplicate-save warning.
+- `AppFeedback` (`lib/core/widgets/app_feedback.dart`) - the only SnackBar path (`show`, `showOn`).
+- `TagEditorSheet` - current tags as removable chips, text field + Add, existing tags as suggestions, Done; inline validation.
+- `CollectionPickerSheet` - "No collection", collections with counts, "Create Collection" row returning createNew; row highlights the selected collection.
+- `ContentTypePickerSheet` - Website, Social Post, Video, Image, Article, Other (custom); preselected from URL detection; hidden in edit mode.
+- S06 edit mode - reuses S06 with prefilled fields, title "Edit details", button "Save Changes", no type selector/segmented control.
+- Inline field errors under URL, title, description and collection name.
+- Content type badge text for the detected type.
+- S01 empty recent/collections CTAs (Save New Content, Create Collection) and the earlier C1 empty states.
+- `CollectionOptionsSheet` (Edit / Delete) used from S03 card overflow and S04 cover overflow.
+- Copy added to `shared_strings.dart`, `save_strings.dart`, `item_action_strings.dart`, `collections_strings.dart`, and new `validation_strings.dart`. No literal user-facing strings in widgets.
+
+## TODO(logic) audit (accurate; C1 log counts were not exact)
+
+C1 log listed "58 markers" with per-file counts; the per-file counts did not match the code. Actual count at base `43081f9`: **58** occurrences of `TODO(logic)` in `lib/` (including 3 doc-comment sentences). After C2: **34** occurrences (24 removed, 0 added). 3 of the 34 are doc-comment mentions inside `subscription_screen.dart`, `search_filter_accordion.dart` and `settings_screen.dart`.
+
+| File | C1 | C2 | Removed in C2 (wired) | Remaining in C2 (what / batch) |
+| --- | --- | --- | --- | --- |
+| `lib/core/widgets/item_action_menu.dart` | 6 | 1 | Open content, Edit flow, Remove from collection, Toggle favorite, Delete after confirm | Share sheet (C5) |
+| `lib/features/library/presentation/content_details_screen.dart` | 7 | 1 | Collection picker, tag editor, delete item, open URL, toggle favorite, doc sentence | Share item (C5) |
+| `lib/features/save/presentation/save_content_screen.dart` | 7 | 0 | Paste (2), content type picker, collection picker, tag picker, validate+save, doc sentence | - (file rewritten; markers gone) |
+| `lib/features/save/presentation/widgets/save_content_type_section.dart` | 1 | 0 | Doc sentence (picker wired) | - |
+| `lib/features/save/presentation/widgets/save_link_card.dart` | 1 | 0 | Comment about empty callbacks | - |
+| `lib/features/save/presentation/widgets/save_options_card.dart` | 1 | 0 | Doc sentence (tag editor wired) | - |
+| `lib/features/collections/presentation/create_collection_sheet.dart` | 1 | 0 | Validate and save new collection | - |
+| `lib/features/collections/presentation/collection_details_screen.dart` | 4 | 3 | Collection options menu | Share collection (C5); filters and sort (C3) |
+| `lib/features/collections/presentation/collections_screen.dart` | 3 | 2 | - | Collection filters and sort (C3) |
+| `lib/features/home/presentation/home_screen.dart` | 1 | 1 | - | Search filters sheet (C3) |
+| `lib/features/library/presentation/saved_screen.dart` | 3 | 3 | - | Search filters sheet, sort menu, grid layout (C3) |
+| `lib/features/search/presentation/search_screen.dart` | 2 | 2 | - | Clear filters, apply filters (C3) |
+| `lib/features/search/presentation/widgets/search_filter_accordion.dart` | 1 | 1 | - | Doc sentence about filter stubs (C3) |
+| `lib/features/settings/presentation/settings_screen.dart` | 15 | 15 | - | Doc sentence + 14 row actions: theme, appearance, backup/restore, import, export, storage, clear cache, privacy, permissions, local data, help, feedback, rating, about (C4/C5) |
+| `lib/features/pro/presentation/subscription_screen.dart` | 3 | 3 | - | Doc sentence + restore purchases, billing flow (not in C2; S10 untouched) |
+| `lib/features/pro/presentation/widgets/subscription_footer.dart` | 2 | 2 | - | Terms of Service, Privacy Policy links (not in C2) |
+| **Total** | **58** | **34** | **24** | |
+
+No C2 marker remains in save, item action, content details or collection write paths. Dummy data still used only by S07 Search, S09 Settings and S10 Subscription; S06 no longer imports `LibraryLoader`/`LibrarySnapshot`/dummy JSON.
+
+## Tests added (commit `6513b37`)
+
+- `test/domain_test.dart` (24): URL normalization (case, ports, fragments, tracking params, trailing slash, bad schemes), `validateUrl`, title rules and host derivation, description/collection/tag rules, tag dedupe, type detection.
+- `test/write_repository_test.dart` (20): create link/note with tags and collection, derived title, validation failures write nothing, unknown collection, duplicate normalized lookup, update keeps `createdAt` / bumps `updatedAt` / replaces tags / moves, setFavorite/move/setTags/delete, streams emit after write, transaction rollback on injected failure (create and update, via throwing `Uuid`), `LimitPolicy` denial for item and collection, collection create/update duplicate + trim, delete collection keeps items unfiled and keeps tags, idempotent tag create, clock-driven timestamps.
+- `test/controllers_test.dart` (6): double submit returns null and writes one row (item and collection), live streams, duplicate pre-check, validation error state, duplicate collection error, delete collection keeps items, item actions (favorite, move, tags, remove, delete).
+- `test/write_widget_test.dart` (25): S06 happy path live updates on S01/S02/S03, note unfiled + validation, invalid URL error, duplicate URL warning (Cancel / Save Anyway), discard guard, double tap Save = one row, edit mode from S05 via menu, S05 favorite toggle, S05 delete confirm pops and removes, S05 tag editor (validation + add), collection picker unfiled, action menu per item state, S08 create + duplicate name inline, double tap Create = one row, S03 delete collection keeps items, collection edit sheet, invented sheets/dialogs overflow matrix at 360x640 / 412x915 / 411x851, scale 1.0/1.3, light/dark, edit mode hides type selector, tag suggestions, picker rows, empty collections CTA, S06 at 360x640 scale 1.3, description too long error, edit clears tags, updatedAt changes but createdAt does not.
+- `test/widget_test.dart`: one existing test updated (`S06 opens from S01 and S04 with the collection preselected` now leaves the empty create form with the Back button instead of the old prefilled Save).
+- Totals: `flutter analyze` 0 issues; `flutter test` 130 passed (55 previous + 75 new).
+
+## Emulator verification (fresh debug install, no seed flag)
+
+Device: `emulator-5554`, capture size 1080x2400 density 420 (411dp), font scale 1.0, light mode, airplane off, three-button navigation. Debug APK built with no `--dart-define`; fresh uninstall + install; DB checked via `run-as` pull (SQLite) after each check.
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Create collection | PASS - S03 empty state -> S08 -> name "Reading List" -> sheet closes, SnackBar "Collection created", S03 shows "Reading List, 0 items", DB `collections` has the row. Screens: `02`, `03`. |
+| 2 | Save link with tags into it | PASS - S04 empty -> Add Content -> S06 preselected Reading List -> URL `https://example.com/c2-guide`, title "C2 Guide", tag `design` via tag editor -> Save to Library pops to S04 showing "1 saved item" and the row; DB row has collection id, normalized URL, tag link `design`. Screens: `04`-`11`. |
+| 3 | Save note unfiled | PASS - S01 Save New Content -> Note -> title "Unfiled note" -> Save pops to S01; "Unfiled note" appears live in Recently Saved; S02 shows 2 items; DB note has `url NULL`, `collection_id NULL`. Screens: `12`-`14`. |
+| 4 | Favorite / edit / move / remove / delete item | PASS - toggle favorite (DB 1); menu -> Edit Details -> append " Edited" -> Save Changes -> S05 shows "C2 Guide Edited", collection and favorite kept; collection row -> picker -> Create Collection "Work" -> item moves to Work; menu -> Remove from Collection -> "Unfiled"; quick Delete -> confirm -> S05 pops to S02, row gone. Screens: `15`-`23`, `29`-`31`. |
+| 5 | Duplicate URL with utm warning | PASS - Save New Content with `https://example.com/c2-guide?utm_source=test` -> Save -> "Already saved" dialog; Cancel returns to filled form; Discard guard shown on Back and discards; item count unchanged (2). Screens: `24`, `25`. |
+| 6 | Delete collection keeps items unfiled | PASS - item moved back into Reading List; S04 Collection options -> Delete Collection -> confirm "Delete collection?" -> Delete; S03 shows only Work; DB collections = [Work], items still 2 and the link item has `collection_id NULL`. Screens: `26`-`28`. |
+| 7 | Force-stop / relaunch persists | PASS - force-stop + start; S01/S02 still show "Unfiled note", S03 shows "Work"; DB items 1 (note) and collection Work survived. Screens: `32`-`34`. |
+| 8 | Open Original opens browser; airplane mode no crash | PASS - Open Original opened Chrome (`com.android.chrome/...FirstRunActivity` via VIEW intent); back returned to S05. Airplane mode ON, Open Original again opened Chrome, logcat had no `FATAL EXCEPTION` / AndroidRuntime crash for the app; airplane mode disabled afterwards. Screens: `37`-`39`. |
+| 9 | Rapid double-tap Save / Create = one row | PASS - two taps ~100ms apart on "Save to Library" created exactly one item titled `example.com` (derived from host) and popped once to Home; two taps on "Create Collection" created exactly one "Double" collection (DB collections = Double, Work). Screens: `35`, `36`. |
+| 10 | Keyboard at 360x640, scale 1.3 on S06 and tag editor | PASS - `wm size 945x1680`, density 420, font_scale 1.3: URL field, description/title field and tag editor field + Add + Done all stay above the IME; sheet is scrollable; no overflow. Screens: `docs/c2_previews/keyboard_360_light/01`-`05`. |
+| 11 | Predictive/system back S05 -> S02 | PASS - opened item from S02, keyevent BACK returned to S02 with S05 gone and Saved tab selected. Screen: `docs/c2_previews/dark/10_s02_after_back_dark.png`. |
+| 12 | Dark mode invented components | PASS - dark pass at 411dp: S01/S02/S05, S06 create, content type picker (picked Social Post, badge updated), tag editor, discard guard, collection picker. Screens: `docs/c2_previews/dark/02`-`10` (dark `01` discard shot was not produced; `06_discard_guard_dark.png` is the discard guard). |
+| 13 | Release APK fresh install (no flag) | PASS - uninstalled debug, installed release APK, app opens on Home with empty states ("No saved content yet"), no seed data. Screen: `40_release_fresh_install.png`. |
+
+Emulator reset after checks: `wm size reset` (1440x3120), `wm density reset` (560), `font_scale 1.0`, `cmd uimode night no`, airplane mode off, three-button navigation untouched; debug build uninstalled and fresh release APK installed.
+
+## Release APK size before/after
+
+- C1 release APK (no flag): 56,991,767 bytes (54.4 MB).
+- C2 release APK (no flag): 58,045,105 bytes (55.4 MB). Delta +1,053,338 bytes (+1.0 MB), mainly the `url_launcher` plugin. Debug APK 212,638,030 bytes (debug only, not a release artifact).
+- `assets/dummy/*.json` still in the APK (used by S07/S09/S10); ~16 KB raw.
+
+## Screenshots committed with this log
+
+- `docs/c2_previews/light/` (40): full light walkthrough of checks 1-9 including invented menu, pickers, sheets, dialogs, SnackBar-visible states, edit mode, duplicate warning, discard guard, collection options, delete confirms, relaunch and release fresh install.
+- `docs/c2_previews/keyboard_360_light/` (5): S06 and tag editor at 360x640 scale 1.3 with and without keyboard.
+- `docs/c2_previews/dark/` (9): dark mode S01/S02/S05, S06 create, content type picker, tag editor, discard guard, collection picker, S02 after back.
+- Dev-only driver: temporary Python `c2ui.py` in the system temp folder (not committed).
+
+## Not done (out of scope for C2)
+
+- C3 search/sort/filter logic, C4 settings persistence, C5 share sheet/import/export/billing; no new packages except `url_launcher`; S10 Subscription untouched; no network/link metadata fetch.
+- `assets/web-pocket.png` left untracked (pre-existing leftover).
