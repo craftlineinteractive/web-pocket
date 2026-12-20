@@ -91,9 +91,10 @@ extension _SaveFormActions on _SaveFormState {
       }
     }
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final SavedItem? saved;
     try {
       if (_isEdit) {
-        await controller.update(
+        saved = await controller.update(
           ItemUpdate(
             id: widget.initialItem!.id,
             title: resolved.title,
@@ -105,7 +106,7 @@ extension _SaveFormActions on _SaveFormState {
           ),
         );
       } else {
-        await controller.create(
+        saved = await controller.create(
           NewItem(
             type: _type,
             title: resolved.title,
@@ -124,7 +125,9 @@ extension _SaveFormActions on _SaveFormState {
       if (mounted) AppFeedback.show(context, messageForError(error));
       return;
     }
-    if (!mounted) return;
+    // A null result means a submit was already running (double tap): the
+    // first submit owns the navigation and the feedback message.
+    if (!mounted || saved == null) return;
     _refresh(() => _saved = true);
     Navigator.of(context).pop();
     AppFeedback.showOn(

@@ -106,167 +106,175 @@ class _CreateCollectionSheetState extends ConsumerState<CreateCollectionSheet> {
           : CollectionsStrings.createCollectionSubtitle,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxBodyHeight),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Text(
-                  CollectionsStrings.createCollectionNameLabel,
-                  style: context.text.fieldLabel.copyWith(color: c.textPrimary),
-                ),
-                const SizedBox(width: AppSpacing.xxs),
-                Text(
-                  CollectionsStrings.createCollectionNameRequired,
-                  style: context.text.fieldLabel.copyWith(
-                    color: c.primary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.x6),
-            Container(
-              height: AppSpacing.compactFieldHeight,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
-              decoration: BoxDecoration(
-                color: c.surfaceAlt,
-                borderRadius: AppRadii.cardRadius,
-                border: appBorder(_nameError != null ? c.error : c.border),
-              ),
-              child: Row(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Row(
                 children: <Widget>[
-                  Icon(AppIcons.folder, size: 20, color: c.textSecondary),
-                  const SizedBox(width: AppSpacing.x10),
-                  Expanded(
-                    child: TextField(
-                      controller: _nameController,
-                      style: context.text.bodyMd.copyWith(color: c.textPrimary),
-                      cursorColor: c.primary,
-                      textInputAction: TextInputAction.next,
-                      decoration: _fieldDecoration(
-                        context,
-                        CollectionsStrings.createCollectionNameHint,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (_nameError != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.xxs),
-              Text(
-                _nameError!,
-                style: context.text.bodySm.copyWith(color: c.error),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.md),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    CollectionsStrings.createCollectionDescLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  Text(
+                    CollectionsStrings.createCollectionNameLabel,
                     style: context.text.fieldLabel.copyWith(
                       color: c.textPrimary,
                     ),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                Flexible(
-                  child: Text(
-                    CollectionsStrings.createCollectionOptional,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.end,
-                    style: context.text.bodySm.copyWith(color: c.textTertiary),
+                  const SizedBox(width: AppSpacing.xxs),
+                  Text(
+                    CollectionsStrings.createCollectionNameRequired,
+                    style: context.text.fieldLabel.copyWith(
+                      color: c.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.x6),
+              Container(
+                height: AppSpacing.compactFieldHeight,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x14),
+                decoration: BoxDecoration(
+                  color: c.surfaceAlt,
+                  borderRadius: AppRadii.cardRadius,
+                  border: appBorder(_nameError != null ? c.error : c.border),
                 ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.x6),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.x14,
-                vertical: AppSpacing.x10,
-              ),
-              decoration: BoxDecoration(
-                color: c.surfaceAlt,
-                borderRadius: AppRadii.cardRadius,
-                border: appBorder(c.border),
-              ),
-              child: TextField(
-                controller: _descController,
-                maxLines: 2,
-                minLines: 2,
-                style: context.text.bodyMd.copyWith(color: c.textPrimary),
-                cursorColor: c.primary,
-                decoration: _fieldDecoration(
-                  context,
-                  CollectionsStrings.createCollectionDescHint,
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              CollectionsStrings.createCollectionIconLabel,
-              style: context.text.fieldLabel.copyWith(color: c.textPrimary),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: <Widget>[
-                  for (final String key in iconKeys) ...<Widget>[
-                    if (key != iconKeys.first)
-                      const SizedBox(width: AppSpacing.xs),
-                    SizedBox(
-                      width: AppSpacing.minTapTarget,
-                      child: _IconPickerButton(
-                        iconKey: key,
-                        selected: key == _selectedIconKey,
-                        onTap: () => setState(() => _selectedIconKey = key),
+                child: Row(
+                  children: <Widget>[
+                    Icon(AppIcons.folder, size: 20, color: c.textSecondary),
+                    const SizedBox(width: AppSpacing.x10),
+                    Expanded(
+                      child: TextField(
+                        controller: _nameController,
+                        style: context.text.bodyMd.copyWith(
+                          color: c.textPrimary,
+                        ),
+                        cursorColor: c.primary,
+                        textInputAction: TextInputAction.next,
+                        decoration: _fieldDecoration(
+                          context,
+                          CollectionsStrings.createCollectionNameHint,
+                        ),
                       ),
                     ),
                   ],
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sectionGap),
-            Row(
-              children: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(0, AppSpacing.minTapTarget),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                    ),
-                  ),
-                  child: Text(
-                    CollectionsStrings.createCollectionCancel,
-                    style: context.text.button.copyWith(
-                      color: c.textSecondary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: PrimaryButton(
-                    label: _isEdit
-                        ? CollectionsStrings.collectionsSaveChanges
-                        : CollectionsStrings.createCollectionSubmit,
-                    icon: _isEdit ? AppIcons.check : AppIcons.add,
-                    iconSize: 18,
-                    onPressed: submitting ? null : _submit,
-                  ),
+              ),
+              if (_nameError != null) ...<Widget>[
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  _nameError!,
+                  style: context.text.bodySm.copyWith(color: c.error),
                 ),
               ],
-            ),
-          ],
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      CollectionsStrings.createCollectionDescLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.fieldLabel.copyWith(
+                        color: c.textPrimary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Flexible(
+                    child: Text(
+                      CollectionsStrings.createCollectionOptional,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
+                      style: context.text.bodySm.copyWith(
+                        color: c.textTertiary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.x6),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.x14,
+                  vertical: AppSpacing.x10,
+                ),
+                decoration: BoxDecoration(
+                  color: c.surfaceAlt,
+                  borderRadius: AppRadii.cardRadius,
+                  border: appBorder(c.border),
+                ),
+                child: TextField(
+                  controller: _descController,
+                  maxLines: 2,
+                  minLines: 2,
+                  style: context.text.bodyMd.copyWith(color: c.textPrimary),
+                  cursorColor: c.primary,
+                  decoration: _fieldDecoration(
+                    context,
+                    CollectionsStrings.createCollectionDescHint,
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                CollectionsStrings.createCollectionIconLabel,
+                style: context.text.fieldLabel.copyWith(color: c.textPrimary),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: <Widget>[
+                    for (final String key in iconKeys) ...<Widget>[
+                      if (key != iconKeys.first)
+                        const SizedBox(width: AppSpacing.xs),
+                      SizedBox(
+                        width: AppSpacing.minTapTarget,
+                        child: _IconPickerButton(
+                          iconKey: key,
+                          selected: key == _selectedIconKey,
+                          onTap: () => setState(() => _selectedIconKey = key),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sectionGap),
+              Row(
+                children: <Widget>[
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, AppSpacing.minTapTarget),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                      ),
+                    ),
+                    child: Text(
+                      CollectionsStrings.createCollectionCancel,
+                      style: context.text.button.copyWith(
+                        color: c.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: PrimaryButton(
+                      label: _isEdit
+                          ? CollectionsStrings.collectionsSaveChanges
+                          : CollectionsStrings.createCollectionSubmit,
+                      icon: _isEdit ? AppIcons.check : AppIcons.add,
+                      iconSize: 18,
+                      onPressed: submitting ? null : _submit,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -54,50 +54,51 @@ class CollectionPickerSheet extends ConsumerWidget {
       title: CollectionsStrings.collectionsPickerTitle,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            _PickerRow(
-              icon: AppIcons.folderOff,
-              label: CollectionsStrings.collectionsPickerNoCollection,
-              subtitle: null,
-              selected: selectedId == null,
-              onTap: () =>
-                  Navigator.of(context)
-                      .pop(const CollectionPickResult.pick(null)),
-            ),
-            for (final CollectionSummary summary in items)
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
               _PickerRow(
-                icon: AppIcons.forCollection(summary.collection.iconKey),
-                label: summary.collection.name,
-                subtitle:
-                    '${summary.itemCount} ${SaveStrings.saveItemsSavedSuffix}',
-                selected: selectedId == summary.collection.id,
+                icon: AppIcons.folderOff,
+                label: CollectionsStrings.collectionsPickerNoCollection,
+                subtitle: null,
+                selected: selectedId == null,
                 onTap: () =>
                     Navigator.of(context)
-                        .pop(CollectionPickResult.pick(summary.collection.id)),
+                        .pop(const CollectionPickResult.pick(null)),
               ),
-            const SizedBox(height: AppSpacing.xs),
-            TextButton.icon(
-              onPressed: () =>
-                  Navigator.of(context)
-                      .pop(const CollectionPickResult.createNew()),
-              style: TextButton.styleFrom(
-                foregroundColor: c.primary,
-                minimumSize: const Size(0, AppSpacing.minTapTarget),
-                alignment: Alignment.centerLeft,
-              ),
-              icon: const Icon(AppIcons.add, size: 18),
-              label: Text(
-                CollectionsStrings.createCollectionTitle,
-                style: context.text.bodySm.copyWith(
-                  color: c.primary,
-                  fontWeight: FontWeight.w600,
+              for (final CollectionSummary summary in items)
+                _PickerRow(
+                  icon: AppIcons.forCollection(summary.collection.iconKey),
+                  label: summary.collection.name,
+                  subtitle:
+                      '${summary.itemCount} ${SaveStrings.saveItemsSavedSuffix}',
+                  selected: selectedId == summary.collection.id,
+                  onTap: () => Navigator.of(context)
+                      .pop(CollectionPickResult.pick(summary.collection.id)),
+                ),
+              const SizedBox(height: AppSpacing.xs),
+              TextButton.icon(
+                onPressed: () =>
+                    Navigator.of(context)
+                        .pop(const CollectionPickResult.createNew()),
+                style: TextButton.styleFrom(
+                  foregroundColor: c.primary,
+                  minimumSize: const Size(0, AppSpacing.minTapTarget),
+                  alignment: Alignment.centerLeft,
+                ),
+                icon: const Icon(AppIcons.add, size: 18),
+                label: Text(
+                  CollectionsStrings.createCollectionTitle,
+                  style: context.text.bodySm.copyWith(
+                    color: c.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

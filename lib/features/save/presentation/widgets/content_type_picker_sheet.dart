@@ -60,59 +60,61 @@ class ContentTypePickerSheet extends StatelessWidget {
     final AppColors c = context.colors;
     return AppBottomSheet(
       title: SaveStrings.saveTypePickerTitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          for (final ItemType type in options)
-            Semantics(
-              button: true,
-              selected: type == selected,
-              label: labelFor(type),
-              child: Material(
-                color: type == selected
-                    ? c.primaryContainer
-                    : AppColors.transparent,
-                borderRadius: AppRadii.cardRadius,
-                child: InkWell(
-                  onTap: () => Navigator.of(context).pop(type),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            for (final ItemType type in options)
+              Semantics(
+                button: true,
+                selected: type == selected,
+                label: labelFor(type),
+                child: Material(
+                  color: type == selected
+                      ? c.primaryContainer
+                      : AppColors.transparent,
                   borderRadius: AppRadii.cardRadius,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: AppSpacing.minTapTarget,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.xs,
+                  child: InkWell(
+                    onTap: () => Navigator.of(context).pop(type),
+                    borderRadius: AppRadii.cardRadius,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: AppSpacing.minTapTarget,
                       ),
-                      child: Row(
-                        children: <Widget>[
-                          Icon(
-                            AppIcons.forItemType(type),
-                            size: 20,
-                            color: c.primary,
-                          ),
-                          const SizedBox(width: AppSpacing.x10),
-                          Expanded(
-                            child: Text(
-                              labelFor(type),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.labelMediumStrong.copyWith(
-                                color: c.textPrimary,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.xs,
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            Icon(
+                              AppIcons.forItemType(type),
+                              size: 20,
+                              color: c.primary,
+                            ),
+                            const SizedBox(width: AppSpacing.x10),
+                            Expanded(
+                              child: Text(
+                                labelFor(type),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.text.labelMediumStrong.copyWith(
+                                  color: c.textPrimary,
+                                ),
                               ),
                             ),
-                          ),
-                          if (type == selected)
-                            Icon(AppIcons.check, size: 18, color: c.primary),
-                        ],
+                            if (type == selected)
+                              Icon(AppIcons.check, size: 18, color: c.primary),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

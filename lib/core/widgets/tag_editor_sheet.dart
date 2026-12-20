@@ -86,91 +86,93 @@ class _TagEditorSheetState extends ConsumerState<TagEditorSheet> {
       title: CollectionsStrings.collectionsTagEditorTitle,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Wrap(
-              spacing: AppSpacing.x6,
-              runSpacing: AppSpacing.x6,
-              children: <Widget>[
-                for (final String tag in _tags)
-                  TagChip(
-                    label: tag,
-                    onRemove: () => setState(() => _tags.remove(tag)),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: AppTextField(
-                    controller: _controller,
-                    hint: CollectionsStrings.collectionsTagEditorHint,
-                    height: AppSpacing.inputHeight,
-                    textInputAction: TextInputAction.done,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                TextButton(
-                  onPressed: () => _add(_controller.text),
-                  style: TextButton.styleFrom(
-                    foregroundColor: c.primary,
-                    minimumSize: const Size(
-                      AppSpacing.minTapTarget,
-                      AppSpacing.inputHeight,
-                    ),
-                  ),
-                  child: Text(
-                    CollectionsStrings.collectionsTagEditorAdd,
-                    style: context.text.button.copyWith(color: c.primary),
-                  ),
-                ),
-              ],
-            ),
-            if (_error != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.xxs),
-              Text(
-                _error!,
-                style: context.text.bodySm.copyWith(color: c.error),
-              ),
-            ],
-            if (suggestions.isNotEmpty) ...<Widget>[
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                CollectionsStrings.collectionsTagEditorSuggestions,
-                style: context.text.meta.copyWith(color: c.textTertiary),
-              ),
-              const SizedBox(height: AppSpacing.xxs),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
               Wrap(
                 spacing: AppSpacing.x6,
                 runSpacing: AppSpacing.x6,
                 children: <Widget>[
-                  for (final String name in suggestions)
-                    _SuggestionChip(name: name, onTap: () => _add(name)),
+                  for (final String tag in _tags)
+                    TagChip(
+                      label: tag,
+                      onRemove: () => setState(() => _tags.remove(tag)),
+                    ),
                 ],
               ),
-            ],
-            const SizedBox(height: AppSpacing.md),
-            FilledButton(
-              onPressed: () =>
-                  Navigator.of(context).pop(List<String>.unmodifiable(_tags)),
-              style: FilledButton.styleFrom(
-                backgroundColor: c.primary,
-                foregroundColor: c.onPrimary,
-                minimumSize: const Size.fromHeight(
-                  AppSpacing.compactButtonHeight,
+              const SizedBox(height: AppSpacing.sm),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: AppTextField(
+                      controller: _controller,
+                      hint: CollectionsStrings.collectionsTagEditorHint,
+                      height: AppSpacing.inputHeight,
+                      textInputAction: TextInputAction.done,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  TextButton(
+                    onPressed: () => _add(_controller.text),
+                    style: TextButton.styleFrom(
+                      foregroundColor: c.primary,
+                      minimumSize: const Size(
+                        AppSpacing.minTapTarget,
+                        AppSpacing.inputHeight,
+                      ),
+                    ),
+                    child: Text(
+                      CollectionsStrings.collectionsTagEditorAdd,
+                      style: context.text.button.copyWith(color: c.primary),
+                    ),
+                  ),
+                ],
+              ),
+              if (_error != null) ...<Widget>[
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  _error!,
+                  style: context.text.bodySm.copyWith(color: c.error),
                 ),
-                shape: const StadiumBorder(),
-                textStyle: context.text.button,
+              ],
+              if (suggestions.isNotEmpty) ...<Widget>[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  CollectionsStrings.collectionsTagEditorSuggestions,
+                  style: context.text.meta.copyWith(color: c.textTertiary),
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Wrap(
+                  spacing: AppSpacing.x6,
+                  runSpacing: AppSpacing.x6,
+                  children: <Widget>[
+                    for (final String name in suggestions)
+                      _SuggestionChip(name: name, onTap: () => _add(name)),
+                  ],
+                ),
+              ],
+              const SizedBox(height: AppSpacing.md),
+              FilledButton(
+                onPressed: () =>
+                    Navigator.of(context).pop(List<String>.unmodifiable(_tags)),
+                style: FilledButton.styleFrom(
+                  backgroundColor: c.primary,
+                  foregroundColor: c.onPrimary,
+                  minimumSize: const Size.fromHeight(
+                    AppSpacing.compactButtonHeight,
+                  ),
+                  shape: const StadiumBorder(),
+                  textStyle: context.text.button,
+                ),
+                child: Text(
+                  CollectionsStrings.collectionsTagEditorDone,
+                  style: context.text.button.copyWith(color: c.onPrimary),
+                ),
               ),
-              child: Text(
-                CollectionsStrings.collectionsTagEditorDone,
-                style: context.text.button.copyWith(color: c.onPrimary),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
