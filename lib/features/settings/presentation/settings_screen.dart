@@ -49,8 +49,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             ScreenHeader(
-              title: AppStrings.navSettings,
-              subtitle: AppStrings.settingsSubtitle,
+              title: SharedStrings.navSettings,
+              subtitle: SettingsStrings.settingsSubtitle,
               boldTitle: true,
               largeSubtitle: true,
               softProChip: true,
@@ -58,12 +58,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             SettingsSection(
-              title: AppStrings.settingsSectionAppearance,
+              title: SettingsStrings.settingsSectionAppearance,
               children: <Widget>[
                 SettingsTile(
                   icon: AppIcons.palette,
-                  title: AppStrings.settingsTheme,
-                  subtitle: AppStrings.settingsThemeSubtitle,
+                  title: SettingsStrings.settingsTheme,
+                  subtitle: SettingsStrings.settingsThemeSubtitle,
                   value: _snapshot.themeValue,
                   valueEmphasis: true,
                   // TODO(logic): open the theme picker (System/Light/Dark).
@@ -71,8 +71,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: AppIcons.tune,
-                  title: AppStrings.settingsAppAppearance,
-                  subtitle: AppStrings.settingsAppAppearanceSubtitle,
+                  title: SettingsStrings.settingsAppAppearance,
+                  subtitle: SettingsStrings.settingsAppAppearanceSubtitle,
                   // TODO(logic): open the app appearance options.
                   onTap: () {},
                 ),
@@ -80,33 +80,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             SettingsSection(
-              title: AppStrings.settingsSectionDataStorage,
+              title: SettingsStrings.settingsSectionDataStorage,
               children: <Widget>[
                 SettingsTile(
                   icon: AppIcons.cloudUpload,
-                  title: AppStrings.settingsBackup,
-                  subtitle: AppStrings.settingsBackupSubtitle,
+                  title: SettingsStrings.settingsBackup,
+                  subtitle: SettingsStrings.settingsBackupSubtitle,
                   // TODO(logic): open backup and restore flow.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.download,
-                  title: AppStrings.settingsImport,
-                  subtitle: AppStrings.settingsImportSubtitle,
+                  title: SettingsStrings.settingsImport,
+                  subtitle: SettingsStrings.settingsImportSubtitle,
                   // TODO(logic): open the import content flow.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.driveFileMove,
-                  title: AppStrings.settingsExport,
-                  subtitle: AppStrings.settingsExportSubtitle,
+                  title: SettingsStrings.settingsExport,
+                  subtitle: SettingsStrings.settingsExportSubtitle,
                   // TODO(logic): open the export content flow.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.hardDrive,
-                  title: AppStrings.settingsStorage,
-                  subtitle: AppStrings.settingsStorageSubtitle,
+                  title: SettingsStrings.settingsStorage,
+                  subtitle: SettingsStrings.settingsStorageSubtitle,
                   value: _snapshot.storageUsedLabel,
                   compactValue: true,
                   // TODO(logic): open storage management.
@@ -114,8 +114,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: AppIcons.clearCache,
-                  title: AppStrings.settingsClearCache,
-                  subtitle: AppStrings.settingsClearCacheSubtitle,
+                  title: SettingsStrings.settingsClearCache,
+                  subtitle: SettingsStrings.settingsClearCacheSubtitle,
                   value: _snapshot.cacheLabel,
                   compactValue: true,
                   // TODO(logic): clear cached files after confirmation.
@@ -125,26 +125,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             SettingsSection(
-              title: AppStrings.settingsSectionPrivacy,
+              title: SettingsStrings.settingsSectionPrivacy,
               children: <Widget>[
                 SettingsTile(
                   icon: AppIcons.shield,
-                  title: AppStrings.settingsPrivacy,
-                  subtitle: AppStrings.settingsPrivacySubtitle,
+                  title: SettingsStrings.settingsPrivacy,
+                  subtitle: SettingsStrings.settingsPrivacySubtitle,
                   // TODO(logic): open privacy preferences.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.verifiedUser,
-                  title: AppStrings.settingsPermissions,
-                  subtitle: AppStrings.settingsPermissionsSubtitle,
+                  title: SettingsStrings.settingsPermissions,
+                  subtitle: SettingsStrings.settingsPermissionsSubtitle,
                   // TODO(logic): open application permissions.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.database,
-                  title: AppStrings.settingsDataManagement,
-                  subtitle: AppStrings.settingsDataManagementSubtitle,
+                  title: SettingsStrings.settingsDataManagement,
+                  subtitle: SettingsStrings.settingsDataManagementSubtitle,
                   // TODO(logic): open local data management.
                   onTap: () {},
                 ),
@@ -152,15 +152,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             SettingsSection(
-              title: AppStrings.settingsSectionNotifications,
+              title: SettingsStrings.settingsSectionNotifications,
               children: <Widget>[
                 SettingsTile(
                   icon: AppIcons.notifications,
-                  title: AppStrings.settingsNotificationsRow,
-                  subtitle: AppStrings.settingsNotificationsSubtitle,
+                  title: SettingsStrings.settingsNotificationsRow,
+                  subtitle: SettingsStrings.settingsNotificationsSubtitle,
                   trailing: AppSwitch(
                     value: _notificationsEnabled,
-                    semanticsLabel: AppStrings.settingsNotificationsRow,
+                    semanticsLabel: SettingsStrings.settingsNotificationsRow,
                     onChanged: (bool value) =>
                         setState(() => _notificationsEnabled = value),
                   ),
@@ -169,33 +169,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             SettingsSection(
-              title: AppStrings.settingsSectionSupport,
+              title: SettingsStrings.settingsSectionSupport,
               children: <Widget>[
                 SettingsTile(
                   icon: AppIcons.supportAgent,
-                  title: AppStrings.settingsHelp,
-                  subtitle: AppStrings.settingsHelpSubtitle,
+                  title: SettingsStrings.settingsHelp,
+                  subtitle: SettingsStrings.settingsHelpSubtitle,
                   // TODO(logic): open help and support.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.feedback,
-                  title: AppStrings.settingsFeedback,
-                  subtitle: AppStrings.settingsFeedbackSubtitle,
+                  title: SettingsStrings.settingsFeedback,
+                  subtitle: SettingsStrings.settingsFeedbackSubtitle,
                   // TODO(logic): open the send feedback flow.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.star,
-                  title: AppStrings.settingsRate,
-                  subtitle: AppStrings.settingsRateSubtitle,
+                  title: SettingsStrings.settingsRate,
+                  subtitle: SettingsStrings.settingsRateSubtitle,
                   // TODO(logic): open the store rating flow.
                   onTap: () {},
                 ),
                 SettingsTile(
                   icon: AppIcons.info,
-                  title: AppStrings.settingsAbout,
-                  subtitle: AppStrings.settingsAboutSubtitle,
+                  title: SettingsStrings.settingsAbout,
+                  subtitle: SettingsStrings.settingsAboutSubtitle,
                   value: _snapshot.versionLabel,
                   // TODO(logic): open the about screen.
                   onTap: () {},
@@ -204,7 +204,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
-              '${AppStrings.appTitle}${AppStrings.metaSeparator}'
+              '${SharedStrings.appTitle}${CollectionDetailsStrings.metaSeparator}'
               '${_snapshot.versionLabel}',
               textAlign: TextAlign.center,
               style: context.text.bodySm.copyWith(color: c.textTertiary),

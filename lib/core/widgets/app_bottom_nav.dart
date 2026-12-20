@@ -24,22 +24,22 @@ class NavDestination {
 /// The four destinations in mockup order (MOCKUP.md 4.1).
 const List<NavDestination> kNavDestinations = <NavDestination>[
   NavDestination(
-    label: AppStrings.navHome,
+    label: SharedStrings.navHome,
     icon: AppIcons.home,
     selectedIcon: AppIcons.homeFilled,
   ),
   NavDestination(
-    label: AppStrings.navSaved,
+    label: SharedStrings.navSaved,
     icon: AppIcons.bookmarkBorder,
     selectedIcon: AppIcons.bookmark,
   ),
   NavDestination(
-    label: AppStrings.navCollections,
+    label: SharedStrings.navCollections,
     icon: AppIcons.folder,
     selectedIcon: AppIcons.folderFilled,
   ),
   NavDestination(
-    label: AppStrings.navSettings,
+    label: SharedStrings.navSettings,
     icon: AppIcons.settingsOutlined,
     selectedIcon: AppIcons.settings,
   ),

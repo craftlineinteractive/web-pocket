@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/models/collection.dart';
 import '../../features/collections/presentation/collection_details_screen.dart';
 import '../../features/collections/presentation/create_collection_sheet.dart';
 import '../../features/library/presentation/content_details_screen.dart';
@@ -7,10 +8,8 @@ import '../../features/pro/presentation/subscription_screen.dart';
 import '../../features/save/presentation/save_content_screen.dart';
 import '../../features/search/presentation/search_screen.dart';
 
-/// Centralized imperative navigation helpers for the UI-only phase.
-///
-/// Static methods only; screens receive ids through constructors and load data
-/// via [LibraryLoader] / [DummyDataSource]. No routing package or named routes.
+/// Centralized imperative navigation helpers. No routing package or named
+/// routes. Screens receive ids through constructors and read via providers.
 abstract final class AppNavigator {
   /// Tab indices matching [AppShell]'s [IndexedStack] order.
   static const int homeTab = 0;
@@ -48,8 +47,7 @@ abstract final class AppNavigator {
     );
   }
 
-  /// Pushes S06 Save New Content, optionally with a collection preselected
-  /// (visual only).
+  /// Pushes S06 Save New Content, optionally with a collection preselected.
   static Future<void> openSaveContent(
     BuildContext context, {
     String? preselectedCollectionId,
@@ -65,8 +63,20 @@ abstract final class AppNavigator {
     );
   }
 
-  /// Pushes S07 Search, optionally scoped to a collection (visual only; the
-  /// mockup shows no scope indicator, so the scope is currently ignored).
+  /// Pushes S06 in edit mode for [itemId] (type is not changeable).
+  static Future<void> openEditItem(
+    BuildContext context,
+    String itemId, {
+    ValueNotifier<int>? tabIndex,
+  }) {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => SaveContentScreen(itemId: itemId, tabIndex: tabIndex),
+      ),
+    );
+  }
+
+  /// Pushes S07 Search, optionally scoped to a collection (not yet rendered).
   static Future<void> openSearch(
     BuildContext context, {
     String? scopeCollectionId,
@@ -89,13 +99,17 @@ abstract final class AppNavigator {
     );
   }
 
-  /// Shows S08 Create Collection as a modal bottom sheet.
-  static Future<void> showCreateCollectionSheet(BuildContext context) {
-    return showModalBottomSheet<void>(
+  /// Shows S08 as a modal bottom sheet. Pass [collection] for edit mode.
+  /// Resolves with the created or updated collection, or `null` on dismiss.
+  static Future<Collection?> showCreateCollectionSheet(
+    BuildContext context, {
+    Collection? collection,
+  }) {
+    return showModalBottomSheet<Collection>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => const CreateCollectionSheet(),
+      builder: (_) => CreateCollectionSheet(collection: collection),
     );
   }
 

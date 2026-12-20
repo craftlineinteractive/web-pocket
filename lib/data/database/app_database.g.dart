@@ -26,6 +26,7 @@ class $CollectionsTable extends Collections
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL COLLATE NOCASE',
   );
   static const VerificationMeta _iconKeyMeta = const VerificationMeta(
     'iconKey',
@@ -513,6 +514,17 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _normalizedUrlMeta = const VerificationMeta(
+    'normalizedUrl',
+  );
+  @override
+  late final GeneratedColumn<String> normalizedUrl = GeneratedColumn<String>(
+    'normalized_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _sourceMeta = const VerificationMeta('source');
   @override
   late final GeneratedColumn<String> source = GeneratedColumn<String>(
@@ -601,6 +613,7 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     type,
     title,
     url,
+    normalizedUrl,
     source,
     description,
     collectionId,
@@ -646,6 +659,15 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
       context.handle(
         _urlMeta,
         url.isAcceptableOrUnknown(data['url']!, _urlMeta),
+      );
+    }
+    if (data.containsKey('normalized_url')) {
+      context.handle(
+        _normalizedUrlMeta,
+        normalizedUrl.isAcceptableOrUnknown(
+          data['normalized_url']!,
+          _normalizedUrlMeta,
+        ),
       );
     }
     if (data.containsKey('source')) {
@@ -728,6 +750,10 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
         DriftSqlType.string,
         data['${effectivePrefix}url'],
       ),
+      normalizedUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}normalized_url'],
+      ),
       source: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}source'],
@@ -773,6 +799,10 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
   final String type;
   final String title;
   final String? url;
+
+  /// Normalized form of [url] for duplicate detection only (never unique:
+  /// duplicates are allowed after a warning). Null for items without a URL.
+  final String? normalizedUrl;
   final String? source;
   final String? description;
 
@@ -787,6 +817,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     required this.type,
     required this.title,
     this.url,
+    this.normalizedUrl,
     this.source,
     this.description,
     this.collectionId,
@@ -803,6 +834,9 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     map['title'] = Variable<String>(title);
     if (!nullToAbsent || url != null) {
       map['url'] = Variable<String>(url);
+    }
+    if (!nullToAbsent || normalizedUrl != null) {
+      map['normalized_url'] = Variable<String>(normalizedUrl);
     }
     if (!nullToAbsent || source != null) {
       map['source'] = Variable<String>(source);
@@ -828,6 +862,9 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       type: Value(type),
       title: Value(title),
       url: url == null && nullToAbsent ? const Value.absent() : Value(url),
+      normalizedUrl: normalizedUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(normalizedUrl),
       source: source == null && nullToAbsent
           ? const Value.absent()
           : Value(source),
@@ -856,6 +893,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       type: serializer.fromJson<String>(json['type']),
       title: serializer.fromJson<String>(json['title']),
       url: serializer.fromJson<String?>(json['url']),
+      normalizedUrl: serializer.fromJson<String?>(json['normalizedUrl']),
       source: serializer.fromJson<String?>(json['source']),
       description: serializer.fromJson<String?>(json['description']),
       collectionId: serializer.fromJson<String?>(json['collectionId']),
@@ -873,6 +911,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       'type': serializer.toJson<String>(type),
       'title': serializer.toJson<String>(title),
       'url': serializer.toJson<String?>(url),
+      'normalizedUrl': serializer.toJson<String?>(normalizedUrl),
       'source': serializer.toJson<String?>(source),
       'description': serializer.toJson<String?>(description),
       'collectionId': serializer.toJson<String?>(collectionId),
@@ -888,6 +927,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     String? type,
     String? title,
     Value<String?> url = const Value.absent(),
+    Value<String?> normalizedUrl = const Value.absent(),
     Value<String?> source = const Value.absent(),
     Value<String?> description = const Value.absent(),
     Value<String?> collectionId = const Value.absent(),
@@ -900,6 +940,9 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     type: type ?? this.type,
     title: title ?? this.title,
     url: url.present ? url.value : this.url,
+    normalizedUrl: normalizedUrl.present
+        ? normalizedUrl.value
+        : this.normalizedUrl,
     source: source.present ? source.value : this.source,
     description: description.present ? description.value : this.description,
     collectionId: collectionId.present ? collectionId.value : this.collectionId,
@@ -914,6 +957,9 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       type: data.type.present ? data.type.value : this.type,
       title: data.title.present ? data.title.value : this.title,
       url: data.url.present ? data.url.value : this.url,
+      normalizedUrl: data.normalizedUrl.present
+          ? data.normalizedUrl.value
+          : this.normalizedUrl,
       source: data.source.present ? data.source.value : this.source,
       description: data.description.present
           ? data.description.value
@@ -939,6 +985,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           ..write('type: $type, ')
           ..write('title: $title, ')
           ..write('url: $url, ')
+          ..write('normalizedUrl: $normalizedUrl, ')
           ..write('source: $source, ')
           ..write('description: $description, ')
           ..write('collectionId: $collectionId, ')
@@ -956,6 +1003,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     type,
     title,
     url,
+    normalizedUrl,
     source,
     description,
     collectionId,
@@ -972,6 +1020,7 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           other.type == this.type &&
           other.title == this.title &&
           other.url == this.url &&
+          other.normalizedUrl == this.normalizedUrl &&
           other.source == this.source &&
           other.description == this.description &&
           other.collectionId == this.collectionId &&
@@ -986,6 +1035,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
   final Value<String> type;
   final Value<String> title;
   final Value<String?> url;
+  final Value<String?> normalizedUrl;
   final Value<String?> source;
   final Value<String?> description;
   final Value<String?> collectionId;
@@ -999,6 +1049,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     this.type = const Value.absent(),
     this.title = const Value.absent(),
     this.url = const Value.absent(),
+    this.normalizedUrl = const Value.absent(),
     this.source = const Value.absent(),
     this.description = const Value.absent(),
     this.collectionId = const Value.absent(),
@@ -1013,6 +1064,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     required String type,
     required String title,
     this.url = const Value.absent(),
+    this.normalizedUrl = const Value.absent(),
     this.source = const Value.absent(),
     this.description = const Value.absent(),
     this.collectionId = const Value.absent(),
@@ -1031,6 +1083,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     Expression<String>? type,
     Expression<String>? title,
     Expression<String>? url,
+    Expression<String>? normalizedUrl,
     Expression<String>? source,
     Expression<String>? description,
     Expression<String>? collectionId,
@@ -1045,6 +1098,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
       if (type != null) 'type': type,
       if (title != null) 'title': title,
       if (url != null) 'url': url,
+      if (normalizedUrl != null) 'normalized_url': normalizedUrl,
       if (source != null) 'source': source,
       if (description != null) 'description': description,
       if (collectionId != null) 'collection_id': collectionId,
@@ -1061,6 +1115,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     Value<String>? type,
     Value<String>? title,
     Value<String?>? url,
+    Value<String?>? normalizedUrl,
     Value<String?>? source,
     Value<String?>? description,
     Value<String?>? collectionId,
@@ -1075,6 +1130,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
       type: type ?? this.type,
       title: title ?? this.title,
       url: url ?? this.url,
+      normalizedUrl: normalizedUrl ?? this.normalizedUrl,
       source: source ?? this.source,
       description: description ?? this.description,
       collectionId: collectionId ?? this.collectionId,
@@ -1100,6 +1156,9 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     }
     if (url.present) {
       map['url'] = Variable<String>(url.value);
+    }
+    if (normalizedUrl.present) {
+      map['normalized_url'] = Variable<String>(normalizedUrl.value);
     }
     if (source.present) {
       map['source'] = Variable<String>(source.value);
@@ -1135,6 +1194,7 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
           ..write('type: $type, ')
           ..write('title: $title, ')
           ..write('url: $url, ')
+          ..write('normalizedUrl: $normalizedUrl, ')
           ..write('source: $source, ')
           ..write('description: $description, ')
           ..write('collectionId: $collectionId, ')
@@ -1639,6 +1699,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_items_is_favorite',
     'CREATE INDEX idx_items_is_favorite ON items (is_favorite)',
   );
+  late final Index idxItemsNormalizedUrl = Index(
+    'idx_items_normalized_url',
+    'CREATE INDEX idx_items_normalized_url ON items (normalized_url)',
+  );
+  late final Index idxCollectionsNameUnique = Index(
+    'idx_collections_name_unique',
+    'CREATE UNIQUE INDEX idx_collections_name_unique ON collections (name)',
+  );
   late final Index idxItemTagsTagId = Index(
     'idx_item_tags_tag_id',
     'CREATE INDEX idx_item_tags_tag_id ON item_tags (tag_id)',
@@ -1659,6 +1727,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxItemsCreatedAt,
     idxItemsType,
     idxItemsIsFavorite,
+    idxItemsNormalizedUrl,
+    idxCollectionsNameUnique,
     idxItemTagsTagId,
   ];
   @override
@@ -2031,6 +2101,7 @@ typedef $$ItemsTableCreateCompanionBuilder = ItemsCompanion Function({
   required String type,
   required String title,
   Value<String?> url,
+  Value<String?> normalizedUrl,
   Value<String?> source,
   Value<String?> description,
   Value<String?> collectionId,
@@ -2045,6 +2116,7 @@ typedef $$ItemsTableUpdateCompanionBuilder = ItemsCompanion Function({
   Value<String> type,
   Value<String> title,
   Value<String?> url,
+  Value<String?> normalizedUrl,
   Value<String?> source,
   Value<String?> description,
   Value<String?> collectionId,
@@ -2120,6 +2192,11 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
 
   ColumnFilters<String> get url => $composableBuilder(
     column: $table.url,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get normalizedUrl => $composableBuilder(
+    column: $table.normalizedUrl,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2231,6 +2308,11 @@ class $$ItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get normalizedUrl => $composableBuilder(
+    column: $table.normalizedUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get source => $composableBuilder(
     column: $table.source,
     builder: (column) => ColumnOrderings(column),
@@ -2305,6 +2387,11 @@ class $$ItemsTableAnnotationComposer
 
   GeneratedColumn<String> get url =>
       $composableBuilder(column: $table.url, builder: (column) => column);
+
+  GeneratedColumn<String> get normalizedUrl => $composableBuilder(
+    column: $table.normalizedUrl,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get source =>
       $composableBuilder(column: $table.source, builder: (column) => column);
@@ -2411,6 +2498,7 @@ class $$ItemsTableTableManager
                 Value<String> type = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String?> url = const Value.absent(),
+                Value<String?> normalizedUrl = const Value.absent(),
                 Value<String?> source = const Value.absent(),
                 Value<String?> description = const Value.absent(),
                 Value<String?> collectionId = const Value.absent(),
@@ -2424,6 +2512,7 @@ class $$ItemsTableTableManager
                 type: type,
                 title: title,
                 url: url,
+                normalizedUrl: normalizedUrl,
                 source: source,
                 description: description,
                 collectionId: collectionId,
@@ -2439,6 +2528,7 @@ class $$ItemsTableTableManager
                 required String type,
                 required String title,
                 Value<String?> url = const Value.absent(),
+                Value<String?> normalizedUrl = const Value.absent(),
                 Value<String?> source = const Value.absent(),
                 Value<String?> description = const Value.absent(),
                 Value<String?> collectionId = const Value.absent(),
@@ -2452,6 +2542,7 @@ class $$ItemsTableTableManager
                 type: type,
                 title: title,
                 url: url,
+                normalizedUrl: normalizedUrl,
                 source: source,
                 description: description,
                 collectionId: collectionId,

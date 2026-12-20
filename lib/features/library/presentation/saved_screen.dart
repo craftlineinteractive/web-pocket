@@ -88,13 +88,13 @@ class _SavedBody extends StatelessWidget {
           sliver: SliverList(
             delegate: SliverChildListDelegate(<Widget>[
               ScreenHeader(
-                title: AppStrings.savedTitle,
-                subtitle: AppStrings.savedSubtitle,
+                title: SavedStrings.savedTitle,
+                subtitle: SavedStrings.savedSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
               const SizedBox(height: AppSpacing.x14),
               AppSearchField(
-                hint: AppStrings.savedSearchHint,
+                hint: SavedStrings.savedSearchHint,
                 onTap: () =>
                     AppNavigator.openSearch(context, tabIndex: tabIndex),
                 // TODO(logic): open the search filters sheet.
@@ -127,8 +127,8 @@ class _SavedBody extends StatelessWidget {
             sliver: SliverToBoxAdapter(
               child: EmptyState(
                 icon: AppIcons.bookmarkBorder,
-                title: AppStrings.savedEmptyTitle,
-                message: AppStrings.savedEmptyBody,
+                title: SavedStrings.savedEmptyTitle,
+                message: SavedStrings.savedEmptyBody,
               ),
             ),
           )
@@ -155,7 +155,8 @@ class _SavedBody extends StatelessWidget {
                   ),
                   onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
                     anchor,
-                    showRemoveFromCollection: item.collectionId != null,
+                    item: item,
+                    tabIndex: tabIndex,
                   ),
                 );
               },

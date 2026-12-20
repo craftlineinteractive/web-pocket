@@ -43,7 +43,7 @@ class ContentOrganizationCard extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  AppStrings.contentDetailsOrgHeader,
+                  ContentDetailsStrings.contentDetailsOrgHeader,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.uppercaseLabel.copyWith(
@@ -54,7 +54,7 @@ class ContentOrganizationCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(
-                  AppStrings.contentDetailsOrgSubtitle,
+                  ContentDetailsStrings.contentDetailsOrgSubtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.end,
@@ -76,7 +76,7 @@ class ContentOrganizationCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  AppStrings.contentDetailsCollectionLabel,
+                  ContentDetailsStrings.contentDetailsCollectionLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.bodySm.copyWith(color: c.textSecondary),
@@ -85,7 +85,9 @@ class ContentOrganizationCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: CollectionPickerRow(
-                  label: collectionName ?? AppStrings.contentDetailsUnfiled,
+                  label:
+                      collectionName ??
+                      ContentDetailsStrings.contentDetailsUnfiled,
                   onTap: onCollectionTap,
                 ),
               ),
@@ -98,7 +100,7 @@ class ContentOrganizationCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  AppStrings.contentDetailsTagsLabel,
+                  ContentDetailsStrings.contentDetailsTagsLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.bodySm.copyWith(color: c.textSecondary),
@@ -121,7 +123,7 @@ class ContentOrganizationCard extends StatelessWidget {
                     Icon(AppIcons.add, size: 14, color: c.primary),
                     const SizedBox(width: AppSpacing.x2),
                     Text(
-                      AppStrings.contentDetailsEditAction,
+                      ContentDetailsStrings.contentDetailsEditAction,
                       style: context.text.meta.copyWith(
                         color: c.primary,
                         fontWeight: FontWeight.w500,
@@ -136,7 +138,7 @@ class ContentOrganizationCard extends StatelessWidget {
             padding: const EdgeInsets.only(left: AppSpacing.x26),
             child: tags.isEmpty
                 ? Text(
-                    AppStrings.contentDetailsNoTags,
+                    ContentDetailsStrings.contentDetailsNoTags,
                     style: context.text.meta.copyWith(color: c.textTertiary),
                   )
                 : Wrap(
@@ -160,7 +162,7 @@ class ContentOrganizationCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  AppStrings.contentDetailsSavedDateLabel,
+                  ContentDetailsStrings.contentDetailsSavedDateLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.bodySm.copyWith(color: c.textSecondary),

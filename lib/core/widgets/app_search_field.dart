@@ -70,7 +70,7 @@ class AppSearchField extends StatelessWidget {
                 if (trailing == null && showFilter)
                   IconButton(
                     onPressed: onFilterTap,
-                    tooltip: AppStrings.filterTooltip,
+                    tooltip: SharedStrings.filterTooltip,
                     iconSize: 20,
                     icon: Icon(AppIcons.tune, color: c.textSecondary),
                   ),

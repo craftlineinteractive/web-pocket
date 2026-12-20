@@ -28,7 +28,7 @@ class SaveTypeSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          AppStrings.saveTypePrompt,
+          SaveStrings.saveTypePrompt,
           style: context.text.uppercaseLabel.copyWith(color: c.textTertiary),
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -43,7 +43,7 @@ class SaveTypeSelector extends StatelessWidget {
               Expanded(
                 child: _TypeButton(
                   icon: AppIcons.link,
-                  label: AppStrings.saveTypeLink,
+                  label: SaveStrings.saveTypeLink,
                   selected: selectedIndex == 0,
                   onTap: () => onSelected(0),
                 ),
@@ -52,7 +52,7 @@ class SaveTypeSelector extends StatelessWidget {
               Expanded(
                 child: _TypeButton(
                   icon: AppIcons.editNote,
-                  label: AppStrings.saveTypeNote,
+                  label: SaveStrings.saveTypeNote,
                   selected: selectedIndex == 1,
                   onTap: () => onSelected(1),
                 ),
@@ -61,7 +61,7 @@ class SaveTypeSelector extends StatelessWidget {
               Expanded(
                 child: _TypeButton(
                   icon: AppIcons.addCircle,
-                  label: AppStrings.saveTypeCustom,
+                  label: SaveStrings.saveTypeCustom,
                   selected: selectedIndex == 2,
                   onTap: () => onSelected(2),
                 ),

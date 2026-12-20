@@ -34,14 +34,14 @@ class ViewModeToggle extends StatelessWidget {
         children: <Widget>[
           _ModeButton(
             icon: AppIcons.gridView,
-            tooltip: AppStrings.collectionsGridViewTooltip,
+            tooltip: CollectionsStrings.collectionsGridViewTooltip,
             selected: isGrid,
             expandLeft: true,
             onTap: () => onChanged(true),
           ),
           _ModeButton(
             icon: AppIcons.viewList,
-            tooltip: AppStrings.collectionsListViewTooltip,
+            tooltip: CollectionsStrings.collectionsListViewTooltip,
             selected: !isGrid,
             expandLeft: false,
             onTap: () => onChanged(false),

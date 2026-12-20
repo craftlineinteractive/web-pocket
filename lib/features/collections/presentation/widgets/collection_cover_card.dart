@@ -32,11 +32,11 @@ class CollectionCoverCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
     final String countLabel = itemCount == 1
-        ? '$itemCount ${AppStrings.collectionDetailsSavedItemSingular}'
-        : '$itemCount ${AppStrings.collectionDetailsSavedItemsSuffix}';
+        ? '$itemCount ${CollectionDetailsStrings.collectionDetailsSavedItemSingular}'
+        : '$itemCount ${CollectionDetailsStrings.collectionDetailsSavedItemsSuffix}';
     final String meta =
-        '$countLabel${AppStrings.metaSeparator}'
-        '${AppStrings.collectionDetailsUpdatedRecently}';
+        '$countLabel${CollectionDetailsStrings.metaSeparator}'
+        '${CollectionDetailsStrings.collectionDetailsUpdatedRecently}';
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -89,7 +89,8 @@ class CollectionCoverCard extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onMoreTap,
-                tooltip: AppStrings.collectionDetailsOptionsTooltip,
+                tooltip:
+                    CollectionDetailsStrings.collectionDetailsOptionsTooltip,
                 iconSize: 20,
                 icon: Icon(AppIcons.moreVert, color: c.textSecondary),
               ),
@@ -114,7 +115,7 @@ class CollectionCoverCard extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: PrimaryButton(
-                  label: AppStrings.collectionDetailsAddContent,
+                  label: CollectionDetailsStrings.collectionDetailsAddContent,
                   icon: AppIcons.add,
                   height: AppSpacing.compactButtonHeight,
                   iconSize: 16,
@@ -123,7 +124,7 @@ class CollectionCoverCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.xs),
               SecondaryButton(
-                label: AppStrings.collectionDetailsShare,
+                label: CollectionDetailsStrings.collectionDetailsShare,
                 icon: AppIcons.share,
                 height: AppSpacing.compactButtonHeight,
                 onPressed: onShareTap,

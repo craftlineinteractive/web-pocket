@@ -83,4 +83,41 @@ class CollectionDao extends DatabaseAccessor<AppDatabase>
     final TypedResult row = await query.getSingle();
     return row.read(countExp) ?? 0;
   }
+
+  // --- Writes ---
+
+  Future<CollectionRow?> findById(String id) {
+    return (select(
+      collections,
+    )..where(($CollectionsTable t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  /// Case-insensitive lookup because the column uses `COLLATE NOCASE`.
+  Future<CollectionRow?> findByName(String name) {
+    return (select(
+      collections,
+    )..where(($CollectionsTable t) => t.name.equals(name))).getSingleOrNull();
+  }
+
+  Future<void> insertCollection(CollectionsCompanion row) =>
+      into(collections).insert(row);
+
+  Future<int> updateCollection(String id, CollectionsCompanion changes) {
+    return (update(
+      collections,
+    )..where(($CollectionsTable t) => t.id.equals(id))).write(changes);
+  }
+
+  Future<int> deleteCollection(String id) {
+    return (delete(
+      collections,
+    )..where(($CollectionsTable t) => t.id.equals(id))).go();
+  }
+
+  /// Bumps `updatedAt` so "Recently Updated" ordering reflects item moves.
+  Future<int> touch(String id, int updatedAt) {
+    return (update(collections)
+          ..where(($CollectionsTable t) => t.id.equals(id)))
+        .write(CollectionsCompanion(updatedAt: Value<int>(updatedAt)));
+  }
 }

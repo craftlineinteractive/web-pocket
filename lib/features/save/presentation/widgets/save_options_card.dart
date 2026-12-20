@@ -7,12 +7,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_switch.dart';
 import '../../../../core/widgets/tag_chip.dart';
-import '../../../../data/models/tag.dart';
 
 /// S06 "Additional Options" card: "Add to Favorites" switch and tag chips.
 ///
-/// Both are visual state only: the switch toggles in place, removing a tag
-/// updates the local chip list, and "Add Tag" is a `TODO(logic)` stub.
+/// The switch and tag chips reflect form state; removing a tag updates the
+/// list and "Add Tag" opens the tag editor sheet.
 class SaveOptionsCard extends StatelessWidget {
   const SaveOptionsCard({
     required this.favorite,
@@ -25,8 +24,8 @@ class SaveOptionsCard extends StatelessWidget {
 
   final bool favorite;
   final ValueChanged<bool> onFavoriteChanged;
-  final List<Tag> tags;
-  final ValueChanged<Tag> onRemoveTag;
+  final List<String> tags;
+  final ValueChanged<String> onRemoveTag;
   final VoidCallback onAddTagTap;
 
   @override
@@ -45,7 +44,7 @@ class SaveOptionsCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.x10),
               Expanded(
                 child: Text(
-                  AppStrings.saveAddToFavorites,
+                  SaveStrings.saveAddToFavorites,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.labelMediumStrong.copyWith(
@@ -55,7 +54,7 @@ class SaveOptionsCard extends StatelessWidget {
               ),
               AppSwitch(
                 value: favorite,
-                semanticsLabel: AppStrings.saveFavoriteTooltip,
+                semanticsLabel: SaveStrings.saveFavoriteTooltip,
                 onChanged: onFavoriteChanged,
               ),
             ],
@@ -66,7 +65,7 @@ class SaveOptionsCard extends StatelessWidget {
               Icon(AppIcons.label, size: 17, color: c.textTertiary),
               const SizedBox(width: AppSpacing.xs),
               Text(
-                AppStrings.saveTagsLabel,
+                SaveStrings.saveTagsLabel,
                 style: context.text.bodySm.copyWith(
                   color: c.textSecondary,
                   fontWeight: FontWeight.w500,
@@ -80,8 +79,8 @@ class SaveOptionsCard extends StatelessWidget {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
-              for (final Tag tag in tags)
-                TagChip(label: tag.name, onRemove: () => onRemoveTag(tag)),
+              for (final String tag in tags)
+                TagChip(label: tag, onRemove: () => onRemoveTag(tag)),
               _AddTagChip(onTap: onAddTagTap),
             ],
           ),
@@ -102,7 +101,7 @@ class _AddTagChip extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: AppStrings.saveAddTag,
+      label: SaveStrings.saveAddTag,
       child: Material(
         color: c.primaryContainer,
         borderRadius: AppRadii.chipRadius,
@@ -124,7 +123,7 @@ class _AddTagChip extends StatelessWidget {
                 Icon(AppIcons.add, size: 14, color: c.primary),
                 const SizedBox(width: AppSpacing.xxs),
                 Text(
-                  AppStrings.saveAddTag,
+                  SaveStrings.saveAddTag,
                   maxLines: 1,
                   style: context.text.chip.copyWith(color: c.primary),
                 ),

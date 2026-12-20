@@ -25,7 +25,7 @@ class ContentQuickActions extends StatelessWidget {
           const SizedBox(width: AppSpacing.x6),
           Expanded(
             child: Text(
-              AppStrings.contentDetailsQuickActionsNote,
+              ContentDetailsStrings.contentDetailsQuickActionsNote,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: context.text.meta.copyWith(color: c.textSecondary),
@@ -48,7 +48,7 @@ class ContentQuickActions extends StatelessWidget {
                 Icon(AppIcons.deleteOutline, size: 14, color: c.error),
                 const SizedBox(width: AppSpacing.xxs),
                 Text(
-                  AppStrings.contentDetailsDelete,
+                  ContentDetailsStrings.contentDetailsDelete,
                   style: context.text.meta.copyWith(
                     color: c.error,
                     fontWeight: FontWeight.w500,

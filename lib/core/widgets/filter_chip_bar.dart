@@ -24,39 +24,39 @@ class FilterOption {
 /// the complete list is used everywhere (see the conflict table in
 /// docs/BUILD_LOG.md).
 const List<FilterOption> kFilterOptions = <FilterOption>[
-  FilterOption(label: AppStrings.filterAll, icon: AppIcons.gridView),
+  FilterOption(label: SharedStrings.filterAll, icon: AppIcons.gridView),
   FilterOption(
-    label: AppStrings.filterLinks,
+    label: SharedStrings.filterLinks,
     icon: AppIcons.link,
     type: ItemType.website,
   ),
   FilterOption(
-    label: AppStrings.filterSocial,
+    label: SharedStrings.filterSocial,
     icon: AppIcons.chatBubbleOutline,
     type: ItemType.social,
   ),
   FilterOption(
-    label: AppStrings.filterVideos,
+    label: SharedStrings.filterVideos,
     icon: AppIcons.playCircleOutline,
     type: ItemType.video,
   ),
   FilterOption(
-    label: AppStrings.filterImages,
+    label: SharedStrings.filterImages,
     icon: AppIcons.image,
     type: ItemType.image,
   ),
   FilterOption(
-    label: AppStrings.filterArticles,
+    label: SharedStrings.filterArticles,
     icon: AppIcons.article,
     type: ItemType.article,
   ),
   FilterOption(
-    label: AppStrings.filterNotes,
+    label: SharedStrings.filterNotes,
     icon: AppIcons.description,
     type: ItemType.note,
   ),
   FilterOption(
-    label: AppStrings.filterOther,
+    label: SharedStrings.filterOther,
     icon: AppIcons.moreHoriz,
     type: ItemType.custom,
   ),

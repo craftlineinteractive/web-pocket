@@ -25,11 +25,11 @@ class CollectionStatsStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
     final String foldersValue = collectionCount == 1
-        ? '$collectionCount ${AppStrings.collectionsFolderSingular}'
-        : '$collectionCount ${AppStrings.collectionsFoldersPlural}';
+        ? '$collectionCount ${CollectionsStrings.collectionsFolderSingular}'
+        : '$collectionCount ${CollectionsStrings.collectionsFoldersPlural}';
     final String itemsValue = itemCount == 1
-        ? '$itemCount ${AppStrings.collectionsItemSingular}'
-        : '$itemCount ${AppStrings.collectionsItemsCapSuffix}';
+        ? '$itemCount ${CollectionsStrings.collectionsItemSingular}'
+        : '$itemCount ${CollectionsStrings.collectionsItemsCapSuffix}';
 
     return Row(
       children: <Widget>[
@@ -38,7 +38,7 @@ class CollectionStatsStrip extends StatelessWidget {
             icon: AppIcons.folder,
             iconBg: c.thumbnailPrimaryBg,
             iconFg: c.thumbnailPrimaryFg,
-            label: AppStrings.collectionsStatLabel,
+            label: CollectionsStrings.collectionsStatLabel,
             value: foldersValue,
           ),
         ),
@@ -48,7 +48,7 @@ class CollectionStatsStrip extends StatelessWidget {
             icon: AppIcons.bookmarkBorder,
             iconBg: c.thumbnailNeutralBg,
             iconFg: c.thumbnailNeutralFg,
-            label: AppStrings.collectionsSavedItemsLabel,
+            label: CollectionsStrings.collectionsSavedItemsLabel,
             value: itemsValue,
           ),
         ),

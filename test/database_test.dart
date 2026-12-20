@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:webpocket/data/database/app_database.dart';
 import 'package:webpocket/data/models/item_type.dart';
+import 'package:webpocket/data/policy/limit_policy.dart';
 import 'package:webpocket/data/models/saved_item.dart';
 import 'package:webpocket/data/repositories/drift_collection_repository.dart';
 import 'package:webpocket/data/repositories/drift_item_repository.dart';
@@ -17,9 +18,22 @@ void main() {
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
-    items = DriftItemRepository(itemDao: db.itemDao, tagDao: db.tagDao);
-    collections = DriftCollectionRepository(collectionDao: db.collectionDao);
-    tags = DriftTagRepository(tagDao: db.tagDao);
+    items = DriftItemRepository(
+      itemDao: db.itemDao,
+      tagDao: db.tagDao,
+      collectionDao: db.collectionDao,
+      clock: () => DateTime.utc(2026, 12, 19, 12),
+      limitPolicy: const AlwaysAllowLimitPolicy(),
+    );
+    collections = DriftCollectionRepository(
+      collectionDao: db.collectionDao,
+      clock: () => DateTime.utc(2026, 12, 19, 12),
+      limitPolicy: const AlwaysAllowLimitPolicy(),
+    );
+    tags = DriftTagRepository(
+      tagDao: db.tagDao,
+      clock: () => DateTime.utc(2026, 12, 19, 12),
+    );
   });
 
   tearDown(() async {
@@ -29,14 +43,14 @@ void main() {
   Future<void> insertCollection(
     String id, {
     int updatedAt = 1000,
-    String name = 'Collection',
+    String? name,
   }) async {
     await db
         .into(db.collections)
         .insert(
           CollectionsCompanion.insert(
             id: id,
-            name: name,
+            name: name ?? id,
             iconKey: 'folder',
             createdAt: updatedAt,
             updatedAt: updatedAt,

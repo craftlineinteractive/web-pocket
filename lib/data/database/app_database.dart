@@ -11,6 +11,12 @@ import 'tables/tags.dart';
 part 'app_database.g.dart';
 
 /// Local SQLite database (Drift). Schema version 1.
+///
+/// The app has never shipped publicly, so schema v1 is edited in place
+/// without a version bump (uninstall the app to recreate the database).
+/// IMPORTANT: from the first public release on, EVERY schema change needs a
+/// schemaVersion bump, an onUpgrade migration and a migration test against
+/// the snapshots in `drift_schemas/`.
 @DriftDatabase(
   tables: <Type>[Items, Collections, Tags, ItemTags],
   daos: <Type>[ItemDao, CollectionDao, TagDao],
@@ -27,8 +33,10 @@ class AppDatabase extends _$AppDatabase {
       await m.createAll();
     },
     onUpgrade: (Migrator m, int from, int to) async {
-      // Migration skeleton. There are no older versions yet.
-      // Example for a later version:
+      // Migration skeleton. There are no public releases yet, so v1 is edited
+      // in place and there are no older versions to migrate from. From the
+      // first public release on, add one step per version bump here, for
+      // example:
       //   if (from < 2) {
       //     await m.addColumn(items, items.someNewColumn);
       //   }

@@ -14,6 +14,7 @@ import '../../../data/models/collection_summary.dart';
 import '../../../data/models/library_totals.dart';
 import '../providers/collections_providers.dart';
 import 'widgets/collection_grid_card.dart';
+import 'widgets/collection_options_sheet.dart';
 import 'widgets/collection_stats_strip.dart';
 import 'widgets/collections_section_controls.dart';
 
@@ -99,13 +100,13 @@ class _CollectionsBody extends StatelessWidget {
           sliver: SliverList(
             delegate: SliverChildListDelegate(<Widget>[
               ScreenHeader(
-                title: AppStrings.collectionsTitle,
-                subtitle: AppStrings.collectionsSubtitle,
+                title: CollectionsStrings.collectionsTitle,
+                subtitle: CollectionsStrings.collectionsSubtitle,
                 onProTap: () => AppNavigator.openSubscription(context),
               ),
               const SizedBox(height: AppSpacing.x14),
               AppSearchField(
-                hint: AppStrings.collectionsSearchHint,
+                hint: CollectionsStrings.collectionsSearchHint,
                 radius: AppRadii.lg,
                 onTap: () =>
                     AppNavigator.openSearch(context, tabIndex: tabIndex),
@@ -142,9 +143,9 @@ class _CollectionsBody extends StatelessWidget {
             sliver: SliverToBoxAdapter(
               child: EmptyState(
                 icon: AppIcons.folder,
-                title: AppStrings.collectionsEmptyTitle,
-                message: AppStrings.collectionsEmptyBody,
-                actionLabel: AppStrings.collectionsCreateButton,
+                title: CollectionsStrings.collectionsEmptyTitle,
+                message: CollectionsStrings.collectionsEmptyBody,
+                actionLabel: CollectionsStrings.collectionsCreateButton,
                 onActionTap: () =>
                     AppNavigator.showCreateCollectionSheet(context),
               ),
@@ -180,8 +181,10 @@ class _CollectionsBody extends StatelessWidget {
                           summary.collection.id,
                           tabIndex: tabIndex,
                         ),
-                        // TODO(logic): open collection options menu.
-                        onMoreTap: () {},
+                        onMoreTap: () => CollectionOptionsSheet.show(
+                          context,
+                          summary.collection,
+                        ),
                       );
                     }, childCount: collections.length),
                   )

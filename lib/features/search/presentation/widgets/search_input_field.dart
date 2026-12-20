@@ -50,7 +50,7 @@ class SearchInputField extends StatelessWidget {
               cursorColor: c.primary,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: AppStrings.searchHint,
+                hintText: SearchStrings.searchHint,
                 hintStyle: context.text.searchHint.copyWith(
                   color: c.textTertiary,
                 ),
@@ -67,7 +67,7 @@ class SearchInputField extends StatelessWidget {
           ),
           IconButton(
             onPressed: onClear,
-            tooltip: AppStrings.clearSearchTooltip,
+            tooltip: SharedStrings.clearSearchTooltip,
             iconSize: 18,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints.tightFor(
@@ -109,11 +109,11 @@ class _FilterButton extends StatelessWidget {
     final AppColors c = context.colors;
 
     return Tooltip(
-      message: AppStrings.filterTooltip,
+      message: SharedStrings.filterTooltip,
       child: Semantics(
         button: true,
         selected: active,
-        label: AppStrings.filterTooltip,
+        label: SharedStrings.filterTooltip,
         child: InkResponse(
           onTap: onTap,
           radius: AppSpacing.searchActionRadius,

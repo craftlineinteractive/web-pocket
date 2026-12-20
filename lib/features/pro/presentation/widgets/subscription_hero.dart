@@ -53,7 +53,7 @@ class SubscriptionHero extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
-          AppStrings.proHeroTitle,
+          ProStrings.proHeroTitle,
           textAlign: TextAlign.center,
           style: context.text.heroTitle.copyWith(color: c.textPrimary),
         ),
@@ -63,7 +63,7 @@ class SubscriptionHero extends StatelessWidget {
             maxWidth: AppSpacing.heroSubtitleMaxWidth,
           ),
           child: Text(
-            AppStrings.proHeroSubtitle,
+            ProStrings.proHeroSubtitle,
             textAlign: TextAlign.center,
             style: context.text.bodyMd.copyWith(
               color: c.textSecondary,

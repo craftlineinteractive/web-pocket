@@ -38,7 +38,7 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   late final Future<LibrarySnapshot> _future = LibraryLoader.load();
   final TextEditingController _queryController = TextEditingController(
-    text: AppStrings.searchInitialQuery,
+    text: SearchStrings.searchInitialQuery,
   );
 
   int _selectedChipIndex = 0;
@@ -85,7 +85,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     alignment: Alignment.centerLeft,
                     child: IconButton(
                       onPressed: () => Navigator.of(context).maybePop(),
-                      tooltip: AppStrings.backTooltip,
+                      tooltip: CollectionDetailsStrings.backTooltip,
                       iconSize: 22,
                       icon: Icon(AppIcons.arrowBack, color: c.textPrimary),
                     ),

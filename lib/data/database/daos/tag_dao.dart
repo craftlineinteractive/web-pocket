@@ -68,4 +68,61 @@ class TagDao extends DatabaseAccessor<AppDatabase> with _$TagDaoMixin {
     final TypedResult row = await query.getSingle();
     return row.read(countExp) ?? 0;
   }
+
+  // --- Writes ---
+
+  /// All tag rows in creation order (used inside transactions).
+  Future<List<TagRow>> allRows() {
+    return (select(tags)..orderBy(<OrderClauseGenerator<$TagsTable>>[
+          ($TagsTable t) => OrderingTerm.asc(t.createdAt),
+          ($TagsTable t) => OrderingTerm.asc(t.id),
+        ]))
+        .get();
+  }
+
+  Future<TagRow?> findByName(String name) {
+    return (select(
+      tags,
+    )..where(($TagsTable t) => t.name.equals(name))).getSingleOrNull();
+  }
+
+  Future<TagRow?> findById(String id) {
+    return (select(
+      tags,
+    )..where(($TagsTable t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  Future<void> insertTag(TagsCompanion row) => into(tags).insert(row);
+
+  Future<int> deleteLinksForItem(String itemId) {
+    return (delete(
+      itemTags,
+    )..where(($ItemTagsTable t) => t.itemId.equals(itemId))).go();
+  }
+
+  Future<void> insertLinks(List<ItemTagsCompanion> rows) async {
+    if (rows.isEmpty) return;
+    await batch((Batch batch) => batch.insertAll(itemTags, rows));
+  }
+
+  /// Tags for one item as a future (used by repository write results).
+  Future<List<TagRow>> tagsForItem(String itemId) async {
+    final JoinedSelectStatement<HasResultSet, dynamic> query =
+        select(itemTags).join(<Join<HasResultSet, dynamic>>[
+          innerJoin(tags, tags.id.equalsExp(itemTags.tagId)),
+        ])..where(itemTags.itemId.equals(itemId));
+    query.orderBy(<OrderingTerm>[
+      OrderingTerm.asc(tags.createdAt),
+      OrderingTerm.asc(tags.id),
+    ]);
+    final List<TypedResult> rows = await query.get();
+    return rows.map((TypedResult row) => row.readTable(tags)).toList();
+  }
+
+  Future<List<String>> tagIdsForItem(String itemId) async {
+    final List<ItemTagRow> rows = await (select(
+      itemTags,
+    )..where(($ItemTagsTable t) => t.itemId.equals(itemId))).get();
+    return rows.map((ItemTagRow r) => r.tagId).toList(growable: false);
+  }
 }

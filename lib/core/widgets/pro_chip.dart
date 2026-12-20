@@ -34,7 +34,7 @@ class ProChip extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: AppStrings.goPro,
+      label: SharedStrings.goPro,
       child: Material(
         color: background,
         shape: StadiumBorder(side: BorderSide(color: border)),
@@ -55,7 +55,7 @@ class ProChip extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.x6),
                 Text(
-                  AppStrings.goPro,
+                  SharedStrings.goPro,
                   maxLines: 1,
                   softWrap: false,
                   overflow: TextOverflow.visible,

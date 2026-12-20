@@ -46,7 +46,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 children: <Widget>[
                   IconButton(
                     onPressed: () => Navigator.of(context).maybePop(),
-                    tooltip: AppStrings.backTooltip,
+                    tooltip: CollectionDetailsStrings.backTooltip,
                     iconSize: 24,
                     icon: Icon(AppIcons.arrowBack, color: c.textPrimary),
                   ),
@@ -68,7 +68,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         // TODO(logic): restore purchases through Google Play.
                         onPressed: () {},
                         child: Text(
-                          AppStrings.proRestorePurchases,
+                          ProStrings.proRestorePurchases,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.text.labelLg.copyWith(
@@ -96,7 +96,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     const SubscriptionHero(),
                     const SizedBox(height: AppSpacing.lg),
                     const SubscriptionSectionHeader(
-                      label: AppStrings.proBenefitsHeader,
+                      label: ProStrings.proBenefitsHeader,
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Container(
@@ -109,8 +109,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         children: <Widget>[
                           const BenefitRow(
                             icon: AppIcons.folderManaged,
-                            title: AppStrings.proBenefitRoomTitle,
-                            description: AppStrings.proBenefitRoomDesc,
+                            title: ProStrings.proBenefitRoomTitle,
+                            description: ProStrings.proBenefitRoomDesc,
                           ),
                           Divider(
                             height: AppSpacing.lg,
@@ -119,8 +119,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           ),
                           const BenefitRow(
                             icon: AppIcons.autoStories,
-                            title: AppStrings.proBenefitOrgTitle,
-                            description: AppStrings.proBenefitOrgDesc,
+                            title: ProStrings.proBenefitOrgTitle,
+                            description: ProStrings.proBenefitOrgDesc,
                           ),
                           Divider(
                             height: AppSpacing.lg,
@@ -129,8 +129,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           ),
                           const BenefitRow(
                             icon: AppIcons.handyman,
-                            title: AppStrings.proBenefitToolsTitle,
-                            description: AppStrings.proBenefitToolsDesc,
+                            title: ProStrings.proBenefitToolsTitle,
+                            description: ProStrings.proBenefitToolsDesc,
                           ),
                         ],
                       ),
@@ -140,12 +140,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       children: <Widget>[
                         const Expanded(
                           child: SubscriptionSectionHeader(
-                            label: AppStrings.proChoosePlan,
+                            label: ProStrings.proChoosePlan,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         Text(
-                          AppStrings.proCancelAnytime,
+                          ProStrings.proCancelAnytime,
                           maxLines: 1,
                           style: context.text.bodySm.copyWith(
                             color: c.textTertiary,
@@ -155,9 +155,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                     const SizedBox(height: AppSpacing.x10),
                     PlanOptionCard(
-                      title: AppStrings.proYearlyTitle,
-                      period: AppStrings.proYearlyPeriod,
-                      billed: AppStrings.proYearlyBilled,
+                      title: ProStrings.proYearlyTitle,
+                      period: ProStrings.proYearlyPeriod,
+                      billed: ProStrings.proYearlyBilled,
                       price: DummyPricing.yearlyPrice,
                       popular: true,
                       selected: _selectedPlan == 0,
@@ -165,9 +165,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     PlanOptionCard(
-                      title: AppStrings.proMonthlyTitle,
-                      period: AppStrings.proMonthlyPeriod,
-                      billed: AppStrings.proMonthlyBilled,
+                      title: ProStrings.proMonthlyTitle,
+                      period: ProStrings.proMonthlyPeriod,
+                      billed: ProStrings.proMonthlyBilled,
                       price: DummyPricing.monthlyPrice,
                       selected: _selectedPlan == 1,
                       onTap: () => setState(() => _selectedPlan = 1),
@@ -194,7 +194,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
                             Text(
-                              AppStrings.proContinue,
+                              ProStrings.proContinue,
                               maxLines: 1,
                               style: context.text.buttonLarge.copyWith(
                                 color: c.onPrimary,
@@ -223,7 +223,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           color: c.textTertiary,
                         ),
                         Text(
-                          AppStrings.proBillingNote,
+                          ProStrings.proBillingNote,
                           textAlign: TextAlign.center,
                           style: context.text.bodySm.copyWith(
                             color: c.textSecondary,
@@ -244,7 +244,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           maxWidth: AppSpacing.renewalNoteMaxWidth,
                         ),
                         child: Text(
-                          AppStrings.proRenewalNote,
+                          ProStrings.proRenewalNote,
                           textAlign: TextAlign.center,
                           style: context.text.meta.copyWith(
                             color: c.textTertiary,

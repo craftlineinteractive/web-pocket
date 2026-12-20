@@ -21,24 +21,24 @@ class TypeBadge extends StatelessWidget {
 
   /// Singular label used by S07 result badges ("IMAGE" rather than "Images").
   static String shortLabelFor(ItemType type) =>
-      type == ItemType.image ? AppStrings.typeImageSingular : labelFor(type);
+      type == ItemType.image ? SharedStrings.typeImageSingular : labelFor(type);
 
   static String labelFor(ItemType type) {
     switch (type) {
       case ItemType.website:
-        return AppStrings.typeWebsite;
+        return SharedStrings.typeWebsite;
       case ItemType.social:
-        return AppStrings.typeSocial;
+        return SharedStrings.typeSocial;
       case ItemType.video:
-        return AppStrings.typeVideo;
+        return SharedStrings.typeVideo;
       case ItemType.image:
-        return AppStrings.typeImage;
+        return SharedStrings.typeImage;
       case ItemType.article:
-        return AppStrings.typeArticle;
+        return SharedStrings.typeArticle;
       case ItemType.note:
-        return AppStrings.typeNote;
+        return SharedStrings.typeNote;
       case ItemType.custom:
-        return AppStrings.typeCustom;
+        return SharedStrings.typeCustom;
     }
   }
 

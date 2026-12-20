@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 
 import '../database/app_database.dart';
 import '../database/connection.dart';
+import '../domain/url_normalizer.dart';
 import 'sample_library_data.dart';
 
 /// Sample library for development and visual review only.
@@ -78,6 +79,9 @@ Future<void> seedSampleData(AppDatabase db, {DateTime? now}) async {
             type: raw['type'] as String,
             title: raw['title'] as String,
             url: Value<String?>(raw['url'] as String?),
+            normalizedUrl: Value<String?>(
+              raw['url'] == null ? null : normalizeUrl(raw['url'] as String),
+            ),
             source: Value<String?>(raw['source'] as String?),
             description: Value<String?>(raw['description'] as String?),
             collectionId: Value<String?>(raw['collectionId'] as String?),

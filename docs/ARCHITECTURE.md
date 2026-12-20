@@ -1,20 +1,22 @@
 # Architecture - Web Pocket
 
 Offline-first, local-only Flutter app (Android). No network, no login, no cloud.
-This document covers the data layer added in batch C1 (read paths only).
+This document covers the data layer added in batch C1 (read paths) and batch C2
+(write paths).
 
 ## Layers
 
 ```
 UI widgets (lib/features/*/presentation, lib/core/widgets)
-  -> Riverpod providers (lib/features/*/providers, lib/app/providers)
+  -> Riverpod providers / controllers (lib/features/*/providers, lib/app/providers)
     -> repository interfaces (lib/data/repositories/*_repository.dart)
       -> Drift repository implementations (drift_*_repository.dart)
         -> Drift DAOs (lib/data/database/daos)
           -> SQLite (lib/data/database/app_database.dart)
 ```
 
-- Widgets never parse JSON and never touch the database. They watch providers.
+- Widgets never parse JSON and never touch the database. They watch providers
+  and call controllers.
 - Providers only call repository interfaces. Tests override providers with fakes.
 - Repository interfaces are pure Dart (no Flutter imports).
 - DAOs hold SQL and return Drift rows; repositories map rows to domain models.
@@ -33,13 +35,21 @@ lib/data/
                            tag_repository.dart (interfaces)
                            drift_item_repository.dart, drift_collection_repository.dart,
                            drift_tag_repository.dart (implementations)
+  domain/                  validators.dart, url_normalizer.dart, tag_normalizer.dart,
+                           type_detector.dart, domain_exceptions.dart (pure Dart)
+  policy/                  limit_policy.dart (LimitPolicy hook, default always allow)
+  clock.dart               Clock typedef (injectable time)
   mappers/                 drift row -> domain model functions
   models/                  domain models (no code generation, no JSON)
   seed/                    debug_seed.dart (debug/profile only, flag gated)
-  dummy/                   temporary dummy data for S06/S07/S09/S10 only
-lib/app/providers/         database_provider.dart, repository_providers.dart
-lib/features/*/providers/  per-feature read providers
-lib/core/utils/            time_label.dart (the only relative-time formatter)
+  dummy/                   temporary dummy data for S07/S09/S10 only
+lib/app/providers/         database_provider.dart, repository_providers.dart,
+                           clock_provider.dart (clockProvider, limitPolicyProvider)
+lib/features/*/providers/  per-feature read providers and write controllers
+lib/core/utils/            time_label.dart, error_message.dart, open_url.dart
+lib/core/widgets/          shared widgets incl. app_feedback.dart (the only
+                           SnackBar helper), confirm_dialog.dart,
+                           tag_editor_sheet.dart, collection_picker_sheet.dart
 drift_schemas/             exported schema JSON for migration tests
 ```
 
@@ -53,24 +63,64 @@ Domain models stay in `lib/data/models` (no separate `lib/domain` layer).
 - Repositories: interface `<Entity>Repository`, Drift implementation
   `Drift<Entity>Repository`.
 - Providers: `<thing>Provider`; families take the id as the argument.
+- Controllers: `<Area>Controller` (`Notifier<AsyncValue<void>>`),
+  `<area>ControllerProvider`. `state.isLoading` is the submitting flag.
 - Mappers: `map<Entity>Row(...)` in `lib/data/mappers/`.
 
 ## Providers
 
 - `databaseProvider` owns the single `AppDatabase` and closes it on dispose.
-- `repositoryProviders` expose the three repository interfaces.
+- `repositoryProviders` expose the three repository interfaces; they read
+  `clockProvider` and `limitPolicyProvider`.
 - Feature read providers live in `lib/features/<feature>/providers/` and only
   depend on repository providers.
+- Write controllers use plain Riverpod 3 `Notifier` classes (no codegen):
+  `SaveItemController` (create, update, duplicate pre-check),
+  `ItemActionsController` (favorite, delete, move, tags, remove from
+  collection), `CollectionActionsController` (create, update, delete).
 - `main.dart` wraps the app in `ProviderScope`. Tests use `ProviderScope`
   overrides with an in-memory database or fake repositories.
+
+## Write paths (C2)
+
+- Validation happens in the repository call, using pure domain functions in
+  `lib/data/domain/`: URL (http/https, non-empty host), title (1-200 chars;
+  empty link title is derived from the URL host before saving), description
+  (0-2000), collection name (trimmed 1-40, unique case-insensitively),
+  tags (trimmed, collapsed whitespace, 1-30, unique case-insensitively).
+- Invalid input throws `ValidationException(field, reason)`. Duplicate names
+  throw `DuplicateException(existingId)`, missing rows throw `NotFoundException`,
+  and a denied limit throws `LimitReachedException`. The UI maps these to copy
+  in `lib/core/utils/error_message.dart`.
+- Every multi-table write runs in one Drift transaction (item + tags + tag
+  links + collection touch). A failure rolls the whole write back.
+- Timestamps come from the injected `Clock` (UTC milliseconds). Writes bump
+  `updatedAt`; `createdAt` never changes. IDs are UUID v4 from `package:uuid`.
+- `items.normalizedUrl` stores the duplicate-detection key (`normalizeUrl`:
+  lowercase scheme/host, no fragment, no default port, no tracking params,
+  no trailing slash on a bare path). The original URL is stored and opened.
+- `LimitPolicy` is checked before item and collection inserts. The default
+  `AlwaysAllowLimitPolicy` allows everything; no limits or prices exist yet.
+- Deleting a collection keeps its items and sets `items.collectionId` to null
+  (foreign key `ON DELETE SET NULL`). Deleting an item cascades its tag links;
+  unused tags are kept.
+- Double submits are blocked by `state.isLoading` in the controllers and by
+  the disabled primary buttons. A controller returns `null` when a submit is
+  already running, and the form ignores that result.
+- Tapping Open Original calls `openOriginalUrl` (`url_launcher`, external
+  browser). Only valid http/https URLs are passed; failures show one SnackBar
+  and never throw.
+- SnackBars go through `AppFeedback.show` / `AppFeedback.showOn` only.
 
 ## Error handling
 
 - Repository/DAO errors propagate as stream/async errors.
 - Screens show the existing minimal spinner while loading and one neutral
-  message (`AppStrings.loadError`) on error. No retry button in C1.
+  message (`SharedStrings.loadError`) on error. No retry button in C1.
 - Missing ids keep the existing not-found states on S04 and S05.
 - No error text is shown for expected empty results (empty states instead).
+- Write errors show one SnackBar with copy from `messageForError`; validation
+  errors that belong to a field also show inline text under that field.
 
 ## Time policy
 
@@ -106,8 +156,20 @@ Domain models stay in `lib/data/models` (no separate `lib/domain` layer).
 - Seeding is idempotent: it does nothing when any item, collection or tag
   already exists.
 
+## Schema policy
+
+- Schema version is 1. The schema was edited in place during C1/C2 before the
+  first public release (unique collection name, `items.normalizedUrl` index).
+- From the first public release, every schema change needs a version bump, a
+  migration step and a migration test. `drift_schemas/drift_schema_v1.json`
+  holds the exported v1 schema.
+
 ## Tests
 
 - Host tests use Drift's `NativeDatabase.memory()` (SQLite loads on Windows).
 - Widget tests override `databaseProvider` with an in-memory database and
   never need platform channels.
+- `test/domain_test.dart`: validators, URL normalization, type detection, tag
+  normalization. `test/write_repository_test.dart`: write paths, rollback,
+  limits, clock. `test/controllers_test.dart`: double submit, live streams.
+  `test/write_widget_test.dart`: C2 UI flows and overflow of invented widgets.
