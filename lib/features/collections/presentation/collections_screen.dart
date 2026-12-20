@@ -14,6 +14,7 @@ import '../../../data/models/collection_summary.dart';
 import '../../../data/models/library_totals.dart';
 import '../providers/collections_providers.dart';
 import 'widgets/collection_grid_card.dart';
+import 'widgets/collection_options_sheet.dart';
 import 'widgets/collection_stats_strip.dart';
 import 'widgets/collections_section_controls.dart';
 
@@ -180,8 +181,10 @@ class _CollectionsBody extends StatelessWidget {
                           summary.collection.id,
                           tabIndex: tabIndex,
                         ),
-                        // TODO(logic): open collection options menu.
-                        onMoreTap: () {},
+                        onMoreTap: () => CollectionOptionsSheet.show(
+                          context,
+                          summary.collection,
+                        ),
                       );
                     }, childCount: collections.length),
                   )

@@ -21,6 +21,7 @@ import '../../../data/models/saved_item.dart';
 import '../providers/collections_providers.dart';
 import 'widgets/collection_cover_card.dart';
 import 'widgets/collection_items_toolbar.dart';
+import 'widgets/collection_options_sheet.dart';
 
 /// S04 - Collection Details ("Reading List").
 ///
@@ -51,9 +52,21 @@ class _CollectionDetailsScreenState
 
   void _openMenu(BuildContext anchor, SavedItem item) {
     setState(() => _menuItemId = item.id);
-    ItemActionMenu.show(anchor).whenComplete(() {
+    ItemActionMenu.show(
+      anchor,
+      item: item,
+      tabIndex: widget.tabIndex,
+    ).whenComplete(() {
       if (mounted) setState(() => _menuItemId = null);
     });
+  }
+
+  Future<void> _openCollectionOptions(Collection collection) async {
+    final bool? deleted = await CollectionOptionsSheet.show(
+      context,
+      collection,
+    );
+    if (deleted == true && mounted) Navigator.of(context).maybePop();
   }
 
   @override
@@ -104,6 +117,7 @@ class _CollectionDetailsScreenState
                 setState(() => _isGrid = isGrid);
               },
               onMenuOpen: _openMenu,
+              onOpenOptions: _openCollectionOptions,
             ),
           ),
         ],
@@ -127,6 +141,7 @@ class _CollectionDetailsBody extends StatelessWidget {
     required this.onFilterSelected,
     required this.onViewModeChanged,
     required this.onMenuOpen,
+    required this.onOpenOptions,
     this.tabIndex,
   });
 
@@ -138,6 +153,7 @@ class _CollectionDetailsBody extends StatelessWidget {
   final ValueChanged<int> onFilterSelected;
   final ValueChanged<bool> onViewModeChanged;
   final void Function(BuildContext anchor, SavedItem item) onMenuOpen;
+  final void Function(Collection collection) onOpenOptions;
   final ValueNotifier<int>? tabIndex;
 
   @override
@@ -156,8 +172,7 @@ class _CollectionDetailsBody extends StatelessWidget {
               CollectionCoverCard(
                 collection: collection,
                 itemCount: items.length,
-                // TODO(logic): open collection options menu.
-                onMoreTap: () {},
+                onMoreTap: () => onOpenOptions(collection),
                 onAddContentTap: () => AppNavigator.openSaveContent(
                   context,
                   preselectedCollectionId: collection.id,
