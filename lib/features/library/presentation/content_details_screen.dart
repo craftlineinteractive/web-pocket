@@ -9,11 +9,19 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_back_header.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
+import '../../../core/widgets/app_feedback.dart';
+import '../../../core/widgets/collection_picker_sheet.dart';
+import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/secondary_button.dart';
+import '../../../core/widgets/tag_editor_sheet.dart';
+import '../../../core/utils/error_message.dart';
+import '../../../core/utils/open_url.dart';
+import '../../../data/models/collection.dart';
 import '../../../data/models/saved_item.dart';
+import '../providers/item_actions_controller.dart';
 import '../providers/library_providers.dart';
 import 'widgets/content_more_info_card.dart';
 import 'widgets/content_organization_card.dart';
@@ -23,8 +31,8 @@ import 'widgets/content_quick_actions.dart';
 /// S05 - Content Details.
 ///
 /// Reads one item (with its tags and collection name) from the database
-/// through Riverpod. "More Information" expands as purely visual state; every
-/// non-navigation tap is a `TODO(logic)` stub.
+/// through Riverpod. Save, favorite, tags, move, remove, delete and open
+/// original are wired (C2). Share stays a TODO(C5) stub.
 class ContentDetailsScreen extends ConsumerStatefulWidget {
   const ContentDetailsScreen({required this.itemId, this.tabIndex, super.key});
 
@@ -37,6 +45,83 @@ class ContentDetailsScreen extends ConsumerStatefulWidget {
 }
 
 class _ContentDetailsScreenState extends ConsumerState<ContentDetailsScreen> {
+  ItemActionsController get _actions =>
+      ref.read(itemActionsControllerProvider.notifier);
+
+  Future<void> _run(Future<void> Function() action, String? message) async {
+    try {
+      await action();
+      if (message != null && mounted) AppFeedback.show(context, message);
+    } catch (error) {
+      if (mounted) AppFeedback.show(context, messageForError(error));
+    }
+  }
+
+  Future<void> _toggleFavorite(SavedItem item) =>
+      _run(() => _actions.setFavorite(item.id, !item.isFavorite), null);
+
+  Future<void> _pickCollection(SavedItem item) async {
+    final CollectionPickResult? result = await CollectionPickerSheet.show(
+      context,
+      selectedId: item.collectionId,
+    );
+    if (result == null || !mounted) return;
+    if (result.createNew) {
+      final Collection? created = await AppNavigator.showCreateCollectionSheet(
+        context,
+      );
+      if (created == null || !mounted) return;
+      await _run(
+        () => _actions.moveToCollection(item.id, created.id),
+        ItemActionStrings.itemMovedMessage,
+      );
+      return;
+    }
+    final String? target = result.collectionId;
+    await _run(
+      () => _actions.moveToCollection(item.id, target),
+      target == null
+          ? ItemActionStrings.itemRemovedMessage
+          : ItemActionStrings.itemMovedMessage,
+    );
+  }
+
+  Future<void> _editTags(SavedItem item) async {
+    final List<String>? result = await TagEditorSheet.show(
+      context,
+      initialTags: item.tags.map((tag) => tag.name).toList(growable: false),
+    );
+    if (result == null || !mounted) return;
+    await _run(
+      () => _actions.setTags(item.id, result),
+      ItemActionStrings.itemTagsSavedMessage,
+    );
+  }
+
+  Future<void> _delete(SavedItem item) async {
+    final bool confirmed = await ConfirmDialog.show(
+      context,
+      title: ItemActionStrings.itemDeleteTitle,
+      message: ItemActionStrings.itemDeleteBody,
+      confirmLabel: ItemActionStrings.itemActionDelete,
+    );
+    if (!confirmed || !mounted) return;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final NavigatorState navigator = Navigator.of(context);
+    try {
+      await _actions.delete(item.id);
+      if (!mounted) return;
+      navigator.pop();
+      AppFeedback.showOn(
+        messenger,
+        context,
+        ItemActionStrings.itemDeletedMessage,
+      );
+    } catch (error) {
+      if (mounted) AppFeedback.show(context, messageForError(error));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final AsyncValue<SavedItem?> itemAsync = ref.watch(
@@ -77,24 +162,30 @@ class _ContentDetailsScreenState extends ConsumerState<ContentDetailsScreen> {
                 children: <Widget>[
                   ContentPreviewCard(item: item),
                   const SizedBox(height: AppSpacing.md),
-                  _ActionsRow(item: item, tabIndex: widget.tabIndex),
+                  _ActionsRow(
+                    item: item,
+                    tabIndex: widget.tabIndex,
+                    onOpen: () => openOriginalUrl(context, item.url),
+                    onFavorite: () => _toggleFavorite(item),
+                    onMore: (BuildContext anchor) => ItemActionMenu.show(
+                      anchor,
+                      item: item,
+                      tabIndex: widget.tabIndex,
+                      popOnDelete: true,
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.md),
                   ContentOrganizationCard(
                     item: item,
                     tags: item.tags,
                     collectionName: item.collectionName,
-                    // TODO(logic): open the collection picker for this item.
-                    onCollectionTap: () {},
-                    // TODO(logic): open the tag editor for this item.
-                    onEditTagsTap: () {},
+                    onCollectionTap: () => _pickCollection(item),
+                    onEditTagsTap: () => _editTags(item),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   ContentMoreInfoCard(item: item),
                   const SizedBox(height: AppSpacing.md),
-                  ContentQuickActions(
-                    // TODO(logic): delete this item after confirmation.
-                    onDeleteTap: () {},
-                  ),
+                  ContentQuickActions(onDeleteTap: () => _delete(item)),
                 ],
               ),
             ),
@@ -111,9 +202,18 @@ class _ContentDetailsScreenState extends ConsumerState<ContentDetailsScreen> {
 }
 
 class _ActionsRow extends StatelessWidget {
-  const _ActionsRow({required this.item, this.tabIndex});
+  const _ActionsRow({
+    required this.item,
+    required this.onOpen,
+    required this.onFavorite,
+    required this.onMore,
+    this.tabIndex,
+  });
 
   final SavedItem item;
+  final VoidCallback onOpen;
+  final VoidCallback onFavorite;
+  final void Function(BuildContext anchor) onMore;
   final ValueNotifier<int>? tabIndex;
 
   @override
@@ -123,8 +223,7 @@ class _ActionsRow extends StatelessWidget {
       icon: AppIcons.openInNew,
       height: AppSpacing.compactButtonHeight,
       iconSize: 18,
-      // TODO(logic): open item.url in the in-app browser or external app.
-      onPressed: () {},
+      onPressed: onOpen,
     );
     final Widget shareButton = SecondaryButton(
       label: ContentDetailsStrings.contentDetailsShare,
@@ -137,18 +236,14 @@ class _ActionsRow extends StatelessWidget {
       icon: item.isFavorite ? AppIcons.star : AppIcons.starOutline,
       tooltip: ContentDetailsStrings.contentDetailsFavoriteTooltip,
       active: item.isFavorite,
-      // TODO(logic): toggle the favorite flag on this item.
-      onPressed: () {},
+      onPressed: onFavorite,
     );
     final Widget moreButton = Builder(
       builder: (BuildContext anchorContext) {
         return IconActionButton(
           icon: AppIcons.moreVert,
           tooltip: SharedStrings.itemActionsTooltip,
-          onPressed: () => ItemActionMenu.show(
-            anchorContext,
-            showRemoveFromCollection: item.collectionId != null,
-          ),
+          onPressed: () => onMore(anchorContext),
         );
       },
     );

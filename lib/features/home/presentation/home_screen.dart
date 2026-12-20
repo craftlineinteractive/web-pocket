@@ -136,13 +136,18 @@ class _HomeBody extends StatelessWidget {
           ),
         ),
         if (recentItems.isEmpty)
-          const SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.screenPadding,
+            ),
             sliver: SliverToBoxAdapter(
               child: EmptyState(
                 icon: AppIcons.bookmarkBorder,
                 title: HomeStrings.homeEmptyRecentTitle,
                 message: HomeStrings.homeEmptyRecentBody,
+                actionLabel: HomeStrings.homeSaveButton,
+                onActionTap: () =>
+                    AppNavigator.openSaveContent(context, tabIndex: tabIndex),
               ),
             ),
           )
@@ -169,7 +174,8 @@ class _HomeBody extends StatelessWidget {
                   ),
                   onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
                     anchor,
-                    showRemoveFromCollection: false,
+                    item: item,
+                    tabIndex: tabIndex,
                   ),
                 );
               },
@@ -204,11 +210,14 @@ class _HomeBody extends StatelessWidget {
             AppSpacing.bottomNavClearance,
           ),
           sliver: collections.isEmpty
-              ? const SliverToBoxAdapter(
+              ? SliverToBoxAdapter(
                   child: EmptyState(
                     icon: AppIcons.folder,
                     title: HomeStrings.homeEmptyCollectionsTitle,
                     message: HomeStrings.homeEmptyCollectionsBody,
+                    actionLabel: CollectionsStrings.collectionsCreateButton,
+                    onActionTap: () =>
+                        AppNavigator.showCreateCollectionSheet(context),
                   ),
                 )
               : SliverLayoutBuilder(

@@ -155,7 +155,8 @@ class _SavedBody extends StatelessWidget {
                   ),
                   onMorePressed: (BuildContext anchor) => ItemActionMenu.show(
                     anchor,
-                    showRemoveFromCollection: item.collectionId != null,
+                    item: item,
+                    tabIndex: tabIndex,
                   ),
                 );
               },
