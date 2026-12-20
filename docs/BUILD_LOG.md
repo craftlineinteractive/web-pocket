@@ -1447,7 +1447,7 @@ Stack unchanged: Drift + flutter_riverpod 3.x plain `Notifier`/`Provider` (no co
 | `2d52636` | feat(library): wire item actions, S05 details, S03/S04 wiring and empty CTAs | `item_action_menu.dart`, `content_details_screen.dart`, `saved_screen.dart`, `home_screen.dart` | Action menu static `show(...)` returns action then runs via `ItemActionsController`. S01 empty states now have CTAs. |
 | `d743a01` | fix(ui): make invented sheets scrollable and ignore second submit result | tag editor, collection picker, content type picker, create collection sheet, `save_form_actions.dart` | Found by widget tests: 65% height cap overflowed at 600px height; double tap on Save popped twice because the second `null` result was not ignored. |
 | `6513b37` | test(write): add domain, repository, controller and widget tests for C2 | `test/domain_test.dart`, `test/write_repository_test.dart`, `test/controllers_test.dart`, `test/write_widget_test.dart`, `test/widget_test.dart` (1 updated test) | 75 new tests; all 130 tests pass. |
-| (this commit) | docs(c2): update architecture and record C2 write paths in build log | `docs/BUILD_LOG.md`, `docs/ARCHITECTURE.md`, `docs/c2_previews/**` | Screenshots from the debug and release APK runs. |
+| `398e927` | docs(c2): update architecture and record C2 write paths in build log | `docs/BUILD_LOG.md`, `docs/ARCHITECTURE.md`, `docs/c2_previews/**` | Screenshots from the debug and release APK runs. |
 
 Deviations from the plan:
 - Commit order: strings refactor (`e4d6d3f`) landed before the deps commit (`3e77b79`).
