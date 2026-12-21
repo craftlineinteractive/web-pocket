@@ -5,13 +5,16 @@ import '../../../app/navigation/app_navigator.dart';
 import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/sort_labels.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/collection_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/screen_header.dart';
+import '../../../core/widgets/sort_options_sheet.dart';
 import '../../../data/models/collection_summary.dart';
 import '../../../data/models/library_totals.dart';
+import '../../../data/models/sort_order.dart';
 import '../providers/collections_providers.dart';
 import 'widgets/collection_grid_card.dart';
 import 'widgets/collection_options_sheet.dart';
@@ -21,7 +24,8 @@ import 'widgets/collections_section_controls.dart';
 /// S03 - Collections ("Organize everything your way.").
 ///
 /// Reads collections and library totals from the database through Riverpod.
-/// Counts are derived by SQL. Grid/list toggle is visual-only state.
+/// Counts are derived by SQL. Sort runs in SQL; grid/list toggle is visual
+/// state only.
 class CollectionsScreen extends ConsumerStatefulWidget {
   const CollectionsScreen({this.tabIndex, super.key});
 
@@ -34,10 +38,24 @@ class CollectionsScreen extends ConsumerStatefulWidget {
 class _CollectionsScreenState extends ConsumerState<CollectionsScreen> {
   bool _isGrid = true;
 
+  Future<void> _openSort() async {
+    final CollectionSort current = ref.read(collectionsSortProvider);
+    final CollectionSort? selected =
+        await SortOptionsSheet.show<CollectionSort>(
+          context,
+          choices: collectionSortChoices,
+          selected: current,
+        );
+    if (selected != null && mounted) {
+      ref.read(collectionsSortProvider.notifier).select(selected);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final CollectionSort sort = ref.watch(collectionsSortProvider);
     final AsyncValue<List<CollectionSummary>> collectionsAsync = ref.watch(
-      collectionsProvider,
+      collectionsBySortProvider(sort),
     );
     final AsyncValue<LibraryTotals> totalsAsync = ref.watch(
       libraryTotalsProvider,
@@ -57,10 +75,12 @@ class _CollectionsScreenState extends ConsumerState<CollectionsScreen> {
             collections: collectionsAsync.requireValue,
             totals: totalsAsync.requireValue,
             isGrid: _isGrid,
+            sortLabel: collectionSortLabel(sort),
             tabIndex: widget.tabIndex,
             onViewModeChanged: (bool isGrid) {
               setState(() => _isGrid = isGrid);
             },
+            onSortTap: _openSort,
           );
         },
       ),
@@ -73,14 +93,18 @@ class _CollectionsBody extends StatelessWidget {
     required this.collections,
     required this.totals,
     required this.isGrid,
+    required this.sortLabel,
     required this.onViewModeChanged,
+    required this.onSortTap,
     this.tabIndex,
   });
 
   final List<CollectionSummary> collections;
   final LibraryTotals totals;
   final bool isGrid;
+  final String sortLabel;
   final ValueChanged<bool> onViewModeChanged;
+  final VoidCallback onSortTap;
   final ValueNotifier<int>? tabIndex;
 
   @override
@@ -110,8 +134,11 @@ class _CollectionsBody extends StatelessWidget {
                 radius: AppRadii.lg,
                 onTap: () =>
                     AppNavigator.openSearch(context, tabIndex: tabIndex),
-                // TODO(logic): open collection filters.
-                onFilterTap: () {},
+                onFilterTap: () => AppNavigator.openSearch(
+                  context,
+                  tabIndex: tabIndex,
+                  openFiltersExpanded: true,
+                ),
               ),
               const SizedBox(height: AppSpacing.x14),
               CollectionStatsStrip(
@@ -122,9 +149,9 @@ class _CollectionsBody extends StatelessWidget {
               CollectionsSectionControls(
                 collectionCount: collections.length,
                 isGrid: isGrid,
+                sortLabel: sortLabel,
                 onViewModeChanged: onViewModeChanged,
-                // TODO(logic): open sort options menu for collections.
-                onSortTap: () {},
+                onSortTap: onSortTap,
                 onCreateTap: () =>
                     AppNavigator.showCreateCollectionSheet(context),
               ),

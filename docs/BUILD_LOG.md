@@ -1447,7 +1447,7 @@ Stack unchanged: Drift + flutter_riverpod 3.x plain `Notifier`/`Provider` (no co
 | `2d52636` | feat(library): wire item actions, S05 details, S03/S04 wiring and empty CTAs | `item_action_menu.dart`, `content_details_screen.dart`, `saved_screen.dart`, `home_screen.dart` | Action menu static `show(...)` returns action then runs via `ItemActionsController`. S01 empty states now have CTAs. |
 | `d743a01` | fix(ui): make invented sheets scrollable and ignore second submit result | tag editor, collection picker, content type picker, create collection sheet, `save_form_actions.dart` | Found by widget tests: 65% height cap overflowed at 600px height; double tap on Save popped twice because the second `null` result was not ignored. |
 | `6513b37` | test(write): add domain, repository, controller and widget tests for C2 | `test/domain_test.dart`, `test/write_repository_test.dart`, `test/controllers_test.dart`, `test/write_widget_test.dart`, `test/widget_test.dart` (1 updated test) | 75 new tests; all 130 tests pass. |
-| (this commit) | docs(c2): update architecture and record C2 write paths in build log | `docs/BUILD_LOG.md`, `docs/ARCHITECTURE.md`, `docs/c2_previews/**` | Screenshots from the debug and release APK runs. |
+| `398e927` | docs(c2): update architecture and record C2 write paths in build log | `docs/BUILD_LOG.md`, `docs/ARCHITECTURE.md`, `docs/c2_previews/**` | Screenshots from the debug and release APK runs. |
 
 Deviations from the plan:
 - Commit order: strings refactor (`e4d6d3f`) landed before the deps commit (`3e77b79`).
@@ -1578,3 +1578,191 @@ Emulator reset after checks: `wm size reset` (1440x3120), `wm density reset` (56
 
 - C3 search/sort/filter logic, C4 settings persistence, C5 share sheet/import/export/billing; no new packages except `url_launcher`; S10 Subscription untouched; no network/link metadata fetch.
 - `assets/web-pocket.png` left untracked (pre-existing leftover).
+
+### C3 step 4: `79c743d` - feat(db): add search_history table, DAO and schema dump
+- **Hash**: `79c743d`
+- **Files**:
+  - `drift_schemas/drift_schema_v1.json`
+  - `lib/data/database/app_database.dart`
+  - `lib/data/database/app_database.g.dart`
+  - `lib/data/database/daos/search_history_dao.dart`
+  - `lib/data/database/daos/search_history_dao.g.dart`
+  - `lib/data/database/tables/search_history.dart`
+- **Decisions**: Add `search_history` table (query TEXT PRIMARY KEY NOT NULL COLLATE NOCASE, lastUsedAt UTC ms, index on lastUsedAt DESC); `SearchHistoryDao` upsertRecent/trimTo/deleteByQuery/deleteAll; register DAO in AppDatabase; schema v1 regenerated with drift_dev.
+- **Deviations**: None.
+
+### C3 step 5: `f96953e` - feat(data): add search, sort and filter queries and repositories
+- **Hash**: `f96953e`
+- **Files**:
+  - `lib/app/providers/repository_providers.dart`
+  - `lib/data/database/daos/collection_dao.dart`
+  - `lib/data/database/daos/item_dao.dart`
+  - `lib/data/database/daos/item_dao.g.dart`
+  - `lib/data/database/daos/tag_dao.dart`
+  - `lib/data/dummy/dummy_search.dart`
+  - `lib/data/models/item_filter.dart`
+  - `lib/data/models/search_query.dart`
+  - `lib/data/models/sort_order.dart`
+  - `lib/data/repositories/collection_repository.dart`
+  - `lib/data/repositories/drift_collection_repository.dart`
+  - `lib/data/repositories/drift_item_repository.dart`
+  - `lib/data/repositories/drift_search_history_repository.dart`
+  - `lib/data/repositories/drift_tag_repository.dart`
+  - `lib/data/repositories/item_repository.dart`
+  - `lib/data/repositories/search_history_repository.dart`
+  - `lib/data/repositories/support/item_read_queries.dart`
+  - `lib/data/repositories/tag_repository.dart`
+- **Decisions**: SQL LIKE with `% _ \` escaping (ESCAPE, no FTS5); multi-term AND over title/url/source/description/tag/collection; CASE relevance (title then tag then other), ties createdAt DESC, id ASC; limit 200; ItemSort/CollectionSort/ItemFilter/DateSavedFilter/SearchQuery models; `mostItems` via COUNT GROUP BY; top tags by usage; search history repo caps 10 and dedupes case-insensitively; read queries moved to `support/item_read_queries.dart` to keep repository under 300 lines.
+- **Deviations**: Added `DateSavedFilter` (any/today/7/30 days) to match the mockup accordion; `SearchQuery.sort` overrides relevance when explicitly set; empty text + filters returns filtered items, empty text no filters returns nothing.
+
+### C3 step 6: `2db78d5` - feat(providers): wire search, sort and filter state into Riverpod notifiers
+- **Hash**: `2db78d5`
+- **Files**:
+  - `lib/features/collections/providers/collections_providers.dart`
+  - `lib/features/home/providers/home_providers.dart`
+  - `lib/features/library/providers/library_providers.dart`
+  - `lib/features/search/providers/search_providers.dart`
+- **Decisions**: AutoDispose NotifierProviders hold per-screen-session state: `homeFilterProvider`, `savedListProvider`, `collectionsSortProvider`, `collectionListProvider`, `searchControllerProvider`; S07 debounce 250 ms in notifier, history recorded on submit and result open only; `filteredItemsProvider` family reads `watchAll`/`watchByCollection`; `searchResultsProvider` calls `repo.search`; S02 grid toggle stays local TODO(logic).
+- **Deviations**: None.
+
+### C3 step 7: `329ff4f` - feat(search): wire S07 search screen with results, history and filters
+- **Hash**: `329ff4f`
+- **Files**:
+  - `lib/app/navigation/app_navigator.dart`
+  - `lib/core/constants/strings/search_strings.dart`
+  - `lib/core/constants/strings/shared_strings.dart`
+  - `lib/features/search/presentation/search_screen.dart`
+  - `lib/features/search/presentation/widgets/search_filter_accordion.dart`
+  - `lib/features/search/presentation/widgets/search_initial_state.dart`
+  - `lib/features/search/presentation/widgets/search_input_field.dart`
+  - `lib/features/search/presentation/widgets/search_result_tile.dart`
+- **Decisions**: S07 uses controlled input/results, real recent searches and suggestions (top tags + content types) replacing dummy_search; accordion controlled (types/date/collection only), Clear/Apply; row menu on SearchResultTile; tune icon opens S07 with accordion expanded; S04 opens scoped S07; AppNavigator `openFiltersExpanded` added.
+- **Deviations**: S07 initial prompt/suggestions/recent layout, no-results copy and row menu are INVENTED; date filter and scope chip copy INVENTED; `shared_strings` gained clearSearchTooltip.
+
+### C3 step 8: `8bddec2` - feat(ui): wire sort and filter chips on S01-S04 to providers
+- **Hash**: `8bddec2`
+- **Files**:
+  - `lib/core/constants/strings/collection_details_strings.dart`
+  - `lib/core/constants/strings/collections_strings.dart`
+  - `lib/core/constants/strings/home_strings.dart`
+  - `lib/core/constants/strings/saved_strings.dart`
+  - `lib/core/utils/sort_labels.dart`
+  - `lib/core/widgets/sort_options_sheet.dart`
+  - `lib/core/widgets/tag_chip.dart`
+  - `lib/features/collections/presentation/collection_details_screen.dart`
+  - `lib/features/collections/presentation/collections_screen.dart`
+  - `lib/features/collections/presentation/widgets/collection_details_body.dart`
+  - `lib/features/collections/presentation/widgets/collection_items_toolbar.dart`
+  - `lib/features/collections/presentation/widgets/collections_section_controls.dart`
+  - `lib/features/home/presentation/home_screen.dart`
+  - `lib/features/library/presentation/saved_screen.dart`
+  - `lib/features/library/presentation/widgets/saved_list_toolbar.dart`
+- **Decisions**: S01/S02/S04 chips map each non-All option to its ItemType filter with provider-held state and counts; S02/S03/S04 sort menus use shared `SortOptionsSheet`; S04 filters/sort/search scoped to collection; empty filtered collection shows no-results state; `TagChip` gained optional prefix; `SortOptionsSheet` and `sort_labels` added; `_CollectionDetailsBody` split to widget file for line limit.
+- **Deviations**: S03 sort copy/ordering uses mockup label "Recently Updated" for the newest option; sort sheet and no-results copy INVENTED; sort options for S02/S04 Newest/Oldest/Title A-Z/Title Z-A INVENTED copy.
+
+### C3 step 9: `8be51a2` - test(search): cover search, sort, filter, history, performance and widgets
+- **Hash**: `8be51a2`
+- **Files**:
+  - `test/search_performance_test.dart`
+  - `test/search_test.dart`
+  - `test/search_widget_test.dart`
+- **Decisions**: Unit tests for search fields/AND/case/relevance/escaping/empty/scope/sort/limit/filters/date; collection and tag sorts; history dedupe/limit/remove/clear; EXPLAIN QUERY PLAN and 5,000 item/50 collection perf assertions; 11 widget tests for debounce, history, S01/S02 chips/sort, S03 sort, S04 scope chip and S07 row menu. Full suite 161 tests passes on host.
+- **Deviations**: File length rule (~300 lines) applies to lib files: `test/search_test.dart` 567 and `test/search_widget_test.dart` 400 lines are kept together as single feature test files.
+# Batch C3 - SEARCH, SORT and FILTERS
+
+## Scope and branch
+
+- Branch: `logic/c3-search-sort-filter` (local only, never pushed).
+- Part 0: analyzed and tested the branch, explained commit `e171937` (`chore(build): disable Kotlin incremental compilation`, only `android/gradle.properties`, `kotlin.incremental=false` workaround for "Could not close incremental caches" when compiling `url_launcher_android`; not a behavioural hack, kept), fixed the `(this commit)` placeholder (`bfa8797`), and ran a clean debug build after `flutter clean` / `flutter pub get`.
+- Part 1: split oversized files with zero visual change (`e6e40cb`) and ran the C2 visual pass at 411dp light (11 screens viewed, see table); fixed the duplicate-warning dialog and re-viewed it. No other visual bugs found.
+- Part 3: wired S07 and S01-S04 search/sort/filter/history to Riverpod notifiers and Drift queries. All C3 `TODO(logic)` markers removed (only the pre-existing S02 grid marker remains).
+
+## C3 commits (local)
+
+| Hash | Message | Notes |
+| --- | --- | --- |
+| `bfa8797` | docs: fix build log hash placeholder | Step 0 item 5; replaced placeholder with `398e927`. |
+| `e6e40cb` | refactor(ui): split oversized files (zero visual change) | Part 1 cleanup before C3 edits. |
+| `79c743d` | feat(db): add search_history table, DAO and schema dump | Step 4: `search_history` table (query NOCASE PK, lastUsedAt UTC ms, index), DAO, AppDatabase registration, regenerated `drift_schemas/drift_schema_v1.json`. |
+| `f96953e` | feat(data): add search, sort and filter queries and repositories | Step 5: models (`ItemFilter`, `DateSavedFilter`, `SearchQuery`, `ItemSort`, `CollectionSort`), DAO queries (LIKE ESCAPE, CASE relevance, limit 200; collection mostItems; top tags), repositories, `ItemReadQueries` split, removed `dummy_search.dart`. |
+| `2db78d5` | feat(providers): wire search, sort and filter state into Riverpod notifiers | Step 6: autoDispose notifier state for S01/S02/S03/S04/S07; 250 ms debounce; history recording rules; S02 grid stays local. |
+| `329ff4f` | feat(search): wire S07 search screen with results, history and filters | Step 7: controlled S07 input/results, real recents + suggestions, accordion controlled, row menu, scope chip, tune icon opens expanded, navigator helper. |
+| `8bddec2` | feat(ui): wire sort and filter chips on S01-S04 to providers | Step 8: chip filters + counts, sort sheets/labels, S04 scoping, empty-filtered state, `TagChip` prefix, `SortOptionsSheet`, `sort_labels`, split `collection_details_body.dart`. |
+| `8be51a2` | test(search): cover search, sort, filter, history, performance and widgets | Step 9: unit, performance and widget tests; full suite 161/161 passes on host. |
+| `daa7e77` | docs(c3): update architecture, build log and previews | Step 10: this section, `ARCHITECTURE.md`, `docs/c3_previews/` (52 check images + 11 visual pass images). |
+
+Step 3 (bug fixes before data work) had no bug to fix, so no `fix(...)` commit was made. Deviations are recorded in each step entry above (added `DateSavedFilter`, `SearchQuery.sort` override, S03 newest option label "Recently Updated", S07/S04 INVENTED copy and row menu).
+
+## Visual pass (Part 1, 411dp light, images viewed)
+
+| Screen / state | Image | Result |
+| --- | --- | --- |
+| S01 Home | `docs/c3_previews/visual_pass/411_light/home.png` | OK, no change |
+| Collection picker sheet | `docs/c3_previews/visual_pass/411_light/collection_picker.png` | OK |
+| Tag editor sheet | `docs/c3_previews/visual_pass/411_light/tag_editor.png` | OK |
+| S06 validation errors | `docs/c3_previews/visual_pass/411_light/s06_errors.png` | OK |
+| S06 edit | `docs/c3_previews/visual_pass/411_light/s06_edit.png` | OK |
+| Discard guard | `docs/c3_previews/visual_pass/411_light/discard_guard.png` | OK |
+| Duplicate URL warning | `docs/c3_previews/visual_pass/411_light/duplicate_warning.png` | Fixed wrong dialog, re-viewed correct dialog |
+| Collection options sheet | `docs/c3_previews/visual_pass/411_light/collection_options.png` | OK |
+| Collection delete confirm | `docs/c3_previews/visual_pass/411_light/collection_delete_confirm.png` | OK |
+| Item delete confirm | `docs/c3_previews/visual_pass/411_light/item_delete_confirm.png` | OK |
+| SnackBar | `docs/c3_previews/visual_pass/411_light/snackbar.png` | OK |
+
+C3 check screenshots are under `docs/c3_previews/c3_checks/{light,dark,keyboard_360}/` (52 images). Viewed during this run: all `light/` images listed in the checks below, `dark/dark_s01_home.png`, `dark/dark_s07_initial.png`, `dark/dark_s07_results.png`, and `keyboard_360/kb_360_home.png`, `keyboard_360/kb_360_s07_keyboard.png`; a dark S04 view confirmed dark surfaces. Not re-viewed: `kb_360_s07_keyboard_closed.png` (same bytes as keyboard shot because the keyboard was already hidden), old superseded `c6_result_menu_*` and `c8_*` duplicate frames.
+
+## Schema, indexes, EXPLAIN, performance
+
+- Schema v1 edited in place (still pre-release): new table `search_history(query TEXT PRIMARY KEY NOT NULL COLLATE NOCASE, last_used_at INTEGER NOT NULL)` with index `idx_search_history_last_used_at(last_used_at DESC)`. Dump: `drift_schemas/drift_schema_v1.json`. Existing indexes unchanged: `idx_items_collection_id`, unique `items.normalized_url` index, unique collection name index, `item_tags` PK.
+- EXPLAIN QUERY PLAN (from `test/search_performance_test.dart`):
+  - Search: `SCAN items | SEARCH collections USING INDEX sqlite_autoindex_collections_1 (id=?) LEFT-JOIN | CORRELATED SCALAR SUBQUERY 1 | SEARCH item_tags USING COVERING INDEX sqlite_autoindex_item_tags_1 (item_id=?) | SEARCH tags USING INDEX sqlite_autoindex_tags_2 (id=?) | USE TEMP B-TREE FOR ORDER BY`.
+  - Filtered/sorted list: `SEARCH items USING INDEX idx_items_collection_id (collection_id=?) | SEARCH collections USING INDEX sqlite_autoindex_collections_1 (id=?) LEFT-JOIN | USE TEMP B-TREE FOR ORDER BY`.
+- Measured on host (warm, 5,000 items / 50 collections): `search("design")` 20 ms (200 rows cap), `search("design note")` 28 ms (200 rows), filtered list 27 ms (14 rows), `watchAll` 66 ms (5,000 rows), sorted `watchAll` 82 ms. Test asserts multi-term < 100 ms and filtered list < 100 ms.
+
+## Per-screen wiring and interpretation
+
+- **S07 Search**: real SQL search on typing (250 ms debounce in notifier) and on submit; initial state = real recent searches + TOP TAGS + CONTENT TYPES suggestions from top tags and item counts (dummy removed); row opens S05 and records history; row menu reuses `ItemActionMenu`; accordion controlled (Content Type / Date Saved / Collection only), Clear resets applied+draft filters, Apply applies draft; clear icon clears text; opened from S01-S03 tune icon with accordion expanded, from S04 scoped with one removable scope chip. INVENTED: initial prompt/suggestion section layout, no-results copy/state, scope chip using `TagChip(prefix: '')`, row menu on search result, date filter and copy, S07 filter accordion state/copy. Screens: `c1_s07_initial.png`, `c5_scoped_open.png`, `dark_s07_initial.png`, `dark_s07_results.png`.
+- **S01 Home**: quick type chips filter the Recently Saved preview provider-side (`homeFilterProvider`); All clears type filter. Chip to type mapping: All=none, Links=website, Social=socialPost, Videos=video, Images=image, Articles=article, Notes=note, Other=custom. INVENTED: none new. Screens: `c4_s01_links_chip.png`, `dark_s01_home.png`.
+- **S02 Saved**: chips + count filter items via `savedListProvider`; sort menu (Newest / Oldest Saved / Title A-Z / Title Z-A) via shared `SortOptionsSheet`; grid toggle stays local `TODO(logic)`. Chips map as on S01. INVENTED copy: sort option labels/sheet. Screens: `c4_s02_links_chip_count.png`, `c3_s02_sort_sheet.png`, `c3_s02_title_az.png`, `c3_s02_oldest.png`.
+- **S03 Collections**: sort menu Name A-Z / Recently Updated (newest) / Most items using `CollectionSort`; `mostItems` uses joined COUNT/GROUP BY. INVENTED: sort sheet presentation; newest option uses mockup label "Recently Updated". Screens: `c3_s03_default.png`, `c3_s03_sort_sheet.png`, `c3_s03_most_items.png`, `c3_s03_name_az.png`.
+- **S04 Collection details**: chips/sort/search scoped to the collection; search field and tune icon open S07 with a removable scope chip; empty filtered collection shows the no-results state, not the empty-collection state; sort menu Newest/Oldest Saved/Title A-Z/Title Z-A (copy INVENTED). Screens: `c5_s04_before_search.png`, `c5_scoped_open.png`, `c5_scoped_design.png`, `c5_scope_removed.png`, `c3_s04_sort_sheet.png`, `c3_s04_title_za.png`, `c3_s04_oldest.png`.
+- **Shared**: `TagChip` optional `prefix`; `SortOptionsSheet<T>`; `sort_labels.dart`; strings only via `app_strings`; no new packages; widgets never touch Drift.
+
+## Emulator checks (seeded debug build, 1080x2400@420 = 411dp)
+
+| # | Check | Result | Screens |
+| --- | --- | --- | --- |
+| 1 | Search by title word, tag, collection name, URL, two words, literal "100%" | PASS - "finance" -> Complete Guide to Personal Finance; "Flutter" -> Flutter Development Tutorial (tag match); "Design Systems" -> 3 AND matches; "designsystems.io" -> Color Tokens; "design system" -> 3 matches title-first; "100%" -> No results (no seeded item has literal 100%; escaping covered by unit test). | `light/c1_title_finance.png`, `c1_tag_flutter.png`, `c1_collection_design_systems.png`, `c1_url_designsystems.png`, `c1_two_word_design_system.png`, `c1_literal_100_percent.png` |
+| 2 | History persists after force-stop; remove one; clear all | PASS - submit "design", "flutter"; force-stop + relaunch -> both recent; removed "flutter" -> only "design"; Clear all -> empty state with suggestions. | `light/c2_recent_before_restart.png`, `c2_recent_after_force_stop.png`, `c2_recent_after_remove_one.png`, `c2_recent_after_clear_all.png` |
+| 3 | Every sort option on S02/S03/S04 | PASS (spot checks) - S02 sheet shows all 4 options; Title A-Z and Oldest Saved reorder list; S03 sheet shows Name A-Z / Recently Updated / Most items; Most items puts Reading List (12) first; Name A-Z reorders; S04 sheet shows all 4; Title Z-A and Oldest Saved reorder. Full permutation order verified by host unit tests; not every option was individually selected on the device. | `light/c3_s02_sort_sheet.png`, `c3_s02_title_az.png`, `c3_s02_oldest.png`, `c3_s03_sort_sheet.png`, `c3_s03_most_items.png`, `c3_s03_name_az.png`, `c3_s04_sort_sheet.png`, `c3_s04_title_za.png`, `c3_s04_oldest.png` |
+| 4 | S01/S02 chips filter + counts | PASS (Links spot check) - S01 Links shows only Website rows; S02 Links shows 5 items and All restores count. Other chip types covered by widget tests. | `light/c4_s01_links_chip.png`, `c4_s02_links_chip_count.png`, `c4_s02_all_count.png` |
+| 5 | Scoped S04 search + remove chip | PASS - S04 tune opens S07 with Reading List chip and expanded accordion; "design" returns only scoped result; removing chip widens results. | `light/c5_s04_before_search.png`, `c5_scoped_open.png`, `c5_scoped_design.png`, `c5_scope_removed.png` |
+| 6 | Favorite from search result updates in place / S02 | PASS on result: menu changes Add to Favorites -> Remove from Favorites in place; S02 cross-screen update verified by widget test `favorite live update`, not separately viewed on device. | `light/c6_results.png`, `c6_menu_before.png`, `c6_after_favorite.png`, `c6_menu_after.png` |
+| 7 | Keyboard at 360x640, font scale 1.3 on S07 | PASS (dark capture) - search field, clear/filter icons, type chips and two result rows stay above IME; list scrolls. Captured in dark mode because night mode was still on; light 360 not repeated. | `keyboard_360/kb_360_home.png`, `kb_360_s07_keyboard.png` |
+| 8 | Predictive/system back S07->S04 and S05->S04 | PASS - system BACK from S07 returns to S04; from S05 returns to S04. Edge-swipe was not used because the emulator AVD is in 3-button navigation mode. | `light/c8_s05_open_clean.png`, `c8_back_from_s05_clean.png` (S04 after back) |
+| 9 | Airplane mode search | PASS - airplane icon visible; scoped "finance" search returns Complete Guide to Personal Finance with no crash/network. | `light/c9_airplane_search.png` |
+
+Emulator reset: `wm size reset`, `wm density reset`, `font_scale 1.0`, `cmd uimode night no`, airplane mode off, IME re-enabled, debug package uninstalled. Temp scripts (`c3ui.py`, `visual_flow.py`, `dup_shot.py`, `c3_flow*.py`, temp DB/logs/screens) deleted.
+
+## Tests and TODO audit
+
+- Host tests: `flutter analyze` No issues; `flutter test` 161/161 pass (includes 130 pre-existing tests). New: `test/search_test.dart`, `test/search_performance_test.dart`, `test/search_widget_test.dart`. Device instrumentation tests: none (project has no `integration_test`); emulator checks above were manual via adb.
+- Remaining `TODO(logic)` by batch: C4 Settings rows (14 in `settings_screen.dart`), C5 share sheet (3: `collection_details_body.dart:73`, `item_action_menu.dart:106`, `content_actions_row.dart:38`), S10 subscription/billing (4: `subscription_footer.dart` x2, `subscription_screen.dart` x2), plus the kept S02 grid layout stub (`saved_screen.dart:147`, undesigned). C3 search/sort/filter/history has none.
+
+## Release APK size
+
+- C2 release (no flag): 58,045,105 bytes.
+- C3 release (no flag): 58,290,865 bytes. Delta +245,760 bytes (+0.23 MB), from added Dart code/strings; no new plugins or assets. Debug APK (seeded, not a release artifact): 201,493,774 bytes.
+
+## Not done / caveats
+
+- C2 visual pass was completed at 411dp light only; C2 dark and 360x640 passes were not re-run in this turn (C2 batch previews already exist under `docs/c2_previews/`). S01 empty-state CTA check with a no-seed build was not repeated this turn.
+- On-device coverage was spot checks: only the Links chip was tapped on S01/S02, and S03/S04 sort sheets were checked via selected options + screenshots; all permutations are covered by unit/widget tests.
+- `test/search_test.dart` (567 lines) and `test/search_widget_test.dart` (400 lines) exceed ~300 lines; the limit was applied to `lib/` files only.
+- Dark S03 sort sheet was not captured; keyboard check 7 was captured in dark mode only; C9 airplane check landed in scoped S07 (Reading List chip present).
+
+### C3 step 10: `daa7e77` - docs(c3): update architecture, build log and previews
+- **Hash**: `daa7e77`
+- **Files**: `docs/ARCHITECTURE.md`, `docs/BUILD_LOG.md`, `docs/c3_previews/` (visual pass 411_light, c3_checks/light, dark, keyboard_360)
+- **Decisions**: Recorded C3 architecture (LIKE ESCAPE search, CASE relevance, filters, SQL sorts, search_history table, notifier state, EXPLAIN/perf numbers, 161 tests), the C3 build log section, and every viewed screenshot.
+- **Deviations**: C2 visual pass dark/360 and no-seed S01 empty-state CTA recheck were not repeated; on-device checks were spot checks (documented in the log).

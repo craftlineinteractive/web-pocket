@@ -54,6 +54,29 @@ class TagDao extends DatabaseAccessor<AppDatabase> with _$TagDaoMixin {
     });
   }
 
+  /// Top tags by usage count (SQL), most used first. Ties order by name
+  /// (case-insensitive), then id. At most [limit] rows.
+  Stream<List<TagRow>> watchTopTagRows({int limit = 5}) {
+    final JoinedSelectStatement<HasResultSet, dynamic> query = select(tags)
+        .join(<Join<HasResultSet, dynamic>>[
+          innerJoin(itemTags, itemTags.tagId.equalsExp(tags.id)),
+        ]);
+    query.groupBy(<Expression<Object>>[tags.id]);
+    query.orderBy(<OrderingTerm>[
+      OrderingTerm(expression: itemTags.tagId.count(), mode: OrderingMode.desc),
+      OrderingTerm(
+        expression: const CustomExpression<String>('tags.name COLLATE NOCASE'),
+      ),
+      OrderingTerm.asc(tags.id),
+    ]);
+    query.limit(limit);
+    return query.watch().map((List<TypedResult> rows) {
+      return rows
+          .map((TypedResult row) => row.readTable(tags))
+          .toList(growable: false);
+    });
+  }
+
   /// Tags attached to one item.
   Stream<List<TagRow>> watchForItemRows(String itemId) {
     return watchItemTagRows(itemId: itemId).map((List<ItemTagLinkRow> rows) {

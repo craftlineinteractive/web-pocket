@@ -1,12 +1,15 @@
 import '../models/collection.dart';
 import '../models/collection_summary.dart';
 import '../models/library_totals.dart';
+import '../models/sort_order.dart';
 
 /// Read and write access to collections. Pure Dart (no Flutter imports).
 abstract interface class CollectionRepository {
-  /// All collections with derived item counts and cover preview types,
-  /// most recently updated first.
-  Stream<List<CollectionSummary>> watchAll();
+  /// All collections with derived item counts and cover preview types, in
+  /// the requested SQL order (default: newest update first).
+  Stream<List<CollectionSummary>> watchAll({
+    CollectionSort sort = CollectionSort.newest,
+  });
 
   /// One collection, or `null` when missing.
   Stream<Collection?> watchById(String id);

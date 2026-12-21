@@ -18,4 +18,9 @@ abstract final class HomeStrings {
   static const String homeEmptyCollectionsTitle = 'No collections yet';
   static const String homeEmptyCollectionsBody =
       'Create a collection to group your saved content.';
+
+  // INVENTED (C3): active type chip with no matching recent items.
+  static const String homeFilterEmptyTitle = 'No matching saved content';
+  static const String homeFilterEmptyBody =
+      'Try another filter to see your saved content.';
 }

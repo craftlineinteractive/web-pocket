@@ -1,6 +1,12 @@
+import '../models/item_filter.dart';
 import '../models/item_type.dart';
 import '../models/new_item.dart';
 import '../models/saved_item.dart';
+import '../models/search_query.dart';
+import '../models/sort_order.dart';
+
+/// Maximum number of search results returned for one query.
+const int kSearchResultLimit = 200;
 
 /// Read and write access to saved items. Pure Dart (no Flutter imports).
 ///
@@ -10,11 +16,28 @@ abstract interface class ItemRepository {
   /// Most recently saved items first, newest by `createdAt` (id tie-breaker).
   Stream<List<SavedItem>> watchRecent({int limit = 3});
 
-  /// All items, newest by `createdAt` (id tie-breaker).
-  Stream<List<SavedItem>> watchAll();
+  /// All items, sorted and optionally filtered in SQL. [limit] caps rows.
+  Stream<List<SavedItem>> watchAll({
+    ItemSort sort = ItemSort.newest,
+    ItemFilter filter = const ItemFilter(),
+    int? limit,
+  });
 
-  /// Items filed in [collectionId], newest by `createdAt`.
-  Stream<List<SavedItem>> watchByCollection(String collectionId);
+  /// Items filed in [collectionId], sorted and optionally filtered in SQL.
+  Stream<List<SavedItem>> watchByCollection(
+    String collectionId, {
+    ItemSort sort = ItemSort.newest,
+    ItemFilter filter = const ItemFilter(),
+  });
+
+  /// Searches saved items with SQL LIKE. Every term must match title, url,
+  /// source, description, tag name or collection name (AND, case-insensitive).
+  /// Text searches order by relevance (title, then tag, then other fields),
+  /// then newest, then id, capped at [kSearchResultLimit], unless an explicit
+  /// sort is given. Empty text with filters returns those filtered items
+  /// (capped at [kSearchResultLimit]); empty text without filters returns
+  /// nothing.
+  Stream<List<SavedItem>> search(SearchQuery query);
 
   /// One item with its tags and collection name, or `null` when missing.
   Stream<SavedItem?> watchById(String id);

@@ -11,6 +11,9 @@ abstract final class CollectionsStrings {
   static const String collectionsItemsCapSuffix = 'Items';
   static const String collectionsMyCollections = 'My Collections';
   static const String collectionsSortLabel = 'Recently Updated';
+  static const String collectionsSortNameAZ = 'Name A-Z';
+  static const String collectionsSortNewest = 'Recently Updated';
+  static const String collectionsSortMostItems = 'Most items';
   static const String collectionsCreateButton = 'Create Collection';
   static const String collectionsGridViewTooltip = 'Grid view';
   static const String collectionsListViewTooltip = 'List view';

@@ -14,6 +14,10 @@ abstract final class CollectionDetailsStrings {
       'Add saved content to keep everything organized in one place.';
   static const String collectionDetailsOptionsTooltip = 'Collection options';
   static const String collectionDetailsNotFound = 'Collection not found';
+  // INVENTED (C3): filtered collection list with no matches.
+  static const String collectionDetailsFilterEmptyTitle = 'No matching items';
+  static const String collectionDetailsFilterEmptyBody =
+      'Try another filter to see more items.';
   static const String backTooltip = 'Go back';
   static const String metaSeparator = ' • ';
   static const String contentDetailsSavedPrefix = 'Saved';

@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/repositories/collection_repository.dart';
 import '../../data/repositories/drift_collection_repository.dart';
 import '../../data/repositories/drift_item_repository.dart';
+import '../../data/repositories/drift_search_history_repository.dart';
 import '../../data/repositories/drift_tag_repository.dart';
 import '../../data/repositories/item_repository.dart';
+import '../../data/repositories/search_history_repository.dart';
 import '../../data/repositories/tag_repository.dart';
 import 'clock_provider.dart';
 import 'database_provider.dart';
@@ -38,3 +40,12 @@ final Provider<TagRepository> tagRepositoryProvider = Provider<TagRepository>((
   final db = ref.watch(databaseProvider);
   return DriftTagRepository(tagDao: db.tagDao, clock: ref.watch(clockProvider));
 });
+
+final Provider<SearchHistoryRepository> searchHistoryRepositoryProvider =
+    Provider<SearchHistoryRepository>((Ref ref) {
+      final db = ref.watch(databaseProvider);
+      return DriftSearchHistoryRepository(
+        historyDao: db.searchHistoryDao,
+        clock: ref.watch(clockProvider),
+      );
+    });

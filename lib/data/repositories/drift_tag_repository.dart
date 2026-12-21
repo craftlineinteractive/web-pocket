@@ -35,6 +35,13 @@ class DriftTagRepository implements TagRepository {
   }
 
   @override
+  Stream<List<Tag>> watchTopTags({int limit = 5}) {
+    return _tags.watchTopTagRows(limit: limit).map((List<TagRow> rows) {
+      return rows.map(mapTagRow).toList(growable: false);
+    });
+  }
+
+  @override
   Future<Tag> create(String name) async {
     final String normalized = normalizeTagName(name);
     final TagRow? existing = await _tags.findByName(normalized);

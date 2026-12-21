@@ -7,10 +7,18 @@ import '../theme/app_typography.dart';
 
 /// Read-only or removable tag chip (MOCKUP.md 4.9) used in S05 and S06.
 class TagChip extends StatelessWidget {
-  const TagChip({required this.label, this.onRemove, super.key});
+  const TagChip({
+    required this.label,
+    this.onRemove,
+    this.prefix = '#',
+    super.key,
+  });
 
   final String label;
   final VoidCallback? onRemove;
+
+  /// Leading text. Defaults to `#` for tags; empty for other removable chips.
+  final String prefix;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +37,7 @@ class TagChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text(
-            '#$label',
+            '$prefix$label',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: context.text.badge.copyWith(color: c.textPrimary),

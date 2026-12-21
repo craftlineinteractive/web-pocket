@@ -9,13 +9,15 @@ import '../../../../core/theme/app_typography.dart';
 /// S07 search field: 48px surface field with leading search icon, editable
 /// text, clear button, hairline divider and tinted filter button.
 ///
-/// Typing never filters anything (UI-only phase); the clear button only
-/// clears the visual field text.
+/// Typing reports through [onChanged] (debounced by the search controller);
+/// [onSubmitted] fires on keyboard search; the clear button clears the field.
 class SearchInputField extends StatelessWidget {
   const SearchInputField({
     required this.controller,
     required this.onClear,
     required this.onFilterTap,
+    this.onChanged,
+    this.onSubmitted,
     this.filtersExpanded = false,
     super.key,
   });
@@ -23,6 +25,8 @@ class SearchInputField extends StatelessWidget {
   final TextEditingController controller;
   final VoidCallback onClear;
   final VoidCallback onFilterTap;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final bool filtersExpanded;
 
   @override
@@ -49,6 +53,8 @@ class SearchInputField extends StatelessWidget {
               style: context.text.searchInput.copyWith(color: c.textPrimary),
               cursorColor: c.primary,
               textInputAction: TextInputAction.search,
+              onChanged: onChanged,
+              onSubmitted: onSubmitted,
               decoration: InputDecoration(
                 hintText: SearchStrings.searchHint,
                 hintStyle: context.text.searchHint.copyWith(

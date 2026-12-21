@@ -16,12 +16,14 @@ import '../../../../core/theme/app_typography.dart';
 class SavedListToolbar extends StatelessWidget {
   const SavedListToolbar({
     required this.itemCount,
+    this.sortLabel = SavedStrings.savedSortLabel,
     this.onSortTap,
     this.onViewModeTap,
     super.key,
   });
 
   final int itemCount;
+  final String sortLabel;
   final VoidCallback? onSortTap;
   final VoidCallback? onViewModeTap;
 
@@ -91,7 +93,7 @@ class SavedListToolbar extends StatelessWidget {
               children: <Widget>[
                 Flexible(
                   child: Text(
-                    SavedStrings.savedSortLabel,
+                    sortLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.textButton.copyWith(

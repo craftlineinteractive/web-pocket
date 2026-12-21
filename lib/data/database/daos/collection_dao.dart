@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../models/sort_order.dart';
 import '../app_database.dart';
 import '../tables/collections.dart';
 import '../tables/items.dart';
@@ -20,14 +21,43 @@ class CollectionDao extends DatabaseAccessor<AppDatabase>
     with _$CollectionDaoMixin {
   CollectionDao(super.db);
 
-  /// All collections, most recently updated first.
-  Stream<List<CollectionRow>> watchAllRows() {
-    return (select(collections)
-          ..orderBy(<OrderClauseGenerator<$CollectionsTable>>[
-            ($CollectionsTable t) => OrderingTerm.desc(t.updatedAt),
-            ($CollectionsTable t) => OrderingTerm.asc(t.id),
-          ]))
-        .watch();
+  /// All collections in the requested SQL order (default: newest update).
+  /// [CollectionSort.mostItems] orders by a SQL item COUNT.
+  Stream<List<CollectionRow>> watchAllRows({
+    CollectionSort sort = CollectionSort.newest,
+  }) {
+    const CustomExpression<String> nameNoCase = CustomExpression<String>(
+      'collections.name COLLATE NOCASE',
+    );
+    if (sort == CollectionSort.mostItems) {
+      final JoinedSelectStatement<HasResultSet, dynamic> query =
+          select(collections).join(<Join<HasResultSet, dynamic>>[
+            leftOuterJoin(items, items.collectionId.equalsExp(collections.id)),
+          ]);
+      query.groupBy(<Expression<Object>>[collections.id]);
+      query.orderBy(<OrderingTerm>[
+        OrderingTerm(expression: items.id.count(), mode: OrderingMode.desc),
+        OrderingTerm(expression: nameNoCase),
+        OrderingTerm.asc(collections.id),
+      ]);
+      return query.watch().map((List<TypedResult> rows) {
+        return rows
+            .map((TypedResult row) => row.readTable(collections))
+            .toList(growable: false);
+      });
+    }
+    final List<OrderClauseGenerator<$CollectionsTable>> order = switch (sort) {
+      CollectionSort.newest => <OrderClauseGenerator<$CollectionsTable>>[
+        ($CollectionsTable t) => OrderingTerm.desc(t.updatedAt),
+        ($CollectionsTable t) => OrderingTerm.asc(t.id),
+      ],
+      CollectionSort.nameAZ => <OrderClauseGenerator<$CollectionsTable>>[
+        ($CollectionsTable t) => OrderingTerm(expression: nameNoCase),
+        ($CollectionsTable t) => OrderingTerm.asc(t.id),
+      ],
+      CollectionSort.mostItems => throw StateError('handled above'),
+    };
+    return (select(collections)..orderBy(order)).watch();
   }
 
   /// One collection row, or `null` when missing.

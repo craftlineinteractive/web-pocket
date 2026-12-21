@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -10,10 +11,18 @@ import '../../../../data/models/saved_item.dart';
 /// S07 result row: 40px type tile, 14px semibold title, uppercase type badge
 /// and a one-line source, in a 12px-radius surface card.
 class SearchResultTile extends StatelessWidget {
-  const SearchResultTile({required this.item, this.onTap, super.key});
+  const SearchResultTile({
+    required this.item,
+    this.onTap,
+    this.onMorePressed,
+    super.key,
+  });
 
   final SavedItem item;
   final VoidCallback? onTap;
+
+  /// INVENTED (C3): opens the shared item action menu from the result row.
+  final void Function(BuildContext anchor)? onMorePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -98,6 +107,15 @@ class SearchResultTile extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (onMorePressed != null)
+                  Builder(
+                    builder: (BuildContext anchor) => IconButton(
+                      onPressed: () => onMorePressed!(anchor),
+                      tooltip: SharedStrings.itemActionsTooltip,
+                      iconSize: 20,
+                      icon: Icon(AppIcons.moreVert, color: c.textSecondary),
+                    ),
+                  ),
               ],
             ),
           ),
