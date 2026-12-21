@@ -16,14 +16,17 @@ import '../../../core/widgets/saved_content_tile.dart';
 import '../../../core/widgets/screen_header.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../data/models/collection_summary.dart';
+import '../../../data/models/item_filter.dart';
+import '../../../data/models/item_type.dart';
 import '../../../data/models/saved_item.dart';
+import '../../library/providers/library_providers.dart';
 import '../providers/home_providers.dart';
 import 'widgets/home_save_card.dart';
 
 /// S01 - Home ("Your Library").
 ///
-/// Reads the three newest items and the first two collections from the local
-/// database through Riverpod providers. Filter chips stay visual-only.
+/// Reads the three newest items (filtered by the type chip) and the first two
+/// collections from the local database through Riverpod providers.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({this.tabIndex, super.key});
 
@@ -35,15 +38,17 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  int _selectedFilter = 0;
-
-  void _onFilterSelected(int index) {
-    setState(() => _selectedFilter = index);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final AsyncValue<List<SavedItem>> recent = ref.watch(recentItemsProvider);
+    final int selectedFilter = ref.watch(homeFilterProvider);
+    final Set<ItemType> types = selectedFilter == 0
+        ? const <ItemType>{}
+        : <ItemType>{kFilterOptions[selectedFilter].type!};
+    final AsyncValue<List<SavedItem>> recent = ref.watch(
+      filteredItemsProvider(
+        ItemListQuery(filter: ItemFilter(types: types), limit: 3),
+      ),
+    );
     final AsyncValue<List<CollectionSummary>> collections = ref.watch(
       homeCollectionsProvider,
     );
@@ -61,8 +66,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           return _HomeBody(
             recentItems: recent.requireValue,
             collections: collections.requireValue,
-            selectedFilter: _selectedFilter,
-            onFilterSelected: _onFilterSelected,
+            selectedFilter: selectedFilter,
+            onFilterSelected: ref.read(homeFilterProvider.notifier).select,
             tabIndex: widget.tabIndex,
           );
         },
@@ -109,8 +114,11 @@ class _HomeBody extends StatelessWidget {
                 hint: HomeStrings.homeSearchHint,
                 onTap: () =>
                     AppNavigator.openSearch(context, tabIndex: tabIndex),
-                // TODO(logic): open the search filters sheet.
-                onFilterTap: () {},
+                onFilterTap: () => AppNavigator.openSearch(
+                  context,
+                  tabIndex: tabIndex,
+                  openFiltersExpanded: true,
+                ),
               ),
               const SizedBox(height: AppSpacing.x14),
               HomeSaveCard(
@@ -141,14 +149,22 @@ class _HomeBody extends StatelessWidget {
               horizontal: AppSpacing.screenPadding,
             ),
             sliver: SliverToBoxAdapter(
-              child: EmptyState(
-                icon: AppIcons.bookmarkBorder,
-                title: HomeStrings.homeEmptyRecentTitle,
-                message: HomeStrings.homeEmptyRecentBody,
-                actionLabel: HomeStrings.homeSaveButton,
-                onActionTap: () =>
-                    AppNavigator.openSaveContent(context, tabIndex: tabIndex),
-              ),
+              child: selectedFilter == 0
+                  ? EmptyState(
+                      icon: AppIcons.bookmarkBorder,
+                      title: HomeStrings.homeEmptyRecentTitle,
+                      message: HomeStrings.homeEmptyRecentBody,
+                      actionLabel: HomeStrings.homeSaveButton,
+                      onActionTap: () => AppNavigator.openSaveContent(
+                        context,
+                        tabIndex: tabIndex,
+                      ),
+                    )
+                  : const EmptyState(
+                      icon: AppIcons.bookmarkBorder,
+                      title: HomeStrings.homeFilterEmptyTitle,
+                      message: HomeStrings.homeFilterEmptyBody,
+                    ),
             ),
           )
         else

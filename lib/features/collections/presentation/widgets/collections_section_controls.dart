@@ -23,12 +23,14 @@ class CollectionsSectionControls extends StatelessWidget {
     required this.isGrid,
     required this.onViewModeChanged,
     required this.onCreateTap,
+    this.sortLabel = CollectionsStrings.collectionsSortLabel,
     this.onSortTap,
     super.key,
   });
 
   final int collectionCount;
   final bool isGrid;
+  final String sortLabel;
   final ValueChanged<bool> onViewModeChanged;
   final VoidCallback onCreateTap;
   final VoidCallback? onSortTap;
@@ -91,7 +93,7 @@ class CollectionsSectionControls extends StatelessWidget {
               ],
             );
             final Widget sortButton = ToolbarSortButton(
-              label: CollectionsStrings.collectionsSortLabel,
+              label: sortLabel,
               compact: compactSort,
               onTap: onSortTap,
             );

@@ -20,12 +20,14 @@ class CollectionItemsToolbar extends StatelessWidget {
     required this.itemCount,
     required this.isGrid,
     required this.onViewModeChanged,
+    this.sortLabel = SavedStrings.savedSortLabel,
     this.onSortTap,
     super.key,
   });
 
   final int itemCount;
   final bool isGrid;
+  final String sortLabel;
   final ValueChanged<bool> onViewModeChanged;
   final VoidCallback? onSortTap;
 
@@ -78,7 +80,7 @@ class CollectionItemsToolbar extends StatelessWidget {
           ],
         );
         final Widget sortButton = ToolbarSortButton(
-          label: SavedStrings.savedSortLabel,
+          label: sortLabel,
           compact: compactSort,
           onTap: onSortTap,
         );

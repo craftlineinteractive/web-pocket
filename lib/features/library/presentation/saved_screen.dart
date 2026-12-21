@@ -5,6 +5,7 @@ import '../../../app/navigation/app_navigator.dart';
 import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/sort_labels.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -12,14 +13,18 @@ import '../../../core/widgets/filter_chip_bar.dart';
 import '../../../core/widgets/item_action_menu.dart';
 import '../../../core/widgets/saved_content_tile.dart';
 import '../../../core/widgets/screen_header.dart';
+import '../../../core/widgets/sort_options_sheet.dart';
+import '../../../data/models/item_filter.dart';
+import '../../../data/models/item_type.dart';
 import '../../../data/models/saved_item.dart';
+import '../../../data/models/sort_order.dart';
 import '../providers/library_providers.dart';
 import 'widgets/saved_list_toolbar.dart';
 
 /// S02 - Saved ("Everything you've collected.").
 ///
-/// Reads all saved items from the local database through Riverpod. Filter
-/// chips, sort and view toggle stay visual-only.
+/// Reads saved items from the local database through Riverpod. Type chips
+/// and the sort sheet filter and sort in SQL. View toggle stays visual-only.
 class SavedScreen extends ConsumerStatefulWidget {
   const SavedScreen({this.tabIndex, super.key});
 
@@ -31,11 +36,33 @@ class SavedScreen extends ConsumerStatefulWidget {
 }
 
 class _SavedScreenState extends ConsumerState<SavedScreen> {
-  int _selectedFilter = 0;
+  Future<void> _openSort() async {
+    final SavedListState current = ref.read(savedListProvider);
+    final ItemSort? selected = await SortOptionsSheet.show<ItemSort>(
+      context,
+      choices: itemSortChoices,
+      selected: current.sort,
+    );
+    if (selected != null && mounted) {
+      ref.read(savedListProvider.notifier).selectSort(selected);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final AsyncValue<List<SavedItem>> itemsAsync = ref.watch(allItemsProvider);
+    final SavedListState listState = ref.watch(savedListProvider);
+    final int selectedFilter = listState.filterIndex;
+    final Set<ItemType> types = selectedFilter == 0
+        ? const <ItemType>{}
+        : <ItemType>{kFilterOptions[selectedFilter].type!};
+    final AsyncValue<List<SavedItem>> itemsAsync = ref.watch(
+      filteredItemsProvider(
+        ItemListQuery(
+          filter: ItemFilter(types: types),
+          sort: listState.sort,
+        ),
+      ),
+    );
 
     return SafeArea(
       bottom: false,
@@ -49,11 +76,11 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           }
           return _SavedBody(
             items: itemsAsync.requireValue,
-            selectedFilter: _selectedFilter,
+            selectedFilter: selectedFilter,
+            sortLabel: itemSortLabel(listState.sort),
             tabIndex: widget.tabIndex,
-            onFilterSelected: (int index) {
-              setState(() => _selectedFilter = index);
-            },
+            onFilterSelected: ref.read(savedListProvider.notifier).selectFilter,
+            onSortTap: _openSort,
           );
         },
       ),
@@ -65,13 +92,17 @@ class _SavedBody extends StatelessWidget {
   const _SavedBody({
     required this.items,
     required this.selectedFilter,
+    required this.sortLabel,
     required this.onFilterSelected,
+    required this.onSortTap,
     this.tabIndex,
   });
 
   final List<SavedItem> items;
   final int selectedFilter;
+  final String sortLabel;
   final ValueChanged<int> onFilterSelected;
+  final VoidCallback onSortTap;
   final ValueNotifier<int>? tabIndex;
 
   @override
@@ -97,8 +128,11 @@ class _SavedBody extends StatelessWidget {
                 hint: SavedStrings.savedSearchHint,
                 onTap: () =>
                     AppNavigator.openSearch(context, tabIndex: tabIndex),
-                // TODO(logic): open the search filters sheet.
-                onFilterTap: () {},
+                onFilterTap: () => AppNavigator.openSearch(
+                  context,
+                  tabIndex: tabIndex,
+                  openFiltersExpanded: true,
+                ),
               ),
               const SizedBox(height: AppSpacing.x14),
               FilterChipBar(
@@ -108,8 +142,8 @@ class _SavedBody extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               SavedListToolbar(
                 itemCount: items.length,
-                // TODO(logic): open the sort menu (Recently Saved / Oldest...).
-                onSortTap: () {},
+                sortLabel: sortLabel,
+                onSortTap: onSortTap,
                 // TODO(logic): switch to the grid layout (not designed yet).
                 onViewModeTap: () {},
               ),
@@ -117,19 +151,25 @@ class _SavedBody extends StatelessWidget {
           ),
         ),
         if (items.isEmpty)
-          const SliverPadding(
-            padding: EdgeInsets.fromLTRB(
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(
               AppSpacing.screenPadding,
               AppSpacing.md,
               AppSpacing.screenPadding,
               AppSpacing.bottomNavClearance,
             ),
             sliver: SliverToBoxAdapter(
-              child: EmptyState(
-                icon: AppIcons.bookmarkBorder,
-                title: SavedStrings.savedEmptyTitle,
-                message: SavedStrings.savedEmptyBody,
-              ),
+              child: selectedFilter == 0
+                  ? const EmptyState(
+                      icon: AppIcons.bookmarkBorder,
+                      title: SavedStrings.savedEmptyTitle,
+                      message: SavedStrings.savedEmptyBody,
+                    )
+                  : const EmptyState(
+                      icon: AppIcons.bookmarkBorder,
+                      title: SavedStrings.savedFilterEmptyTitle,
+                      message: SavedStrings.savedFilterEmptyBody,
+                    ),
             ),
           )
         else
