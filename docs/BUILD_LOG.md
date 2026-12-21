@@ -1689,7 +1689,7 @@ Emulator reset after checks: `wm size reset` (1440x3120), `wm density reset` (56
 | `329ff4f` | feat(search): wire S07 search screen with results, history and filters | Step 7: controlled S07 input/results, real recents + suggestions, accordion controlled, row menu, scope chip, tune icon opens expanded, navigator helper. |
 | `8bddec2` | feat(ui): wire sort and filter chips on S01-S04 to providers | Step 8: chip filters + counts, sort sheets/labels, S04 scoping, empty-filtered state, `TagChip` prefix, `SortOptionsSheet`, `sort_labels`, split `collection_details_body.dart`. |
 | `8be51a2` | test(search): cover search, sort, filter, history, performance and widgets | Step 9: unit, performance and widget tests; full suite 161/161 passes on host. |
-| (docs commit) | docs(c3): update architecture, build log and previews | Step 10: this section, `ARCHITECTURE.md`, `docs/c3_previews/`. |
+| `daa7e77` | docs(c3): update architecture, build log and previews | Step 10: this section, `ARCHITECTURE.md`, `docs/c3_previews/` (52 check images + 11 visual pass images). |
 
 Step 3 (bug fixes before data work) had no bug to fix, so no `fix(...)` commit was made. Deviations are recorded in each step entry above (added `DateSavedFilter`, `SearchQuery.sort` override, S03 newest option label "Recently Updated", S07/S04 INVENTED copy and row menu).
 
@@ -1760,3 +1760,9 @@ Emulator reset: `wm size reset`, `wm density reset`, `font_scale 1.0`, `cmd uimo
 - On-device coverage was spot checks: only the Links chip was tapped on S01/S02, and S03/S04 sort sheets were checked via selected options + screenshots; all permutations are covered by unit/widget tests.
 - `test/search_test.dart` (567 lines) and `test/search_widget_test.dart` (400 lines) exceed ~300 lines; the limit was applied to `lib/` files only.
 - Dark S03 sort sheet was not captured; keyboard check 7 was captured in dark mode only; C9 airplane check landed in scoped S07 (Reading List chip present).
+
+### C3 step 10: `daa7e77` - docs(c3): update architecture, build log and previews
+- **Hash**: `daa7e77`
+- **Files**: `docs/ARCHITECTURE.md`, `docs/BUILD_LOG.md`, `docs/c3_previews/` (visual pass 411_light, c3_checks/light, dark, keyboard_360)
+- **Decisions**: Recorded C3 architecture (LIKE ESCAPE search, CASE relevance, filters, SQL sorts, search_history table, notifier state, EXPLAIN/perf numbers, 161 tests), the C3 build log section, and every viewed screenshot.
+- **Deviations**: C2 visual pass dark/360 and no-seed S01 empty-state CTA recheck were not repeated; on-device checks were spot checks (documented in the log).
