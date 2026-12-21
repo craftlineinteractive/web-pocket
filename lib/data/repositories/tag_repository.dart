@@ -8,6 +8,9 @@ abstract interface class TagRepository {
   /// Tags attached to one item.
   Stream<List<Tag>> watchForItem(String itemId);
 
+  /// Tags ordered by usage count (SQL), most used first, at most [limit].
+  Stream<List<Tag>> watchTopTags({int limit = 5});
+
   /// Validates and returns the tag with [name]. Idempotent: an existing tag
   /// with a case-insensitive match is returned instead of inserting.
   Future<Tag> create(String name);

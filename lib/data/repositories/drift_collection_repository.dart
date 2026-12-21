@@ -13,6 +13,7 @@ import '../models/collection.dart';
 import '../models/collection_summary.dart';
 import '../models/item_type.dart';
 import '../models/library_totals.dart';
+import '../models/sort_order.dart';
 import '../policy/limit_policy.dart';
 import 'collection_repository.dart';
 
@@ -37,9 +38,11 @@ class DriftCollectionRepository implements CollectionRepository {
   int _nowMs() => clock().toUtc().millisecondsSinceEpoch;
 
   @override
-  Stream<List<CollectionSummary>> watchAll() {
+  Stream<List<CollectionSummary>> watchAll({
+    CollectionSort sort = CollectionSort.newest,
+  }) {
     return combineLatest2(
-      _collections.watchAllRows(),
+      _collections.watchAllRows(sort: sort),
       _collections.watchItemTypesByCollection(),
       (List<CollectionRow> rows, List<CollectionItemTypeRow> itemTypes) {
         final Map<String, int> counts = <String, int>{};

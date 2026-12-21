@@ -12,11 +12,14 @@ import '../domain/url_normalizer.dart';
 import '../domain/validators.dart';
 import '../mappers/item_mapper.dart';
 import '../models/item_type.dart';
+import '../models/item_filter.dart';
 import '../models/new_item.dart';
 import '../models/saved_item.dart';
+import '../models/search_query.dart';
+import '../models/sort_order.dart';
 import '../policy/limit_policy.dart';
 import 'item_repository.dart';
-import 'support/item_read_assembler.dart';
+import 'support/item_read_queries.dart';
 import 'support/item_write_support.dart';
 
 /// Drift-backed [ItemRepository] (reads and writes).
@@ -35,6 +38,7 @@ class DriftItemRepository implements ItemRepository {
     this.uuid = const Uuid(),
   }) : _items = itemDao,
        _tags = tagDao,
+       _reads = ItemReadQueries(itemDao: itemDao, tagDao: tagDao),
        _support = ItemWriteSupport(
          tagDao: tagDao,
          collectionDao: collectionDao,
@@ -43,6 +47,7 @@ class DriftItemRepository implements ItemRepository {
 
   final ItemDao _items;
   final TagDao _tags;
+  final ItemReadQueries _reads;
   final ItemWriteSupport _support;
   final Clock clock;
   final LimitPolicy limitPolicy;
@@ -54,43 +59,46 @@ class DriftItemRepository implements ItemRepository {
   int _nowMs() => clock().toUtc().millisecondsSinceEpoch;
 
   @override
-  Stream<List<SavedItem>> watchRecent({int limit = 3}) => assembleSavedItems(
-    _items.watchItemRows(limit: limit),
-    _tags.watchItemTagRows(),
-  );
+  Stream<List<SavedItem>> watchRecent({int limit = 3}) =>
+      _reads.watchRecent(now: clock(), limit: limit);
 
   @override
-  Stream<List<SavedItem>> watchAll() =>
-      assembleSavedItems(_items.watchItemRows(), _tags.watchItemTagRows());
-
-  @override
-  Stream<List<SavedItem>> watchByCollection(String collectionId) =>
-      assembleSavedItems(
-        _items.watchItemRows(collectionId: collectionId),
-        _tags.watchItemTagRows(),
-      );
-
-  @override
-  Stream<SavedItem?> watchById(String id) {
-    return _items.watchItemRow(id).asyncMap((ItemWithCollectionRow? row) async {
-      if (row == null) return null;
-      final List<TagRow> tagRows = await _tags.tagsForItem(id);
-      return _support.saved(row.item, tagRows, row.collection?.name);
-    });
+  Stream<List<SavedItem>> watchAll({
+    ItemSort sort = ItemSort.newest,
+    ItemFilter filter = const ItemFilter(),
+    int? limit,
+  }) {
+    return _reads.watchAll(
+      now: clock(),
+      sort: sort,
+      filter: filter,
+      limit: limit,
+    );
   }
 
   @override
-  Stream<Map<ItemType, int>> watchCountByType() {
-    return _items.watchCountByType().map((Map<String, int> raw) {
-      final Map<ItemType, int> counts = <ItemType, int>{
-        for (final ItemType type in ItemType.values) type: 0,
-      };
-      raw.forEach((String type, int count) {
-        counts[parseItemType(type)] = count;
-      });
-      return counts;
-    });
+  Stream<List<SavedItem>> watchByCollection(
+    String collectionId, {
+    ItemSort sort = ItemSort.newest,
+    ItemFilter filter = const ItemFilter(),
+  }) {
+    return _reads.watchByCollection(
+      collectionId,
+      now: clock(),
+      sort: sort,
+      filter: filter,
+    );
   }
+
+  @override
+  Stream<List<SavedItem>> search(SearchQuery query) =>
+      _reads.search(query, now: clock());
+
+  @override
+  Stream<SavedItem?> watchById(String id) => _reads.watchById(id);
+
+  @override
+  Stream<Map<ItemType, int>> watchCountByType() => _reads.watchCountByType();
 
   // --- Writes ---
 
