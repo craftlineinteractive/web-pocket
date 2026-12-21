@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers/repository_providers.dart';
+import '../../../app/providers/settings_providers.dart';
 import '../../../data/models/item_filter.dart';
 import '../../../data/models/item_type.dart';
 import '../../../data/models/saved_item.dart';
@@ -72,10 +73,14 @@ class SavedListState {
   }
 }
 
-/// In-memory S02 chip and sort state. Auto-disposes with the screen session.
+/// S02 chip (session-only) and sort state. The sort order is persisted in
+/// settings (C4); the chip resets with the screen session.
 class SavedListController extends Notifier<SavedListState> {
   @override
-  SavedListState build() => const SavedListState();
+  SavedListState build() {
+    final ItemSort saved = ref.read(settingsControllerProvider).savedSort;
+    return SavedListState(sort: saved);
+  }
 
   void selectFilter(int index) {
     state = state.copyWith(filterIndex: index);
@@ -83,6 +88,7 @@ class SavedListController extends Notifier<SavedListState> {
 
   void selectSort(ItemSort sort) {
     state = state.copyWith(sort: sort);
+    ref.read(settingsControllerProvider.notifier).setSavedSort(sort);
   }
 }
 

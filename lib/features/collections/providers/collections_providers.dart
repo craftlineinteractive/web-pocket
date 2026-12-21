@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers/repository_providers.dart';
+import '../../../app/providers/settings_providers.dart';
 import '../../../data/models/collection.dart';
 import '../../../data/models/collection_summary.dart';
 import '../../../data/models/library_totals.dart';
@@ -22,13 +23,16 @@ final collectionsBySortProvider = StreamProvider.autoDispose
       return ref.watch(collectionRepositoryProvider).watchAll(sort: sort);
     });
 
-/// In-memory S03 sort state. Auto-disposes with the screen session.
+/// S03 sort state. The sort order is persisted in settings (C4).
 class CollectionsSortController extends Notifier<CollectionSort> {
   @override
-  CollectionSort build() => CollectionSort.newest;
+  CollectionSort build() {
+    return ref.read(settingsControllerProvider).collectionsSort;
+  }
 
   void select(CollectionSort sort) {
     state = sort;
+    ref.read(settingsControllerProvider.notifier).setCollectionsSort(sort);
   }
 }
 
