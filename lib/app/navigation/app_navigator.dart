@@ -76,17 +76,20 @@ abstract final class AppNavigator {
     );
   }
 
-  /// Pushes S07 Search, optionally scoped to a collection (not yet rendered).
+  /// Pushes S07 Search, optionally scoped to a collection or with the filter
+  /// accordion already expanded (tune icons on S01-S04).
   static Future<void> openSearch(
     BuildContext context, {
     String? scopeCollectionId,
     ValueNotifier<int>? tabIndex,
+    bool openFiltersExpanded = false,
   }) {
     return Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => SearchScreen(
           scopeCollectionId: scopeCollectionId,
           tabIndex: tabIndex,
+          openFiltersExpanded: openFiltersExpanded,
         ),
       ),
     );

@@ -56,4 +56,7 @@ abstract final class SharedStrings {
 
   // INVENTED (C2): shared dialog / feedback copy.
   static const String cancelLabel = 'Cancel';
+
+  // INVENTED (C3): sort option sheet title.
+  static const String sortSheetTitle = 'Sort by';
 }

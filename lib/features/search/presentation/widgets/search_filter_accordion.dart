@@ -6,16 +6,23 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/filter_chip_bar.dart';
+import '../../../../data/models/collection.dart';
+import '../../../../data/models/item_filter.dart';
+import '../../../../data/models/item_type.dart';
 
 /// S07 "Filter Interaction Reference" accordion.
 ///
-/// Expand/collapse and the selected chips are visual state only; Clear and
-/// Apply are `TODO(logic)` stubs and never filter the result list.
-class SearchFilterAccordion extends StatefulWidget {
+/// Controlled by [draftFilter]: selections only take effect when Apply calls
+/// back to the controller. Clear resets applied and draft filters.
+class SearchFilterAccordion extends StatelessWidget {
   const SearchFilterAccordion({
     required this.expanded,
     required this.onToggle,
-    required this.collectionNames,
+    required this.collections,
+    required this.draftFilter,
+    required this.onTypeSelected,
+    required this.onDateSelected,
+    required this.onCollectionSelected,
     required this.onClear,
     required this.onApply,
     super.key,
@@ -23,15 +30,14 @@ class SearchFilterAccordion extends StatefulWidget {
 
   final bool expanded;
   final VoidCallback onToggle;
-  final List<String> collectionNames;
+  final List<Collection> collections;
+  final ItemFilter draftFilter;
+  final ValueChanged<ItemType?> onTypeSelected;
+  final ValueChanged<DateSavedFilter> onDateSelected;
+  final ValueChanged<String?> onCollectionSelected;
   final VoidCallback onClear;
   final VoidCallback onApply;
 
-  @override
-  State<SearchFilterAccordion> createState() => _SearchFilterAccordionState();
-}
-
-class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
   static const List<String> _dateOptions = <String>[
     SearchStrings.searchDateAnyTime,
     SearchStrings.searchDateToday,
@@ -39,9 +45,23 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
     SearchStrings.searchDateLast30Days,
   ];
 
-  int _typeIndex = 0;
-  int _dateIndex = 0;
-  int _collectionIndex = 0;
+  int get _typeIndex {
+    if (draftFilter.types.length != 1) return 0;
+    final ItemType type = draftFilter.types.first;
+    final int index = kFilterOptions.indexWhere(
+      (FilterOption option) => option.type == type,
+    );
+    return index < 0 ? 0 : index;
+  }
+
+  int get _collectionIndex {
+    final String? id = draftFilter.collectionId;
+    if (id == null) return 0;
+    final int index = collections.indexWhere(
+      (Collection collection) => collection.id == id,
+    );
+    return index < 0 ? 0 : index + 1;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +71,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
         .toList(growable: false);
     final List<String> collectionOptions = <String>[
       SearchStrings.searchAllCollections,
-      ...widget.collectionNames,
+      ...collections.map((Collection collection) => collection.name),
     ];
 
     return Container(
@@ -62,9 +82,9 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
         children: <Widget>[
           Semantics(
             button: true,
-            expanded: widget.expanded,
+            expanded: expanded,
             child: InkWell(
-              onTap: widget.onToggle,
+              onTap: onToggle,
               borderRadius: AppRadii.chipRadius,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
@@ -83,7 +103,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                       ),
                     ),
                     AnimatedRotation(
-                      turns: widget.expanded ? 0.5 : 0,
+                      turns: expanded ? 0.5 : 0,
                       duration: const Duration(milliseconds: 150),
                       child: Icon(
                         AppIcons.expandMore,
@@ -96,7 +116,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
               ),
             ),
           ),
-          if (widget.expanded) ...<Widget>[
+          if (expanded) ...<Widget>[
             const SizedBox(height: AppSpacing.x10),
             Divider(
               height: AppSpacing.hairline,
@@ -108,21 +128,22 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
               label: SearchStrings.searchFilterContentType,
               options: typeOptions,
               selectedIndex: _typeIndex,
-              onSelected: (int i) => setState(() => _typeIndex = i),
+              onSelected: (int i) => onTypeSelected(kFilterOptions[i].type),
             ),
             const SizedBox(height: AppSpacing.sm),
             _FilterSection(
               label: SearchStrings.searchFilterDateSaved,
               options: _dateOptions,
-              selectedIndex: _dateIndex,
-              onSelected: (int i) => setState(() => _dateIndex = i),
+              selectedIndex: draftFilter.dateSaved.index,
+              onSelected: (int i) => onDateSelected(DateSavedFilter.values[i]),
             ),
             const SizedBox(height: AppSpacing.sm),
             _FilterSection(
               label: SearchStrings.searchFilterCollection,
               options: collectionOptions,
               selectedIndex: _collectionIndex,
-              onSelected: (int i) => setState(() => _collectionIndex = i),
+              onSelected: (int i) =>
+                  onCollectionSelected(i == 0 ? null : collections[i - 1].id),
             ),
             const SizedBox(height: AppSpacing.x10),
             Divider(
@@ -135,7 +156,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: <Widget>[
                 TextButton(
-                  onPressed: widget.onClear,
+                  onPressed: onClear,
                   style: TextButton.styleFrom(
                     minimumSize: const Size(
                       AppSpacing.compactMinButtonWidth,
@@ -159,7 +180,7 @@ class _SearchFilterAccordionState extends State<SearchFilterAccordion> {
                   color: c.primary,
                   borderRadius: AppRadii.chipRadius,
                   child: InkWell(
-                    onTap: widget.onApply,
+                    onTap: onApply,
                     borderRadius: AppRadii.chipRadius,
                     child: Container(
                       constraints: const BoxConstraints(
