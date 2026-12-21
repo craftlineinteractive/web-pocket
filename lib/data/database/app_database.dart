@@ -2,10 +2,12 @@ import 'package:drift/drift.dart';
 
 import 'daos/collection_dao.dart';
 import 'daos/item_dao.dart';
+import 'daos/search_history_dao.dart';
 import 'daos/tag_dao.dart';
 import 'tables/collections.dart';
 import 'tables/item_tags.dart';
 import 'tables/items.dart';
+import 'tables/search_history.dart';
 import 'tables/tags.dart';
 
 part 'app_database.g.dart';
@@ -18,8 +20,8 @@ part 'app_database.g.dart';
 /// schemaVersion bump, an onUpgrade migration and a migration test against
 /// the snapshots in `drift_schemas/`.
 @DriftDatabase(
-  tables: <Type>[Items, Collections, Tags, ItemTags],
-  daos: <Type>[ItemDao, CollectionDao, TagDao],
+  tables: <Type>[Items, Collections, Tags, ItemTags, SearchHistory],
+  daos: <Type>[ItemDao, CollectionDao, TagDao, SearchHistoryDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
