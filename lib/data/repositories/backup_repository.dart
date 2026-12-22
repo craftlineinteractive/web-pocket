@@ -14,6 +14,11 @@ abstract interface class BackupRepository {
   /// collection references become unfiled. Any failure writes nothing.
   Future<BackupImportSummary> importJson(String json);
 
+  /// Imports an already validated backup in one transaction (Merge).
+  /// The UI validates with `compute(validateBackupJson, json)` off the UI
+  /// thread and passes the result here so parsing runs once.
+  Future<BackupImportSummary> importValidated(ValidatedBackup backup);
+
   /// Deletes items, item tags, tags, collections and search history in one
   /// transaction. Settings are not touched.
   Future<void> deleteAllData();

@@ -116,7 +116,11 @@ class DriftBackupRepository implements BackupRepository {
 
   @override
   Future<BackupImportSummary> importJson(String json) async {
-    final ValidatedBackup backup = validateBackupJson(json);
+    return importValidated(validateBackupJson(json));
+  }
+
+  @override
+  Future<BackupImportSummary> importValidated(ValidatedBackup backup) {
     return _db.transaction<BackupImportSummary>(() async {
       final List<CollectionRow> existingCollections =
           await _db.select(_db.collections).get();
