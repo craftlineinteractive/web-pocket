@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../app/providers/share_providers.dart';
 import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -22,7 +23,10 @@ import '../../../data/models/collection_summary.dart';
 import '../../../data/models/item_type.dart';
 import '../../../data/models/new_item.dart';
 import '../../../data/models/saved_item.dart';
+import '../../../data/share/share_in_gateway.dart';
+import '../../../data/share/shared_text_parser.dart';
 import '../../collections/providers/collections_providers.dart';
+import '../../share/providers/share_in_session.dart';
 import '../providers/save_item_controller.dart';
 import 'widgets/content_type_picker_sheet.dart';
 import 'widgets/save_collection_section.dart';
@@ -33,6 +37,7 @@ import 'widgets/save_options_card.dart';
 import 'widgets/save_type_selector.dart';
 
 part 'save_form_actions.dart';
+part 'save_form_share_in.dart';
 
 /// S06 form used for both create and edit (INVENTED C2: edit mode reuses the
 /// same layout; the type selector is hidden and the type cannot change).
@@ -41,12 +46,14 @@ class SaveForm extends ConsumerStatefulWidget {
     this.initialItem,
     this.preselectedCollectionId,
     this.tabIndex,
+    this.shareIn,
     super.key,
   });
 
   final SavedItem? initialItem;
   final String? preselectedCollectionId;
   final ValueNotifier<int>? tabIndex;
+  final ShareInSession? shareIn;
 
   @override
   ConsumerState<SaveForm> createState() => _SaveFormState();
@@ -68,6 +75,7 @@ class _SaveFormState extends ConsumerState<SaveForm> {
   String? _descError;
   String _initial = '';
   bool _saved = false;
+  int _appliedRevision = 0;
 
   bool get _isEdit => widget.initialItem != null;
 
@@ -75,22 +83,26 @@ class _SaveFormState extends ConsumerState<SaveForm> {
   void initState() {
     super.initState();
     final SavedItem? item = widget.initialItem;
-    _segment = item == null
-        ? 0
-        : item.type == ItemType.note
-        ? 1
-        : item.type == ItemType.custom
-        ? 2
-        : 0;
-    _type = item?.type ?? ItemType.website;
-    _collectionId = item?.collectionId ?? widget.preselectedCollectionId;
-    _favorite = item?.isFavorite ?? false;
-    _tagNames = item == null
-        ? <String>[]
-        : item.tags.map((tag) => tag.name).toList();
-    _urlController = TextEditingController(text: item?.url ?? '');
-    _titleController = TextEditingController(text: item?.title ?? '');
-    _descController = TextEditingController(text: item?.description ?? '');
+    if (widget.shareIn != null) {
+      _initShareIn();
+    } else {
+      _segment = item == null
+          ? 0
+          : item.type == ItemType.note
+          ? 1
+          : item.type == ItemType.custom
+          ? 2
+          : 0;
+      _type = item?.type ?? ItemType.website;
+      _collectionId = item?.collectionId ?? widget.preselectedCollectionId;
+      _favorite = item?.isFavorite ?? false;
+      _tagNames = item == null
+          ? <String>[]
+          : item.tags.map((tag) => tag.name).toList();
+      _urlController = TextEditingController(text: item?.url ?? '');
+      _titleController = TextEditingController(text: item?.title ?? '');
+      _descController = TextEditingController(text: item?.description ?? '');
+    }
     _urlController.addListener(_onFieldChanged);
     _titleController.addListener(_onFieldChanged);
     _descController.addListener(_onFieldChanged);
@@ -118,40 +130,11 @@ class _SaveFormState extends ConsumerState<SaveForm> {
 
   bool get _dirty => _snapshot() != _initial;
 
-  void _refresh(VoidCallback fn) => setState(fn);
-
-  void _onFieldChanged() {
-    if (!mounted) return;
-    setState(() {
-      if (_segment == 0 && !_typeTouched) {
-        _type = detectItemTypeFromUrl(_urlController.text);
-      }
-      if (_urlError != null) _urlError = null;
-    });
+  void _refresh(VoidCallback fn) {
+    setState(fn);
+    _reportEdited();
   }
 
-  void _selectSegment(int index) {
-    setState(() {
-      _segment = index;
-      _urlError = null;
-      _titleError = null;
-      _typeTouched = false;
-      if (index == 1) _type = ItemType.note;
-      if (index == 2) _type = ItemType.custom;
-      if (index == 0) _type = detectItemTypeFromUrl(_urlController.text);
-    });
-  }
-
-  void _showError(ValidationException error) {
-    if (!mounted) return;
-    setState(() {
-      if (error.field == 'url') _urlError = messageForError(error);
-      if (error.field == 'title') _titleError = messageForError(error);
-      if (error.field == 'description' || error.field == 'tag') {
-        _descError = messageForError(error);
-      }
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -170,10 +153,30 @@ class _SaveFormState extends ConsumerState<SaveForm> {
     final bool showLink = _segment != 1;
     final double textScale = MediaQuery.textScalerOf(context).scale(1.0);
 
+    if (_isShareIn) {
+      ref.listen<ShareInSessionState?>(shareInSessionProvider, (
+        _,
+        ShareInSessionState? next,
+      ) {
+        final ShareInSession? session = widget.shareIn;
+        if (session == null || next == null || next.id != session.id) {
+          return;
+        }
+        if (next.revision != _appliedRevision) {
+          _appliedRevision = next.revision;
+          _applySharedContent(next.content);
+        }
+      });
+    }
+
     return PopScope(
-      canPop: !_dirty || _saved,
+      canPop: !_isShareIn && (!_dirty || _saved),
       onPopInvokedWithResult: (bool didPop, Object? result) {
         if (didPop || _saved || submitting) return;
+        if (_isShareIn) {
+          _handleShareInBack();
+          return;
+        }
         _confirmDiscard();
       },
       child: Scaffold(
@@ -243,7 +246,7 @@ class _SaveFormState extends ConsumerState<SaveForm> {
                               context,
                             );
                         if (created != null && mounted) {
-                          setState(() => _collectionId = created.id);
+                          _refresh(() => _collectionId = created.id);
                         }
                       },
                     ),
@@ -251,10 +254,10 @@ class _SaveFormState extends ConsumerState<SaveForm> {
                     SaveOptionsCard(
                       favorite: _favorite,
                       onFavoriteChanged: (bool value) =>
-                          setState(() => _favorite = value),
+                          _refresh(() => _favorite = value),
                       tags: _tagNames,
                       onRemoveTag: (String tag) =>
-                          setState(() => _tagNames.remove(tag)),
+                          _refresh(() => _tagNames.remove(tag)),
                       onAddTagTap: _editTags,
                     ),
                     const SizedBox(height: AppSpacing.lg),

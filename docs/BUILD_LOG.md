@@ -2270,3 +2270,63 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
   rounded-square masks at 48 and 192 px. Viewed: no clipping, good contrast.
 - **Deviations**: the launcher app drawer was opened with the `KEYCODE_ALL_APPS`
   key event because swipe gestures did not open it in this emulator image.
+
+### C5 Commit 6 - `ff688e5` `feat(share): native share-in channel, gateway and parser`
+
+- **Files**: `android/app/src/main/AndroidManifest.xml` (ACTION_SEND +
+  DEFAULT + `text/plain` intent-filter),
+  `android/app/src/main/kotlin/com/craftlineinteractive/webpocket/MainActivity.kt`,
+  `lib/data/share/{share_in_gateway,shared_text_parser}.dart`,
+  `lib/data/services/share_in_channel_gateway.dart`,
+  `lib/app/providers/share_providers.dart`.
+- **Native**: method channel `web_pocket/share_in`: `getInitialShare` returns
+  `{text, subject}` or null once (pending cleared); `onNewIntent` pushes
+  `shareReceived`; `finishShare` calls `moveTaskToBack(true)`. Each share
+  intent is consumed once (extras removed, action changed to MAIN, type
+  cleared) so rotation/recreate/resume cannot re-deliver it. Other actions,
+  non-text/plain types and empty text are ignored. Text is capped at 20,000
+  chars. `launchMode=singleTop` is unchanged.
+- **Parser**: pure Dart `SharedTextParser` and `ParsedSharedText`; FIRST
+  http/https URL, trailing punctuation trimmed, original URL kept and
+  normalized copy for duplicate checks; subject/rest text rules; 200/2000
+  truncation; no URL -> note.
+- **Deviations**: images, files and `ACTION_SEND_MULTIPLE` are not supported
+  (NEEDS DECISION). Truncation is silent (tests assert lengths).
+
+### C5 Commit 7 - `feat(share): share-in mode on S06 and navigation handling`
+
+- **Files**: `lib/app/app.dart` (global `appNavigatorKey`, lifecycle observer,
+  coordinator start after first frame),
+  `lib/app/share/share_in_coordinator.dart`,
+  `lib/app/providers/share_in_providers.dart`,
+  `lib/features/share/providers/share_in_session.dart`,
+  `lib/features/save/presentation/save_content_screen.dart`,
+  `lib/features/save/presentation/save_form.dart`,
+  `lib/features/save/presentation/save_form_actions.dart`,
+  `lib/features/save/presentation/save_form_share_in.dart` (new part).
+- **Flow**: share-in opens S06 prefilled through the existing route, type
+  preselected and changeable, collection empty, Save/Cancel as today.
+  Untouched share-in closes with no discard dialog; an edited one keeps the
+  discard confirm.
+- **Foreground rule**: cold-start or background shares push S06 over the shell
+  and closing it pops S06 then calls `finishShare()` (task moves to the back).
+  Shares that arrive while the app is in the foreground push S06 over the
+  current screen and close back to that screen without `finishShare()`. The
+  foreground state is the lifecycle state seen when the event arrives
+  (`AppLifecycleState.resumed` = foreground); the launch share is always
+  treated as background.
+- **Two intents in a row**: if the open share-in S06 is untouched the content
+  is replaced on the same route (revision counter); if edited a new S06 is
+  pushed on top. An identical intent (same text and subject) within 1 second
+  is ignored. Events before the navigator exists are queued and flushed on the
+  first frame.
+- **Rule for future batches**: keep this definition unless a later batch asks
+  to change it.
+- **Emulator smoke (debug)**: cold share via
+  `am start -a android.intent.action.SEND -t text/plain --es ...` opened S06
+  with the URL prefilled; warm share triggered `onNewIntent` and delivered the
+  intent once. One transient cold-start attempt launched from a stale launcher
+  app-drawer state was superseded by a SystemUI empty-intent launch; a clean
+  force-stop + share launch worked (logged and re-checked in the final
+  emulator pass).
+- **Deviations**: none.

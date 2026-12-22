@@ -1,6 +1,39 @@
 part of 'save_form.dart';
 
 extension _SaveFormActions on _SaveFormState {
+  void _onFieldChanged() {
+    if (!mounted) return;
+    _refresh(() {
+      if (_segment == 0 && !_typeTouched) {
+        _type = detectItemTypeFromUrl(_urlController.text);
+      }
+      if (_urlError != null) _urlError = null;
+    });
+  }
+
+  void _selectSegment(int index) {
+    _refresh(() {
+      _segment = index;
+      _urlError = null;
+      _titleError = null;
+      _typeTouched = false;
+      if (index == 1) _type = ItemType.note;
+      if (index == 2) _type = ItemType.custom;
+      if (index == 0) _type = detectItemTypeFromUrl(_urlController.text);
+    });
+  }
+
+  void _showError(ValidationException error) {
+    if (!mounted) return;
+    _refresh(() {
+      if (error.field == 'url') _urlError = messageForError(error);
+      if (error.field == 'title') _titleError = messageForError(error);
+      if (error.field == 'description' || error.field == 'tag') {
+        _descError = messageForError(error);
+      }
+    });
+  }
+
   Future<void> _paste() async {
     final ClipboardData? data = await Clipboard.getData('text/plain');
     final String text = (data?.text ?? '').trim();
@@ -128,6 +161,10 @@ extension _SaveFormActions on _SaveFormState {
     // A null result means a submit was already running (double tap): the
     // first submit owns the navigation and the feedback message.
     if (!mounted || saved == null) return;
+    if (_isShareIn) {
+      await _closeShareIn(savedMessage: SaveStrings.saveSavedMessage);
+      return;
+    }
     _refresh(() => _saved = true);
     Navigator.of(context).pop();
     AppFeedback.showOn(

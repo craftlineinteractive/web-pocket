@@ -9,6 +9,7 @@ import '../../../core/widgets/app_back_header.dart';
 import '../../../core/widgets/async_state_view.dart';
 import '../../../data/models/saved_item.dart';
 import '../../library/providers/library_providers.dart';
+import '../../share/providers/share_in_session.dart';
 import 'save_form.dart';
 
 /// S06 - Save Content (create) and INVENTED edit mode (prefilled form).
@@ -21,18 +22,23 @@ class SaveContentScreen extends ConsumerWidget {
     this.preselectedCollectionId,
     this.itemId,
     this.tabIndex,
+    this.shareIn,
     super.key,
   });
 
   final String? preselectedCollectionId;
   final String? itemId;
   final ValueNotifier<int>? tabIndex;
+  final ShareInSession? shareIn;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (itemId == null) {
       return SaveForm(
-        preselectedCollectionId: preselectedCollectionId,
+        preselectedCollectionId: shareIn == null
+            ? preselectedCollectionId
+            : null,
+        shareIn: shareIn,
         tabIndex: tabIndex,
       );
     }
