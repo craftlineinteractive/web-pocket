@@ -2330,3 +2330,33 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
   force-stop + share launch worked (logged and re-checked in the final
   emulator pass).
 - **Deviations**: none.
+
+### C5 Commit 8 - `4c15b05` `feat(share): share-out for items and collections`
+
+- **Files**: `lib/data/share/share_out_gateway.dart` (new pure Dart
+  interface), `lib/data/services/share_plus_share_out_gateway.dart` (new
+  `share_plus` implementation), `lib/data/share/share_out_text.dart` (new
+  pure text builders), `lib/app/providers/share_providers.dart`
+  (`shareOutGatewayProvider`), `lib/core/constants/strings/share_strings.dart`
+  (new, exported from `app_strings.dart`), `lib/core/widgets/item_action_menu.dart`,
+  `lib/features/library/presentation/widgets/content_actions_row.dart`,
+  `lib/features/library/presentation/content_details_screen.dart`,
+  `lib/features/collections/presentation/widgets/collection_details_body.dart`,
+  `lib/features/collections/presentation/collection_details_screen.dart`.
+- **Item text**: link-type items (website, social, video, image, article) share
+  `Title
+URL`; notes and custom items share `Title
+Description`; when the
+  second line is empty only the title is shared. Subject = title.
+- **Collection text** (S04 Share, all items not the filtered list): first line
+  is the collection name, then up to 50 lines `- Title (URL)` (URL only when
+  present), then `+N more` when truncated. Empty collection: no items, so the
+  S04 Share button shows AppFeedback `Nothing to share yet` and does not open
+  the share sheet (the builder itself returns just the name).
+- **Subject for collections**: collection name (INVENTED; spec defines only
+  the item subject).
+- **Wiring**: item action menu Share, S05 Share button and S04 collection
+  Share all call `shareOutGatewayProvider`; any failure shows AppFeedback
+  `Could not share.` (INVENTED copy).
+- **TODO(logic)**: three C5 share markers removed; no C5 share stubs remain.
+- **Deviations**: none.
