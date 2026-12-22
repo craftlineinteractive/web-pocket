@@ -2240,3 +2240,33 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
 - **Backup sheet**: added `settingsBackupFileNotice` — the backup file is
   plain, unencrypted JSON with all saved content and must be stored safely.
 - **Deviations**: the plural unit test is added in Commit 9.
+
+### C5 Commit 5 - `02100f1` `feat(icon): add app icon, adaptive foreground and launcher assets`
+
+- **Files**: `assets/icon/app_icon.png` (moved from `assets/web-pocket.png`),
+  `assets/icon/app_icon_foreground.png`,
+  `tools/generate_icon_assets.py`, `docs/icon_preview/icon_preview.png`,
+  `pubspec.yaml` (`flutter_launcher_icons` config),
+  `android/app/src/main/res/{mipmap-*/ic_launcher.png,
+  mipmap-anydpi-v26/ic_launcher.xml,drawable-*/ic_launcher_foreground.png,
+  values/colors.xml}`.
+- **Source inspection**: 1254x1254 RGB PNG, no alpha. Solid cream background;
+  sampled edge color `#FBF8ED`. Artwork is not full-bleed (non-background bbox
+  x 157-978, y 208-1043), so the adaptive background uses the sampled edge
+  color and the scaled artwork blends into it.
+- **Foreground**: `tools/generate_icon_assets.py` (PIL, not shipped) scales the
+  source to 62% of a transparent 1024x1024 canvas, centered. The adaptive XML
+  uses `adaptive_icon_foreground_inset: 0` so the padding is not doubled.
+- **Monochrome**: skipped. The source has no alpha channel and is multi-color
+  on an opaque background, so a clean single-color silhouette is not possible.
+- **Legacy icons**: flutter_launcher_icons overwrote all five
+  `mipmap-*/ic_launcher.png` default Flutter icons.
+- **Emulator**: debug APK installed; viewed home screen and app drawer in light
+  and dark mode, and the Android 12 splash in light and dark (white/black
+  window with the adaptive icon). No clipping; artwork sits inside the safe
+  circle. The launcher has no light wallpaper installed, so the wallpaper was
+  the stock dark blue one; light and dark system mode were both checked.
+- **Preview**: `docs/icon_preview/icon_preview.png` shows circle, squircle and
+  rounded-square masks at 48 and 192 px. Viewed: no clipping, good contrast.
+- **Deviations**: the launcher app drawer was opened with the `KEYCODE_ALL_APPS`
+  key event because swipe gestures did not open it in this emulator image.
