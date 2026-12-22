@@ -2221,3 +2221,22 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
 - **Test update**: the item action menu test now uses `item-06` (note without
   URL) for the no-URL case. Unit tests for the rule are added in Commit 9.
 - **Deviations**: none.
+
+### C5 Commit 4 - `20b2fe4` `fix(ui): plural helper and backup file notice`
+
+- **Files**: `lib/core/utils/plural.dart` (new), `lib/core/constants/strings/
+  {saved,save,shared,settings}_strings.dart`,
+  `lib/core/widgets/{collection_card,collection_picker_sheet}.dart`,
+  `lib/features/library/presentation/widgets/saved_list_toolbar.dart`,
+  `lib/features/save/presentation/widgets/save_collection_section.dart`,
+  `lib/features/collections/presentation/widgets/{collection_cover_card,
+  collection_grid_card,collection_items_toolbar,collection_stats_strip}.dart`,
+  `lib/features/settings/presentation/widgets/backup_sheet.dart`.
+- **Plural helper**: `pluralCount(count, singular, plural)` returns
+  `1 item` and `N items`. All count labels (saved rows, collection cards,
+  cover card, pickers, stats strip, toolbars, semantics) now use it.
+  The remaining raw `$collectionCount` is a standalone number pill on S03
+  with no unit word.
+- **Backup sheet**: added `settingsBackupFileNotice` — the backup file is
+  plain, unencrypted JSON with all saved content and must be stored safely.
+- **Deviations**: the plural unit test is added in Commit 9.
