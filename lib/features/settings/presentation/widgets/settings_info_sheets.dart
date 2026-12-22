@@ -86,8 +86,9 @@ class _FactRow extends StatelessWidget {
 class PrivacySheet extends StatelessWidget {
   const PrivacySheet({super.key});
 
-  static Future<void> show(BuildContext context) =>
-      _showSheet<void>(context, const PrivacySheet());
+  /// Resolves with `true` when the empty privacy policy row was tapped.
+  static Future<bool?> show(BuildContext context) =>
+      _showSheet<bool>(context, const PrivacySheet());
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +113,10 @@ class PrivacySheet extends StatelessWidget {
           icon: AppIcons.cloudUpload,
           text: SettingsStrings.settingsPrivacyFactBackup,
         ),
+        const _FactRow(
+          icon: AppIcons.openInNew,
+          text: SettingsStrings.settingsPrivacyFactExternal,
+        ),
         const SizedBox(height: AppSpacing.xs),
         SettingsActionRow(
           icon: AppIcons.description,
@@ -121,7 +126,7 @@ class PrivacySheet extends StatelessWidget {
               : SettingsStrings.settingsNotAvailable,
           onTap: hasPolicy
               ? () => openExternalUrl(context, AppConfig.privacyPolicyUrl)
-              : null,
+              : () => Navigator.of(context).pop(true),
         ),
       ],
     );
@@ -180,8 +185,9 @@ class PermissionsSheet extends StatelessWidget {
 class HelpSheet extends StatelessWidget {
   const HelpSheet({super.key});
 
-  static Future<void> show(BuildContext context) =>
-      _showSheet<void>(context, const HelpSheet());
+  /// Resolves with `true` when an empty link row was tapped.
+  static Future<bool?> show(BuildContext context) =>
+      _showSheet<bool>(context, const HelpSheet());
 
   @override
   Widget build(BuildContext context) {
@@ -199,7 +205,7 @@ class HelpSheet extends StatelessWidget {
               : SettingsStrings.settingsNotAvailable,
           onTap: hasHelp
               ? () => openExternalUrl(context, AppConfig.helpUrl)
-              : null,
+              : () => Navigator.of(context).pop(true),
         ),
         SettingsActionRow(
           icon: AppIcons.feedback,
@@ -209,7 +215,7 @@ class HelpSheet extends StatelessWidget {
               : SettingsStrings.settingsNotAvailable,
           onTap: hasEmail
               ? () => openExternalUrl(context, AppConfig.supportEmailUri)
-              : null,
+              : () => Navigator.of(context).pop(true),
         ),
       ],
     );
@@ -220,8 +226,9 @@ class HelpSheet extends StatelessWidget {
 class FeedbackSheet extends StatelessWidget {
   const FeedbackSheet({super.key});
 
-  static Future<void> show(BuildContext context) =>
-      _showSheet<void>(context, const FeedbackSheet());
+  /// Resolves with `true` when the empty email row was tapped.
+  static Future<bool?> show(BuildContext context) =>
+      _showSheet<bool>(context, const FeedbackSheet());
 
   @override
   Widget build(BuildContext context) {
@@ -242,7 +249,7 @@ class FeedbackSheet extends StatelessWidget {
               : SettingsStrings.settingsNotAvailable,
           onTap: hasEmail
               ? () => openExternalUrl(context, AppConfig.supportEmailUri)
-              : null,
+              : () => Navigator.of(context).pop(true),
         ),
       ],
     );

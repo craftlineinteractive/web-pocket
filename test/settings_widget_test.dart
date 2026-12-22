@@ -277,6 +277,26 @@ void main() {
     await dismissSnackBars(tester);
   });
 
+  testWidgets('clear cache reports honestly when the cache is empty', (
+    WidgetTester tester,
+  ) async {
+    storageRepo.snapshot = StorageSnapshot(
+      dbFileBytes: storageRepo.snapshot.dbFileBytes,
+      walBytes: storageRepo.snapshot.walBytes,
+      shmBytes: storageRepo.snapshot.shmBytes,
+      cacheBytes: 0,
+      itemCount: storageRepo.snapshot.itemCount,
+      collectionCount: storageRepo.snapshot.collectionCount,
+      tagCount: storageRepo.snapshot.tagCount,
+    );
+    await pumpSettings(tester);
+    await tapRow(tester, 'Clear Cache');
+    expect(find.text('Clear cache?'), findsNothing);
+    expect(find.text('Cache is already empty.'), findsOneWidget);
+    expect(storageRepo.clearCount, 0);
+    await dismissSnackBars(tester);
+  });
+
   testWidgets('delete all data confirms, wipes tables and refreshes', (
     WidgetTester tester,
   ) async {
@@ -306,8 +326,9 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Not available yet'), findsOneWidget);
-    await tester.tap(find.byTooltip('Close dialog'));
-    await tester.pumpAndSettle();
+    await tapRow(tester, 'Privacy policy');
+    expect(find.text('Not available yet'), findsOneWidget);
+    await dismissSnackBars(tester);
 
     await tapRow(tester, 'Permissions');
     expect(
@@ -322,13 +343,15 @@ void main() {
     expect(find.text('Help center'), findsOneWidget);
     expect(find.text('Email support'), findsOneWidget);
     expect(find.text('Not available yet'), findsNWidgets(2));
-    await tester.tap(find.byTooltip('Close dialog'));
-    await tester.pumpAndSettle();
+    await tapRow(tester, 'Help center');
+    expect(find.text('Not available yet'), findsOneWidget);
+    await dismissSnackBars(tester);
 
     await tapRow(tester, 'Send Feedback');
     expect(find.text('Not available yet'), findsOneWidget);
-    await tester.tap(find.byTooltip('Close dialog'));
-    await tester.pumpAndSettle();
+    await tapRow(tester, 'Email support');
+    expect(find.text('Not available yet'), findsOneWidget);
+    await dismissSnackBars(tester);
 
     await tapRow(tester, 'About');
     expect(find.text('Application'), findsOneWidget);
@@ -455,32 +478,38 @@ void main() {
         }
       }
     }
-    // Sheets at the smallest size and largest text scale in both themes.
+    // Every new sheet at every required size, scale and theme.
     for (final Brightness brightness in Brightness.values) {
-      await pumpSettings(
-        tester,
-        size: const Size(360, 640),
-        textScale: 1.3,
-        brightness: brightness,
-      );
-      for (final String row in <String>[
-        'Storage Management',
-        'Backup & Restore',
-        'Data Management',
-        'Privacy',
-        'Permissions',
-        'Help & Support',
-        'Send Feedback',
-        'About',
-      ]) {
-        await tapRow(tester, row);
-        expect(
-          tester.takeException(),
-          isNull,
-          reason: 'sheet "$row" overflow ${brightness.name}',
-        );
-        await tester.tap(find.byTooltip('Close dialog'));
-        await tester.pumpAndSettle();
+      for (final Size size in sizes) {
+        for (final double scale in <double>[1.0, 1.3]) {
+          await pumpSettings(
+            tester,
+            size: size,
+            textScale: scale,
+            brightness: brightness,
+          );
+          for (final String row in <String>[
+            'Storage Management',
+            'Backup & Restore',
+            'Data Management',
+            'Privacy',
+            'Permissions',
+            'Help & Support',
+            'Send Feedback',
+            'About',
+          ]) {
+            await tapRow(tester, row);
+            expect(
+              tester.takeException(),
+              isNull,
+              reason:
+                  'sheet "$row" overflow at $size scale $scale '
+                  '${brightness.name}',
+            );
+            await tester.tap(find.byTooltip('Close dialog'));
+            await tester.pumpAndSettle();
+          }
+        }
       }
     }
   });

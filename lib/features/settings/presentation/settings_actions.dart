@@ -98,6 +98,10 @@ extension _SettingsActions on _SettingsScreenState {
       final StorageRepository storage = ref.read(storageRepositoryProvider);
       final StorageSnapshot before = await storage.read();
       if (!mounted) return;
+      if (before.cacheBytes == 0) {
+        AppFeedback.show(context, SettingsStrings.settingsClearCacheEmpty);
+        return;
+      }
       final bool confirmed = await ConfirmDialog.show(
         context,
         title: SettingsStrings.settingsClearCacheConfirmTitle,
@@ -151,13 +155,28 @@ extension _SettingsActions on _SettingsScreenState {
     }
   }
 
-  Future<void> _openPrivacy() => PrivacySheet.show(context);
+  Future<void> _openPrivacy() async {
+    final bool? unavailable = await PrivacySheet.show(context);
+    if (unavailable == true && mounted) {
+      AppFeedback.show(context, SettingsStrings.settingsNotAvailable);
+    }
+  }
 
   Future<void> _openPermissions() => PermissionsSheet.show(context);
 
-  Future<void> _openHelp() => HelpSheet.show(context);
+  Future<void> _openHelp() async {
+    final bool? unavailable = await HelpSheet.show(context);
+    if (unavailable == true && mounted) {
+      AppFeedback.show(context, SettingsStrings.settingsNotAvailable);
+    }
+  }
 
-  Future<void> _openFeedback() => FeedbackSheet.show(context);
+  Future<void> _openFeedback() async {
+    final bool? unavailable = await FeedbackSheet.show(context);
+    if (unavailable == true && mounted) {
+      AppFeedback.show(context, SettingsStrings.settingsNotAvailable);
+    }
+  }
 
   Future<void> _rateApp() => openExternalUrl(context, AppConfig.playStoreUrl);
 

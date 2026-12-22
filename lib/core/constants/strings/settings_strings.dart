@@ -111,6 +111,7 @@ abstract final class SettingsStrings {
   static String settingsClearCacheConfirmBody(String size) =>
       'Temporary files ($size) will be removed. Your saved content is not affected.';
   static const String settingsClearCacheConfirmAction = 'Clear';
+  static const String settingsClearCacheEmpty = 'Cache is already empty.';
   static const String settingsClearCacheDone = 'Cache cleared.';
   static const String settingsClearCacheFailed =
       'Could not clear all cached files.';
@@ -121,7 +122,7 @@ abstract final class SettingsStrings {
   static const String settingsDataManagementDeleteAction = 'Delete All Data';
   static const String settingsDataManagementDeleteTitle = 'Delete all data?';
   static const String settingsDataManagementDeleteBody =
-      'This permanently deletes all saved items, collections, tags and search history from this device. This cannot be undone.';
+      'This permanently deletes all saved items, collections, tags and search history from this device. This cannot be undone. Export a backup first if you want to keep your data.';
   static const String settingsDataManagementDeleteConfirm = 'Delete All';
   static const String settingsDataManagementDeleted = 'All data deleted.';
   static const String settingsDataManagementDeleteFailed =
@@ -143,6 +144,8 @@ abstract final class SettingsStrings {
       'The app does not request the Android Internet permission and makes no network requests.';
   static const String settingsPrivacyFactBackup =
       'A backup is written only to the file location you choose in the system file picker.';
+  static const String settingsPrivacyFactExternal =
+      'Opening a saved item or a support link hands it to another app.';
   static const String settingsPrivacyPolicyLabel = 'Privacy policy';
   static const String settingsPermissionsNote =
       'Web Pocket requests no Android permissions.';

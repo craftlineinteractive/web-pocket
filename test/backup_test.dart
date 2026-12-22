@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:drift/drift.dart' show DatabaseConnection;
+import 'package:drift/drift.dart' show DatabaseConnection, OrderingTerm;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:webpocket/data/backup/backup_models.dart';
@@ -252,6 +252,68 @@ void main() {
         exportedAt: DateTime.utc(2026, 12, 22, 12),
       );
       expect(jsonDecode(json2), jsonDecode(json));
+    });
+
+    test('exports an empty library with empty arrays', () async {
+      final String json = await repo.exportJson(appVersion: '0.1.0');
+      final Map<String, dynamic> root = jsonDecode(json) as Map<String, dynamic>;
+      expect(root['format'], kBackupFormat);
+      expect(root['collections'], isEmpty);
+      expect(root['tags'], isEmpty);
+      expect(root['items'], isEmpty);
+      final BackupImportSummary summary = await repo.importJson(json);
+      expect(summary.added, 0);
+      expect(await countItems(), 0);
+    });
+
+    test('export, wipe, import restores the exact library', () async {
+      await seedSampleData(db, now: DateTime.utc(2026, 12, 20, 10));
+      final List<ItemRow> before = await (db.select(db.items)
+            ..orderBy([(t) => OrderingTerm.asc(t.id)]))
+          .get();
+      final List<CollectionRow> collectionsBefore = await (db.select(
+        db.collections,
+      )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+      final List<ItemTagRow> linksBefore = await (db.select(db.itemTags)
+            ..orderBy([
+              (t) => OrderingTerm.asc(t.itemId),
+              (t) => OrderingTerm.asc(t.tagId),
+            ]))
+          .get();
+      final String json = await repo.exportJson(appVersion: '0.1.0');
+
+      await repo.deleteAllData();
+      expect(await countItems(), 0);
+      final BackupImportSummary summary = await repo.importJson(json);
+      expect(summary.added, before.length);
+      expect(summary.collectionsCreated, collectionsBefore.length);
+
+      final List<ItemRow> after = await (db.select(db.items)
+            ..orderBy([(t) => OrderingTerm.asc(t.id)]))
+          .get();
+      expect(after.length, before.length);
+      for (int i = 0; i < before.length; i++) {
+        expect(after[i].id, before[i].id);
+        expect(after[i].title, before[i].title);
+        expect(after[i].url, before[i].url);
+        expect(after[i].type, before[i].type);
+        expect(after[i].createdAt, before[i].createdAt);
+        expect(after[i].updatedAt, before[i].updatedAt);
+        expect(after[i].isFavorite, before[i].isFavorite);
+        expect(after[i].collectionId, before[i].collectionId);
+        expect(after[i].description, before[i].description);
+      }
+      final List<ItemTagRow> linksAfter = await (db.select(db.itemTags)
+            ..orderBy([
+              (t) => OrderingTerm.asc(t.itemId),
+              (t) => OrderingTerm.asc(t.tagId),
+            ]))
+          .get();
+      expect(linksAfter.length, linksBefore.length);
+      for (int i = 0; i < linksBefore.length; i++) {
+        expect(linksAfter[i].itemId, linksBefore[i].itemId);
+        expect(linksAfter[i].tagId, linksBefore[i].tagId);
+      }
     });
 
     test('merge into the same library is idempotent', () async {
