@@ -182,7 +182,6 @@ BackupItem? _item(Object? raw) {
   }
   if (type == null) return null;
 
-  final bool requiresUrl = type != ItemType.note && type != ItemType.custom;
   final Object? rawUrl = raw['url'];
   final Object? rawSource = raw['source'];
   final Object? rawDesc = raw['description'];
@@ -202,7 +201,9 @@ BackupItem? _item(Object? raw) {
   final String? description;
   final List<String> tagNames;
   try {
-    url = validateUrl(rawUrl as String?, required: requiresUrl);
+    // The URL is optional for every type: saved image rows can have no URL,
+    // and titles of link types still need either a title or a URL host.
+    url = validateUrl(rawUrl as String?, required: false);
     resolvedTitle = validateItemTitle(
       rawTitle: title,
       type: type,

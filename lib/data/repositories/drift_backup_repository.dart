@@ -168,7 +168,7 @@ class DriftBackupRepository implements BackupRepository {
         for (final TagRow t in existingTags) t.id,
       };
       int tagsCreated = 0;
-      Future<String> resolveTag(String name) async {
+      Future<String> ensureTag(String name) async {
         final String lower = name.toLowerCase();
         final String? existing = tagByLowerName[lower];
         if (existing != null) return existing;
@@ -205,33 +205,51 @@ class DriftBackupRepository implements BackupRepository {
         tagsCreated++;
       }
 
+      // Create every tag referenced by an item before the item rows, so the
+      // item pass needs no awaits and can insert in one batch.
+      for (final BackupItem item in backup.items) {
+        for (final String name in item.tagNames) {
+          await ensureTag(name);
+        }
+      }
+
       final Set<String> existingItemIds = <String>{
         for (final ItemRow i in existingItems) i.id,
       };
-      int added = 0;
+      // The database keeps normalized URLs unique. An item whose URL already
+      // exists (in the library or earlier in the same file) is a duplicate,
+      // not an error: skip it instead of failing the whole transaction.
+      final Set<String> existingUrls = <String>{
+        for (final ItemRow i in existingItems)
+          if (i.normalizedUrl != null) i.normalizedUrl!,
+      };
       int skippedDuplicates = 0;
+      final List<ItemsCompanion> itemRows = <ItemsCompanion>[];
+      final List<ItemTagsCompanion> itemTagRows = <ItemTagsCompanion>[];
       for (final BackupItem item in backup.items) {
         if (existingItemIds.contains(item.id)) {
           skippedDuplicates++;
           continue;
         }
+        final String? normalized = item.url == null
+            ? null
+            : normalizeUrl(item.url!);
+        if (normalized != null && existingUrls.contains(normalized)) {
+          skippedDuplicates++;
+          continue;
+        }
         existingItemIds.add(item.id);
+        if (normalized != null) existingUrls.add(normalized);
         final String? collectionId = item.collectionId == null
             ? null
             : collectionIdMap[item.collectionId];
-        final List<String> tagIds = <String>[];
-        for (final String name in item.tagNames) {
-          tagIds.add(await resolveTag(name));
-        }
-        await _db.into(_db.items).insert(
+        itemRows.add(
           ItemsCompanion.insert(
             id: item.id,
             type: item.type,
             title: item.title,
             url: Value<String?>(item.url),
-            normalizedUrl: Value<String?>(
-              item.url == null ? null : normalizeUrl(item.url!),
-            ),
+            normalizedUrl: Value<String?>(normalized),
             source: Value<String?>(item.source),
             description: Value<String?>(item.description),
             collectionId: Value<String?>(collectionId),
@@ -241,16 +259,45 @@ class DriftBackupRepository implements BackupRepository {
             thumbnailKey: Value<String?>(item.thumbnailKey),
           ),
         );
-        if (tagIds.isNotEmpty) {
-          await _db.batch((Batch batch) {
-            batch.insertAll(_db.itemTags, <ItemTagsCompanion>[
-              for (final String tagId in tagIds)
-                ItemTagsCompanion.insert(itemId: item.id, tagId: tagId),
-            ]);
-          });
+        final Set<String> seenTagIds = <String>{};
+        for (final String name in item.tagNames) {
+          final String tagId = tagByLowerName[name.toLowerCase()]!;
+          if (!seenTagIds.add(tagId)) continue;
+          itemTagRows.add(
+            ItemTagsCompanion.insert(itemId: item.id, tagId: tagId),
+          );
         }
-        added++;
-        debugAfterItemInsert?.call(added);
+      }
+
+      final int added = itemRows.length;
+      if (debugAfterItemInsert == null) {
+        await _db.batch((Batch batch) {
+          batch.insertAll(_db.items, itemRows);
+          if (itemTagRows.isNotEmpty) {
+            batch.insertAll(_db.itemTags, itemTagRows);
+          }
+        });
+      } else {
+        // Test hook path: insert one item at a time and report progress.
+        final Map<String, List<ItemTagsCompanion>> linksByItem =
+            <String, List<ItemTagsCompanion>>{};
+        for (final ItemTagsCompanion link in itemTagRows) {
+          linksByItem
+              .putIfAbsent(link.itemId.value, () => <ItemTagsCompanion>[])
+              .add(link);
+        }
+        for (int i = 0; i < itemRows.length; i++) {
+          final String itemId = itemRows[i].id.value;
+          await _db.into(_db.items).insert(itemRows[i]);
+          final List<ItemTagsCompanion> itemLinks =
+              linksByItem[itemId] ?? const <ItemTagsCompanion>[];
+          if (itemLinks.isNotEmpty) {
+            await _db.batch((Batch batch) {
+              batch.insertAll(_db.itemTags, itemLinks);
+            });
+          }
+          debugAfterItemInsert!(i + 1);
+        }
       }
 
       return BackupImportSummary(
