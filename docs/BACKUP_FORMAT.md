@@ -123,7 +123,9 @@ null), `createdAt` (ISO 8601), `updatedAt` (ISO 8601).
    `validateDescription`, `validateTagNames`). Records that fail are skipped
    and counted in **skipped invalid**; they never crash the import.
    - URLs must be http/https; for example a `javascript:` URL is skipped.
-   - A URL is optional for every item type (saved image rows can have none).
+   - Link-type items (`website`, `social`, `video`, `image`, `article`) require
+     a URL (`requiresUrl(type)`); an item without one is skipped.
+   - Notes and custom items may omit the URL.
    - Duplicate ids inside the file keep the first record; the rest count as
      skipped invalid. Duplicate tag names (case-insensitive) inside the file
      also count as skipped invalid.
@@ -144,9 +146,9 @@ null), `createdAt` (ISO 8601), `updatedAt` (ISO 8601).
 10. Items:
     - An item whose `id` already exists in the library is skipped and counted
       in **skipped duplicates**.
-    - An item whose normalized URL already exists in the library (or earlier
-      in the same file) is skipped and counted in **skipped duplicates**, so
-      the unique normalized-URL index can never fail the transaction.
+    - Import dedupes by item `id` only. Two items with the same URL are both
+      kept (intentional duplicates survive export -> wipe -> import); there is
+      no unique index on `items.normalizedUrl`.
     - A `collectionId` that does not match any collection in the file becomes
       unfiled (`null`).
     - `tagNames` are resolved to tag ids through the case-insensitive tag map.

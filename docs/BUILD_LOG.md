@@ -2360,3 +2360,29 @@ Description`; when the
   `Could not share.` (INVENTED copy).
 - **TODO(logic)**: three C5 share markers removed; no C5 share stubs remain.
 - **Deviations**: none.
+
+### C5 Commit 9 - `30d3e34` `test: add share, parser, plural, icon-free and round-trip tests`
+
+- **Files**: `test/share_test.dart` (new), `test/share_widget_test.dart` (new).
+- **Unit tests (25)**: SharedTextParser (URL only, title + URL, URL in the
+  middle, trailing punctuation, two URLs, no URL, subject, javascript: text,
+  whitespace, over-limit truncation and 20,000 cap, detector types,
+  normalizedUrl tracking params), share-out builders (link, note, custom,
+  title-only, collection 0/1/50/51), `pluralCount`, link-requires-URL rule
+  (requiresUrl, validateUrl, backup validation), and the duplicate-URL backup
+  round trip (two items with the same URL survive export -> deleteAllData ->
+  import; second import adds 0 and skips 2).
+- **Widget tests (14)**: share-in prefilled S06; save then finishShare and no
+  leftover route; cancel untouched share-in finishShare; edited share-in
+  discard confirm then finishShare; queued event before the navigator exists;
+  share while another screen is open returns without finishShare; duplicate
+  intent ignored and edited share-in pushes a new S06; untouched share-in
+  replaced in place; S05 Share gateway text; item action menu Share gateway
+  text for a note; share failure AppFeedback; S04 collection Share text and
+  item count; empty collection feedback without opening the sheet; C5 overflow
+  matrix for S06 share-in and the item action share menu at 360x640, 412x915,
+  411x851, scale 1.0/1.3, light and dark.
+- **Test count**: 236 host tests pass (197 prior + 39 new); `flutter analyze`
+  clean.
+- **Deviations**: none.
+
