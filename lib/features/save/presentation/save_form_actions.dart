@@ -60,7 +60,7 @@ extension _SaveFormActions on _SaveFormState {
     try {
       url = _segment == 1
           ? null
-          : validateUrl(_urlController.text, required: _segment == 0);
+          : validateUrl(_urlController.text, required: requiresUrl(_type));
       resolved = validateItemTitle(
         rawTitle: _titleController.text,
         type: _type,

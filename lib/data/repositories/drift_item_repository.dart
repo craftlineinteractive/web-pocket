@@ -53,9 +53,6 @@ class DriftItemRepository implements ItemRepository {
   final LimitPolicy limitPolicy;
   final Uuid uuid;
 
-  static bool _requiresUrl(ItemType type) =>
-      type != ItemType.note && type != ItemType.custom;
-
   int _nowMs() => clock().toUtc().millisecondsSinceEpoch;
 
   @override
@@ -106,7 +103,7 @@ class DriftItemRepository implements ItemRepository {
   Future<SavedItem> create(NewItem item) async {
     final String? url = validateUrl(
       item.url,
-      required: _requiresUrl(item.type),
+      required: requiresUrl(item.type),
     );
     final ResolvedTitle title = validateItemTitle(
       rawTitle: item.title,
@@ -157,7 +154,7 @@ class DriftItemRepository implements ItemRepository {
     final ItemRow? existing = await _items.findById(update.id);
     if (existing == null) throw NotFoundException(update.id);
     final ItemType type = parseItemType(existing.type);
-    final String? url = validateUrl(update.url, required: _requiresUrl(type));
+    final String? url = validateUrl(update.url, required: requiresUrl(type));
     final ResolvedTitle title = validateItemTitle(
       rawTitle: update.title,
       type: type,

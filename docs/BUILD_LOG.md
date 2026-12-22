@@ -2188,3 +2188,19 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
 - **Decisions**: `material_ui: 1.14.0` exact pin; `share_plus: ^13.3.1`;
   `flutter_launcher_icons: ^0.14.4` under dev_dependencies.
 - **Deviations**: none.
+
+### C5 Commit 2 - `5fc9b82` `fix(backup): keep intentional duplicate URLs on import`
+
+- **Finding**: `items.normalizedUrl` has no UNIQUE index. `items.dart` declares
+  `@TableIndex(name: 'idx_items_normalized_url', ...)` without `unique: true`
+  and `drift_schema_v1.json` records `"unique": false` for that index. The
+  "unique index" failure seen in C4 came from the import's own URL dedupe
+  (`existingUrls` set in `DriftBackupRepository.importValidated`), not from
+  SQLite.
+- **Files**: `lib/data/repositories/drift_backup_repository.dart`,
+  `test/backup_test.dart`.
+- **Decisions**: import now deduplicates by item `id` only; duplicate
+  normalized URLs are imported as separate items. No schema change, no
+  regeneration of `drift_schemas/`.
+- **Deviations**: the round-trip duplicate test is added in Commit 9; the
+  existing duplicate-URL test was updated in this commit so the suite passes.

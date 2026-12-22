@@ -430,8 +430,8 @@ void main() {
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
 
-    // item-04: image without URL, filed in a collection, not favorite.
-    await pumpScreen(tester, const ContentDetailsScreen(itemId: 'item-04'));
+    // item-06: note without URL, filed in a collection, not favorite.
+    await pumpScreen(tester, const ContentDetailsScreen(itemId: 'item-06'));
     await ensureAndTap(tester, find.byTooltip('Item actions'));
     expect(find.text('Open Content'), findsNothing);
     expect(find.text('Remove from Collection'), findsOneWidget);

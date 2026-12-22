@@ -201,9 +201,8 @@ BackupItem? _item(Object? raw) {
   final String? description;
   final List<String> tagNames;
   try {
-    // The URL is optional for every type: saved image rows can have no URL,
-    // and titles of link types still need either a title or a URL host.
-    url = validateUrl(rawUrl as String?, required: false);
+    // Link-type items require a URL; notes and custom items may omit it.
+    url = validateUrl(rawUrl as String?, required: requiresUrl(type));
     resolvedTitle = validateItemTitle(
       rawTitle: title,
       type: type,

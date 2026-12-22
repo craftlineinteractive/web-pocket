@@ -25,10 +25,14 @@ String? _nullableTrimmed(String? raw) {
   return value.isEmpty ? null : value;
 }
 
+// Link-type items require a URL. Notes and custom items may omit it.
+bool requiresUrl(ItemType type) =>
+    type != ItemType.note && type != ItemType.custom;
+
 // Validates a URL for a link or optional URL field.
 //
 // Returns the trimmed original URL (the form shown to the user), or `null`
-// for an empty optional URL. Link items require a URL.
+// for an empty optional URL. Link-type items require a URL.
 String? validateUrl(String? raw, {required bool required}) {
   final String? value = _nullableTrimmed(raw);
   if (value == null) {
