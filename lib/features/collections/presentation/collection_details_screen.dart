@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../app/providers/share_providers.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -9,6 +10,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/sort_labels.dart';
 import '../../../core/widgets/app_back_header.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
+import '../../../core/widgets/app_feedback.dart';
 import '../../../core/widgets/async_state_view.dart';
 import '../../../core/widgets/filter_chip_bar.dart';
 import '../../../core/widgets/item_action_menu.dart';
@@ -18,6 +20,8 @@ import '../../../data/models/item_filter.dart';
 import '../../../data/models/item_type.dart';
 import '../../../data/models/saved_item.dart';
 import '../../../data/models/sort_order.dart';
+import '../../../data/share/share_out_gateway.dart';
+import '../../../data/share/share_out_text.dart';
 import '../../library/providers/library_providers.dart';
 import '../providers/collections_providers.dart';
 import 'widgets/collection_details_body.dart';
@@ -79,6 +83,27 @@ class _CollectionDetailsScreenState
       collection,
     );
     if (deleted == true && mounted) Navigator.of(context).maybePop();
+  }
+
+  /// Shares the whole collection (all items, not the filtered list). An empty
+  /// collection shows feedback and does not open the share sheet.
+  Future<void> _shareCollection(
+    Collection collection,
+    List<SavedItem> allItems,
+  ) async {
+    if (allItems.isEmpty) {
+      AppFeedback.show(context, ShareStrings.shareNothingMessage);
+      return;
+    }
+    final ShareOutGateway gateway = ref.read(shareOutGatewayProvider);
+    try {
+      await gateway.shareText(
+        text: buildCollectionShareText(collection.name, allItems),
+        subject: collection.name,
+      );
+    } catch (_) {
+      if (mounted) AppFeedback.show(context, ShareStrings.shareFailedMessage);
+    }
   }
 
   @override
@@ -149,6 +174,7 @@ class _CollectionDetailsScreenState
               },
               onMenuOpen: _openMenu,
               onOpenOptions: _openCollectionOptions,
+              onShareTap: () => _shareCollection(collection, allItems),
             ),
           ),
         ],

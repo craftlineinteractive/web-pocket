@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/navigation/app_navigator.dart';
+import '../../app/providers/share_providers.dart';
 import '../../data/models/saved_item.dart';
+import '../../data/share/share_out_text.dart';
 import '../../features/library/providers/item_actions_controller.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
@@ -15,8 +17,8 @@ import 'item_action_menu_content.dart';
 /// Anchored contextual popover menu for saved item actions (MOCKUP.md 4.16).
 ///
 /// C2: Open Content, Edit Details, Remove from Collection (only when the item
-/// has a collection), Add/Remove favorite (label follows state) and Delete
-/// (with confirmation) are wired. Share stays a TODO(C5) stub.
+/// has a collection), Add/Remove favorite (label follows state), Share
+/// (system share sheet) and Delete (with confirmation) are wired.
 class ItemActionMenu extends StatelessWidget {
   const ItemActionMenu({required this.item, super.key});
 
@@ -103,8 +105,19 @@ class ItemActionMenu extends StatelessWidget {
           }
         }
       case ItemMenuAction.share:
-        // TODO(logic): open system share sheet for item (C5).
-        break;
+        try {
+          await ProviderScope.containerOf(
+            context,
+            listen: false,
+          ).read(shareOutGatewayProvider).shareText(
+            text: buildItemShareText(item),
+            subject: buildItemShareSubject(item),
+          );
+        } catch (_) {
+          if (context.mounted) {
+            AppFeedback.show(context, ShareStrings.shareFailedMessage);
+          }
+        }
       case ItemMenuAction.delete:
         final bool confirmed = await ConfirmDialog.show(
           context,

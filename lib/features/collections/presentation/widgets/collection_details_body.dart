@@ -31,6 +31,7 @@ class CollectionDetailsBody extends StatelessWidget {
     required this.onViewModeChanged,
     required this.onMenuOpen,
     required this.onOpenOptions,
+    required this.onShareTap,
     this.tabIndex,
   });
 
@@ -46,6 +47,7 @@ class CollectionDetailsBody extends StatelessWidget {
   final ValueChanged<bool> onViewModeChanged;
   final void Function(BuildContext anchor, SavedItem item) onMenuOpen;
   final void Function(Collection collection) onOpenOptions;
+  final VoidCallback onShareTap;
   final ValueNotifier<int>? tabIndex;
 
   @override
@@ -70,8 +72,7 @@ class CollectionDetailsBody extends StatelessWidget {
                   preselectedCollectionId: collection.id,
                   tabIndex: tabIndex,
                 ),
-                // TODO(logic): open the system share sheet for this collection.
-                onShareTap: () {},
+                onShareTap: onShareTap,
               ),
               const SizedBox(height: AppSpacing.md),
               AppSearchField(

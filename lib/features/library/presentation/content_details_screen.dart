@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/navigation/app_navigator.dart';
+import '../../../app/providers/share_providers.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -18,6 +19,8 @@ import '../../../core/utils/error_message.dart';
 import '../../../core/utils/open_url.dart';
 import '../../../data/models/collection.dart';
 import '../../../data/models/saved_item.dart';
+import '../../../data/share/share_out_gateway.dart';
+import '../../../data/share/share_out_text.dart';
 import '../providers/item_actions_controller.dart';
 import '../providers/library_providers.dart';
 import 'widgets/content_actions_row.dart';
@@ -30,7 +33,7 @@ import 'widgets/content_quick_actions.dart';
 ///
 /// Reads one item (with its tags and collection name) from the database
 /// through Riverpod. Save, favorite, tags, move, remove, delete and open
-/// original are wired (C2). Share stays a TODO(C5) stub.
+/// original are wired (C2) and Share uses the system share sheet (C5).
 class ContentDetailsScreen extends ConsumerStatefulWidget {
   const ContentDetailsScreen({required this.itemId, this.tabIndex, super.key});
 
@@ -57,6 +60,18 @@ class _ContentDetailsScreenState extends ConsumerState<ContentDetailsScreen> {
 
   Future<void> _toggleFavorite(SavedItem item) =>
       _run(() => _actions.setFavorite(item.id, !item.isFavorite), null);
+
+  Future<void> _shareItem(SavedItem item) async {
+    final ShareOutGateway gateway = ref.read(shareOutGatewayProvider);
+    try {
+      await gateway.shareText(
+        text: buildItemShareText(item),
+        subject: buildItemShareSubject(item),
+      );
+    } catch (_) {
+      if (mounted) AppFeedback.show(context, ShareStrings.shareFailedMessage);
+    }
+  }
 
   Future<void> _pickCollection(SavedItem item) async {
     final CollectionPickResult? result = await CollectionPickerSheet.show(
@@ -163,6 +178,7 @@ class _ContentDetailsScreenState extends ConsumerState<ContentDetailsScreen> {
                   ContentActionsRow(
                     item: item,
                     onOpen: () => openOriginalUrl(context, item.url),
+                    onShare: () => _shareItem(item),
                     onFavorite: () => _toggleFavorite(item),
                     onMore: (BuildContext anchor) => ItemActionMenu.show(
                       anchor,

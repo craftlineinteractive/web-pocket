@@ -12,6 +12,7 @@ class ContentActionsRow extends StatelessWidget {
   const ContentActionsRow({
     required this.item,
     required this.onOpen,
+    required this.onShare,
     required this.onFavorite,
     required this.onMore,
     super.key,
@@ -19,6 +20,7 @@ class ContentActionsRow extends StatelessWidget {
 
   final SavedItem item;
   final VoidCallback onOpen;
+  final VoidCallback onShare;
   final VoidCallback onFavorite;
   final void Function(BuildContext anchor) onMore;
 
@@ -35,8 +37,7 @@ class ContentActionsRow extends StatelessWidget {
       label: ContentDetailsStrings.contentDetailsShare,
       icon: AppIcons.share,
       height: AppSpacing.compactButtonHeight,
-      // TODO(logic): open the system share sheet for this item.
-      onPressed: () {},
+      onPressed: onShare,
     );
     final Widget favoriteButton = IconActionButton(
       icon: item.isFavorite ? AppIcons.star : AppIcons.starOutline,

@@ -13,3 +13,4 @@ export 'strings/search_strings.dart';
 export 'strings/settings_strings.dart';
 export 'strings/pro_strings.dart';
 export 'strings/validation_strings.dart';
+export 'strings/share_strings.dart';
