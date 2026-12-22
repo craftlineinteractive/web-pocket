@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/repositories/backup_repository.dart';
 import '../../data/repositories/collection_repository.dart';
+import '../../data/repositories/drift_backup_repository.dart';
 import '../../data/repositories/drift_collection_repository.dart';
 import '../../data/repositories/drift_item_repository.dart';
 import '../../data/repositories/drift_search_history_repository.dart';
@@ -40,6 +42,11 @@ final Provider<TagRepository> tagRepositoryProvider = Provider<TagRepository>((
   final db = ref.watch(databaseProvider);
   return DriftTagRepository(tagDao: db.tagDao, clock: ref.watch(clockProvider));
 });
+
+final Provider<BackupRepository> backupRepositoryProvider =
+    Provider<BackupRepository>((Ref ref) {
+      return DriftBackupRepository(database: ref.watch(databaseProvider));
+    });
 
 final Provider<SearchHistoryRepository> searchHistoryRepositoryProvider =
     Provider<SearchHistoryRepository>((Ref ref) {

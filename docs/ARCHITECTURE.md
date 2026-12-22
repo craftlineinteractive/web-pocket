@@ -223,3 +223,63 @@ Domain models stay in `lib/data/models` (no separate `lib/domain` layer).
   `test/search_test.dart`: C3 search/sort/filter/history repository and SQL
   logic. `test/search_performance_test.dart`: EXPLAIN QUERY PLAN and 5,000-item
   performance thresholds. `test/search_widget_test.dart`: C3 screen wiring.
+  `test/settings_test.dart`: settings repositories, controller, theme
+  provider, backup file name, `formatBytes`. `test/backup_test.dart`: backup
+  format, validation, round trip, merge, rollback, delete-all, 5,000-item
+  import time. `test/settings_widget_test.dart`: S09 theme/backup/storage/
+  cache/delete-all/info sheets and the overflow matrix for S09 and all new
+  sheets.
+
+## Settings, backup and storage (C4)
+
+- **Settings storage**: `SettingsRepository` (`lib/data/repositories/settings_repository.dart`)
+  is a pure-Dart interface with `load()` (synchronous) and three async setters.
+  `SharedPrefsSettingsRepository` stores values under the keys
+  `web_pocket.settings.theme_mode`, `web_pocket.settings.saved_sort` and
+  `web_pocket.settings.collections_sort`. Unknown stored values fall back to
+  defaults (system theme, newest saved sort, newest collections sort).
+  `main.dart` loads `SharedPreferences` and overrides
+  `settingsRepositoryProvider` before `runApp`, so the saved theme applies on
+  the first frame with no flash. `MemorySettingsRepository` is the provider
+  default for tests.
+- **Theme**: `SettingsController.setThemeMode` updates state and persists;
+  `themeModeProvider` maps `AppThemeSetting` to `ThemeMode` and
+  `MaterialApp.themeMode` watches it live. The status/nav overlay follows the
+  active theme through `AppTheme.overlayStyle`.
+- **Sort persistence**: `SavedListController` reads and persists the S02 item
+  sort; `CollectionsSortController` reads and persists the S03 collection
+  sort. S04 sort, chips and search state stay per session.
+- **Backup**: `DriftBackupRepository` (`lib/data/repositories/`) implements
+  the `BackupRepository` interface: `exportJson`, `importJson`,
+  `importValidated` and `deleteAllData`. Format is documented in
+  `docs/BACKUP_FORMAT.md`. `validateBackupJson` (pure Dart) runs off the UI
+  thread through `compute`; import applies everything inside one Drift
+  transaction with batched inserts (5,000 items under 2 s on the host).
+  The S09 screen and sheets talk only to `backupRepositoryProvider` and the
+  injectable `BackupFileGateway` (file_picker behind an interface).
+- **Storage**: `DeviceStorageRepository` reads the SQLite file sizes
+  (`web_pocket.sqlite`, `-wal`, `-shm`), the temporary directory size and
+  `items`/`collections`/`tags` counts. One formatter (`formatBytes`) is used
+  for every size label. `storageSnapshotProvider` is autoDispose and
+  invalidated after clear cache, delete-all and import.
+- **Clear cache**: deletes entries inside `getTemporaryDirectory()` only.
+  An empty cache shows "Cache is already empty."; the database and
+  SharedPreferences are never touched.
+- **Delete all data**: `DriftBackupRepository.deleteAllData()` removes
+  `item_tags`, `items`, `tags`, `collections` and `search_history` in one
+  transaction. Settings are kept. The sheet returns a flag; the screen shows
+  the destructive `ConfirmDialog` (text says it cannot be undone and suggests
+  exporting first).
+- **Info rows**: Privacy, Permissions, Help & Support, Send Feedback and About
+  are INVENTED sheets built from `AppBottomSheet` and shared rows.
+  `AppConfig` (`lib/core/config/app_config.dart`) holds empty
+  `supportEmail`, `privacyPolicyUrl` and `helpUrl`: the row shows
+  "Not available yet" and tapping shows the same SnackBar. `openExternalUrl`
+  opens http/https/mailto links with `url_launcher` (external application)
+  and never throws. Rate uses `AppConfig.playStoreUrl` built from the
+  application id. About reads name/version/build from `package_info_plus` and
+  opens Flutter's `showLicensePage` (exported by `material_ui`).
+- **Notifications row**: visual switch only, `TODO(C6)`; nothing is persisted.
+- **Android manifest**: `android:allowBackup="false"` (WAL/schema risk).
+  A `SENDTO`/`mailto` queries entry lets `url_launcher` find an email app.
+  No permissions or network calls are added.

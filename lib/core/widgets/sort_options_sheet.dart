@@ -23,29 +23,35 @@ class SortOptionsSheet<T> extends StatelessWidget {
   const SortOptionsSheet({
     required this.choices,
     required this.selected,
+    this.title = SharedStrings.sortSheetTitle,
     super.key,
   });
 
   final List<SortChoice<T>> choices;
   final T selected;
 
+  /// Sheet title; defaults to the sort sheet title.
+  final String title;
+
   static Future<T?> show<T>(
     BuildContext context, {
     required List<SortChoice<T>> choices,
     required T selected,
+    String title = SharedStrings.sortSheetTitle,
   }) {
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => SortOptionsSheet<T>(choices: choices, selected: selected),
+      builder: (_) =>
+          SortOptionsSheet<T>(choices: choices, selected: selected, title: title),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return AppBottomSheet(
-      title: SharedStrings.sortSheetTitle,
+      title: title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
