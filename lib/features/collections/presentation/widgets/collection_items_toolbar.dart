@@ -4,6 +4,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/plural.dart';
 import '../../../../core/widgets/toolbar_sort_button.dart';
 import '../../../../core/widgets/view_mode_toggle.dart';
 
@@ -67,7 +68,11 @@ class CollectionItemsToolbar extends StatelessWidget {
                   borderRadius: AppRadii.pillRadius,
                 ),
                 child: Text(
-                  '$itemCount ${SavedStrings.savedItemsSuffix}',
+                  pluralCount(
+                    itemCount,
+                    SavedStrings.savedItemSingular,
+                    SavedStrings.savedItemsSuffix,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.meta.copyWith(

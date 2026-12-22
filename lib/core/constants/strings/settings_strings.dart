@@ -62,6 +62,8 @@ abstract final class SettingsStrings {
   static const String settingsBackupImportAction = 'Import Backup';
   static const String settingsBackupNote =
       'Backups include items, collections and tags. Settings and search history are not included.';
+  static const String settingsBackupFileNotice =
+      'The backup file is plain, unencrypted JSON. It contains all your saved content. Store it safely.';
   static const String settingsBackupExportSuccess = 'Backup saved.';
   static const String settingsBackupImportTitle = 'Import complete';
   static const String settingsBackupImportSubtitle =

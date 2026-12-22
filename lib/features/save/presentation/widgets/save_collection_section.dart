@@ -5,6 +5,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/plural.dart';
 
 /// S06 "Save To Collection" picker row + "+ Create Collection" action.
 ///
@@ -87,8 +88,11 @@ class SaveCollectionSection extends StatelessWidget {
                           Text(
                             collectionName == null
                                 ? SaveStrings.saveCollectionEmptySubtitle
-                                : '$itemCount '
-                                      '${SaveStrings.saveItemsSavedSuffix}',
+                                : pluralCount(
+                                    itemCount,
+                                    SaveStrings.saveItemSavedSuffix,
+                                    SaveStrings.saveItemsSavedSuffix,
+                                  ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.meta.copyWith(

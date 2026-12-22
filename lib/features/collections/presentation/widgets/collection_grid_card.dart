@@ -5,6 +5,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/plural.dart';
 import '../../../../core/utils/time_label.dart';
 import '../../../../data/models/collection.dart';
 import '../../../../data/models/item_type.dart';
@@ -37,9 +38,11 @@ class CollectionGridCard extends StatelessWidget {
     final bool neutral =
         collection.iconKey == 'palette' ||
         collection.iconKey == 'smart_display';
-    final String countText = itemCount == 1
-        ? '$itemCount ${CollectionsStrings.collectionsItemSingular}'
-        : '$itemCount ${SavedStrings.savedItemsSuffix}';
+    final String countText = pluralCount(
+      itemCount,
+      CollectionsStrings.collectionsItemSingular,
+      SavedStrings.savedItemsSuffix,
+    );
 
     return Semantics(
       button: true,

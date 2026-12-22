@@ -12,6 +12,7 @@ abstract final class SavedStrings {
 
   /// Tooltip of the icon-only sort control on narrow toolbars.
   static const String sortTooltip = 'Sort';
+  static const String savedItemSingular = 'item';
   static const String savedItemsSuffix = 'items';
 
   // INVENTED (C1)

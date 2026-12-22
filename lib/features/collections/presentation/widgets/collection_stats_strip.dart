@@ -5,6 +5,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/plural.dart';
 
 /// Overview stat strip on S03 Collections: total folders and total saved items.
 ///
@@ -24,12 +25,16 @@ class CollectionStatsStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final String foldersValue = collectionCount == 1
-        ? '$collectionCount ${CollectionsStrings.collectionsFolderSingular}'
-        : '$collectionCount ${CollectionsStrings.collectionsFoldersPlural}';
-    final String itemsValue = itemCount == 1
-        ? '$itemCount ${CollectionsStrings.collectionsItemSingular}'
-        : '$itemCount ${CollectionsStrings.collectionsItemsCapSuffix}';
+    final String foldersValue = pluralCount(
+      collectionCount,
+      CollectionsStrings.collectionsFolderSingular,
+      CollectionsStrings.collectionsFoldersPlural,
+    );
+    final String itemsValue = pluralCount(
+      itemCount,
+      CollectionsStrings.collectionsItemSingular,
+      CollectionsStrings.collectionsItemsCapSuffix,
+    );
 
     return Row(
       children: <Widget>[

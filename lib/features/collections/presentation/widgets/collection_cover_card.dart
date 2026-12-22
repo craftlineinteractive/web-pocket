@@ -5,6 +5,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/plural.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/secondary_button.dart';
 import '../../../../data/models/collection.dart';
@@ -31,9 +32,11 @@ class CollectionCoverCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors c = context.colors;
-    final String countLabel = itemCount == 1
-        ? '$itemCount ${CollectionDetailsStrings.collectionDetailsSavedItemSingular}'
-        : '$itemCount ${CollectionDetailsStrings.collectionDetailsSavedItemsSuffix}';
+    final String countLabel = pluralCount(
+      itemCount,
+      CollectionDetailsStrings.collectionDetailsSavedItemSingular,
+      CollectionDetailsStrings.collectionDetailsSavedItemsSuffix,
+    );
     final String meta =
         '$countLabel${CollectionDetailsStrings.metaSeparator}'
         '${CollectionDetailsStrings.collectionDetailsUpdatedRecently}';

@@ -49,6 +49,11 @@ class BackupSheet extends StatelessWidget {
             SettingsStrings.settingsBackupNote,
             style: context.text.bodySm.copyWith(color: c.textTertiary),
           ),
+          const SizedBox(height: AppSpacing.x6),
+          Text(
+            SettingsStrings.settingsBackupFileNotice,
+            style: context.text.bodySm.copyWith(color: c.textTertiary),
+          ),
           const SizedBox(height: AppSpacing.xs),
         ],
       ),

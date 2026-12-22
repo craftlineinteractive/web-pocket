@@ -40,6 +40,7 @@ abstract final class SharedStrings {
 
   // Semantics
   static const String collectionCardSemantics = 'Collection';
+  static const String itemsCountSingular = 'item';
   static const String itemsCountSemantics = 'items';
 
   // Shared B3

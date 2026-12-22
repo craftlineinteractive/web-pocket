@@ -31,6 +31,7 @@ abstract final class SaveStrings {
   static const String saveDescriptionInitial =
       'Practical architecture for multi-theme digital utilities.';
   static const String saveToCollection = 'Save To Collection';
+  static const String saveItemSavedSuffix = 'item saved';
   static const String saveItemsSavedSuffix = 'items saved';
   static const String saveCollectionEmptyTitle = 'Select a collection';
   static const String saveCollectionEmptySubtitle = 'No collection selected';

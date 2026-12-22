@@ -2204,3 +2204,20 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
   regeneration of `drift_schemas/`.
 - **Deviations**: the round-trip duplicate test is added in Commit 9; the
   existing duplicate-URL test was updated in this commit so the suite passes.
+
+### C5 Commit 3 - `9043c5d` `fix(data): link-requires-URL rule and seed data`
+
+- **Files**: `lib/data/domain/validators.dart` (`requiresUrl(type)`),
+  `lib/data/backup/backup_validation.dart`,
+  `lib/data/repositories/drift_item_repository.dart`,
+  `lib/features/save/presentation/save_form_actions.dart`,
+  `lib/data/seed/sample_library_data.dart`, `test/write_widget_test.dart`.
+- **Rule**: website, social, video, image and article require a URL in S06, in
+  the repository write paths and in backup import validation. Note and custom
+  may omit it.
+- **Seed fix**: the three image seed rows (`item-04`, `item-15`, `item-26`)
+  had `url: null`. They now have `https://images.example.com/...` URLs so the
+  seed data follows the rule.
+- **Test update**: the item action menu test now uses `item-06` (note without
+  URL) for the no-URL case. Unit tests for the rule are added in Commit 9.
+- **Deviations**: none.

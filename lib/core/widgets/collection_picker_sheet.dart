@@ -8,6 +8,7 @@ import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
+import '../utils/plural.dart';
 import 'app_bottom_sheet.dart';
 
 /// Result of [CollectionPickerSheet.show].
@@ -72,8 +73,11 @@ class CollectionPickerSheet extends ConsumerWidget {
                 _PickerRow(
                   icon: AppIcons.forCollection(summary.collection.iconKey),
                   label: summary.collection.name,
-                  subtitle:
-                      '${summary.itemCount} ${SaveStrings.saveItemsSavedSuffix}',
+                  subtitle: pluralCount(
+                    summary.itemCount,
+                    SaveStrings.saveItemSavedSuffix,
+                    SaveStrings.saveItemsSavedSuffix,
+                  ),
                   selected: selectedId == summary.collection.id,
                   onTap: () => Navigator.of(context)
                       .pop(CollectionPickResult.pick(summary.collection.id)),

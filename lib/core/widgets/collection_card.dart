@@ -6,6 +6,7 @@ import '../../data/models/collection.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
+import '../utils/plural.dart';
 
 /// Maps a collection's `iconKey` to a Material icon via [AppIcons].
 IconData collectionIcon(String iconKey) => AppIcons.forCollection(iconKey);
@@ -33,10 +34,15 @@ class CollectionCard extends StatelessWidget {
         collection.iconKey == 'palette' ||
         collection.iconKey == 'smart_display';
 
+    final String countLabel = pluralCount(
+      itemCount,
+      SharedStrings.itemsCountSingular,
+      SharedStrings.itemsCountSemantics,
+    );
+
     return Semantics(
       button: true,
-      label:
-          '${collection.name}, $itemCount ${SharedStrings.itemsCountSemantics}',
+      label: '${collection.name}, $countLabel',
       child: Material(
         color: c.surface,
         borderRadius: AppRadii.largeCardRadius,
@@ -85,7 +91,7 @@ class CollectionCard extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.x2),
                       Text(
-                        '$itemCount ${SavedStrings.savedItemsSuffix}',
+                        countLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.meta.copyWith(
