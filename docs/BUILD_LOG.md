@@ -1766,3 +1766,401 @@ Emulator reset: `wm size reset`, `wm density reset`, `font_scale 1.0`, `cmd uimo
 - **Files**: `docs/ARCHITECTURE.md`, `docs/BUILD_LOG.md`, `docs/c3_previews/` (visual pass 411_light, c3_checks/light, dark, keyboard_360)
 - **Decisions**: Recorded C3 architecture (LIKE ESCAPE search, CASE relevance, filters, SQL sorts, search_history table, notifier state, EXPLAIN/perf numbers, 161 tests), the C3 build log section, and every viewed screenshot.
 - **Deviations**: C2 visual pass dark/360 and no-seed S01 empty-state CTA recheck were not repeated; on-device checks were spot checks (documented in the log).
+
+---
+
+# Batch C4 - Settings persistence, backup/restore, S09 rows
+
+## Step 0 - Pre-flight
+
+- `logic/c3-search-sort-filter` was clean (only untracked `assets/web-pocket.png`).
+  `main` was merged `--no-ff` as `42856f1 merge: C3 search, sort and filters`;
+  branch `logic/c4-settings-backup` was created from `main`.
+- Pre-change baseline: `flutter analyze` clean, `flutter test` 161/161 pass.
+- Dependencies added (only the three allowed): `shared_preferences 2.5.6`,
+  `file_picker 13.6.3`, `package_info_plus 10.2.2`. `flutter pub get` resolved
+  them together with a `material_ui` lock bump 1.12.0 -> 1.14.0 and
+  `cupertino_ui 1.1.7 -> 1.1.8`; `pubspec.lock` was refreshed in commit
+  `ad3c38f`. `flutter build apk --debug` and `--release` both succeed.
+- Merged release manifest (before C4 changes): NO INTERNET permission, no
+  storage/media/location permissions; only the auto-added
+  `com.craftlineinteractive.webpocket.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`
+  self-permission. `<queries>`: PROCESS_TEXT and VIEW http/https. The app makes
+  no network requests of its own (no HTTP client or image fetch in `lib/`).
+- `android:allowBackup` was unset; set to `false` in commit `c8aa6b4`.
+- `showLicensePage` IS exported by `material_ui` 1.14.0; About uses it.
+- `file_picker` 13.6.3 API is static: `FilePicker.pickFile()` (any file) and
+  `FilePicker.saveFile(fileName:, bytes:, mimeType:)`; confirmed working on
+  the emulator DocumentsUI (save and open dialogs).
+- `drift_flutter` stores the DB at `getApplicationDocumentsDirectory()/
+  web_pocket.sqlite`; `-wal`/`-shm` are read when present. On the emulator the
+  DB runs in rollback-journal mode, so the sheet shows `db <size> · WAL 0 B ·
+  SHM 0 B` (the code still measures all three files).
+
+### S09 inventory
+
+| S09 row (mockup label) | TODO before | Behaviour now | Class |
+|---|---|---|---|
+| Theme | Theme row tap | Option sheet (System Default / Light / Dark) via `SortOptionsSheet`; live `MaterialApp.themeMode`; persisted | IMPLEMENT |
+| App Appearance | App Appearance tap | No-op (no designed options). `TODO(logic)` kept | STUB (NEEDS DECISION) |
+| Backup & Restore | Backup row tap | INVENTED sheet with Export Backup / Import Backup | IMPLEMENT |
+| Import Content | Import row tap | Pick file (any) -> size check 50 MB -> `compute` validate -> one-transaction Merge -> result sheet | IMPLEMENT |
+| Export Content | Export row tap | Build JSON in data layer -> saveFile with `web-pocket-backup-YYYYMMDD-HHmm.json` | IMPLEMENT |
+| Storage Management | Storage row tap | INVENTED sheet: real db+wal+shm sizes, cache size, item/collection/tag counts; refreshed on open | IMPLEMENT |
+| Clear Cache | Clear Cache tap | Confirm with size -> delete temp dir entries -> row refreshes; "Cache is already empty." when 0 | IMPLEMENT |
+| Privacy | Privacy row tap | INVENTED factual sheet + Privacy policy row from `AppConfig.privacyPolicyUrl` | INFO-ONLY |
+| Permissions | Permissions tap | INVENTED factual sheet (no permissions requested) | INFO-ONLY |
+| Data Management | Data Management tap | INVENTED sheet -> destructive confirm -> wipes 5 tables in one transaction | IMPLEMENT |
+| Notifications switch | switch, visual only | Visual switch only, `TODO(C6)`; not persisted | STUB (C6) |
+| Help & Support | Help row tap | INVENTED sheet: help URL + support email from `AppConfig`; empty = "Not available yet" | INFO-ONLY |
+| Send Feedback | Feedback row tap | INVENTED sheet: `mailto:` via url_launcher from `AppConfig.supportEmail`; empty = "Not available yet" | INFO-ONLY |
+| Rate This App | Rate row tap | Opens `https://play.google.com/store/apps/details?id=com.craftlineinteractive.webpocket` via url_launcher | IMPLEMENT |
+| About | About row tap | INVENTED sheet: name, version, build (`package_info_plus`), Open source licenses (`showLicensePage`) | INFO-ONLY |
+
+Switches in S09: only the Notifications switch. No other switch exists.
+
+### Plan and commits (local only)
+
+1. `76933d4` chore(deps): add shared_preferences, file_picker, package_info_plus
+2. (skipped) fix(ui): no C2/C3 bug needed a fix commit
+3. `33cf897` feat(settings): settings repository, theme persistence, sort persistence
+4. `c237441` feat(backup): backup format, export and import in the data layer
+5. `ad3c38f` feat(settings): wire theme, backup, storage, cache, delete-all rows
+6. `18f8060` feat(settings): add privacy, permissions, help, feedback, rate and about sheets
+7. `c8aa6b4` chore(android): disable auto backup
+8. `d6ee38e` test: cover settings persistence, backup format, import/export flows and S09 UI
+9. `ae625ea` (extra) fix(settings): honest empty cache, delete-all warning and unavailable link feedback
+10. docs commit (this section)
+
+## Part 1 - C3 verification gaps
+
+Visual review at 411dp and 360x640 (light and dark) of C2/C3 components and
+S07 / sort sheets found NO bug that needed a fix commit 2. Screenshots are in
+`docs/c4_previews/part1/{411_light,411_dark,360_light,360_dark,checks}/`.
+
+| Area | Theme | Size | Issue | Status |
+|---|---|---|---|---|
+| S02/S03/S04 sort sheets, S07 results/initial/accordion/scoped, S06 edit/errors/discard, collection picker, tag editor, collection options, confirm dialogs, SnackBar | light + dark | 411dp + 360x640 | none found | closed (no change) |
+| Collection picker subtitle shows "1 items saved" | light | 411dp | minor copy grammar, pre-existing C2 | open, not fixed (out of scope) |
+
+Device checks on the seeded debug build (`emulator-5554`, 1080x2400@420 =
+411dp, reseeded after `pm clear`):
+
+- S02 type chips (all 8 counts, All 30): All 30, Links 5, Social 3, Videos 3,
+  Images 3, Articles 8, Notes 6, Other 2 - match seed data.
+- S01 chips: Links 3 shown of 5 (Recently Saved preview), Social 3, Videos 3,
+  Images 3, Articles 3, Notes 3, Other 2; no overflow.
+- S02 sorts (All): Oldest Saved -> "Comprehensive Architecture Guide...",
+  Title A-Z -> "A Practical Guide to Offline-First Mobile Architecture",
+  Title Z-A -> "Useful Productivity Techniques", Recently Saved -> "Minimal
+  Workspace Inspiration".
+- S03 sorts: Name A-Z -> Design Systems, Flutter Notes, Inspiration...; Most
+  items -> Reading List, Inspiration, Design Systems, Watch Later...; Recently
+  Updated -> Reading List, Inspiration, Work Resources, Watch Later.
+- S04 sorts: Oldest Saved -> Comprehensive Architecture Guide; Title A-Z ->
+  Annotated Library Shelf Diagrams; Title Z-A -> Useful Productivity
+  Techniques; Recently Saved -> Complete Guide to Personal Finance.
+- S07 Date Saved proven: query "inspiration" Any Time = 6 results; Today =
+  only "Minimal Workspace Inspiration". The "Last 7 Days" chip was not tapped
+  on device (covered by unit tests).
+- Favorite from a search result: "Useful Design Resources" added to favorites
+  from the S07 result menu; S02 menu then shows "Remove from Favorites".
+- Fresh no-seed release install: S01 shows "No saved content yet" + Save new
+  content CTA + "My Collections".
+
+Images viewed during Part 1: most of `411_light` (sort sheets, S07 results,
+S06 edit, item menu, sheets, picker, tag editor, confirm dialogs), samples of
+`411_dark` (S03 sort sheet, S07 accordion), and `360_light`/`360_dark` samples
+(S06 error, discard dialog, collection picker, tag editor, S02/S04 sort
+sheets, item action menu, collection options, S02 sort sheet, S07 results).
+Not every captured image was viewed individually.
+
+## Part 2 - Settings persistence
+
+- `SettingsRepository` pure-Dart interface; `SharedPrefsSettingsRepository`
+  keys `web_pocket.settings.theme_mode`, `web_pocket.settings.saved_sort`,
+  `web_pocket.settings.collections_sort`; unknown values fall back to defaults.
+- `main.dart` awaits `SharedPreferences.getInstance()`, builds the repository
+  and overrides `settingsRepositoryProvider`; `SettingsController` reads it
+  synchronously in `build()`, so the saved theme applies on the first frame
+  (no flash). `MemorySettingsRepository` is the default so widget tests need
+  no platform channel.
+- Theme sheet uses the shared `SortOptionsSheet` (optional `title` added).
+- S02 saved sort and S03 collections sort persist; S04 sort, chips and search
+  state remain per session. Notifications switch is not persisted (`TODO(C6)`).
+
+## Part 3 - Backup and restore
+
+- Format and import rules are documented in `docs/BACKUP_FORMAT.md`.
+- Pure-Dart validation (`lib/data/backup/backup_validation.dart`) runs off the
+  UI thread via `compute(validateBackupJson, text)`; the UI passes the result
+  to `importValidated`, so parsing runs once. `importJson` = validate +
+  `importValidated` for tests.
+- Implementation decisions found while testing:
+  - A URL is optional for every item type. Seed data has image items with
+    `url: null`, so a required URL would drop valid exported records.
+  - Duplicate normalized URLs are skipped and counted as duplicates (unique
+    index `items.normalized_url`); otherwise a merge into a library that
+    already has the same URL with a different id would roll back.
+  - Items are inserted in one batch (tags pre-created first) when no test hook
+    is set; the `debugAfterItemInsert` path inserts one by one for the
+    rollback test. 5,000-item import runs under 2 s on the host.
+- Import mode is Merge only. Replace-all and other formats (CSV, HTML,
+  browser bookmarks) are NOT designed in the mockup and are not implemented:
+  NEEDS DECISION.
+- Export of an empty library is allowed and writes empty arrays.
+- Result sheet: Items added / Duplicates skipped / Invalid records skipped /
+  Collections created / Tags created.
+- Delete All Data confirm states it cannot be undone and suggests exporting a
+  backup first.
+
+## Part 4 - S09 rows and info sheets
+
+- Storage sheet: real `web_pocket.sqlite`, `-wal`, `-shm` sizes (paths from
+  `getApplicationDocumentsDirectory()`), temporary directory size and counts.
+- Clear cache: deletes entries in `getTemporaryDirectory()` only; when the
+  cache is 0 B the row is shown as `0 B` and tapping shows "Cache is already
+  empty." without a dialog.
+- Data management: deletes `item_tags`, `items`, `tags`, `collections`,
+  `search_history` in one transaction; settings are kept.
+- INVENTED components: Backup & Restore sheet, Import result sheet, Storage
+  sheet, Data Management sheet, Settings info sheets (Privacy, Permissions,
+  Help, Feedback, About), SettingsActionRow, SettingsStatRow, and the shared
+  `SortOptionsSheet` title parameter. Screenshots in
+  `docs/c4_previews/c4_checks/`: `chk02_backup_sheet.png`,
+  `chk04_import_again.png`, `chk06_restore_result.png`,
+  `chk07_storage_before.png`, `chk06_data_management.png`,
+  `chk08_privacy.png`, `chk08_permissions.png`, `chk08_help.png`,
+  `chk08_feedback.png`, `chk08_about.png`, `chk09_360_*`.
+- Privacy copy claims and evidence (every claim in the sheet):
+
+| Claim in the Privacy / Permissions sheet | Evidence |
+|---|---|
+| Saved items, collections, tags and search history stay in the local database on this device. | Only storage is the Drift SQLite DB via `drift_flutter` (`lib/data/database/connection.dart`); no sync or upload code exists. |
+| There is no account, no analytics and no advertising. | No auth, analytics or ads package in `pubspec.yaml`; no sign-in UI or network client in `lib/`. |
+| The app does not request the Android Internet permission and makes no network requests. | Merged release manifest has no `android.permission.*`; the only permission entry is the auto-added `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` self-permission from the AndroidX embedding, which is not requested from the user. `lib/` has no HTTP client; `url_launcher` only starts external intents. |
+| A backup is written only to the file location you choose in the system file picker. | `FilePickerBackupFileGateway.saveBackupText` calls `FilePicker.saveFile` with the bytes; no other export path exists. |
+| Opening a saved item or a support link hands it to another app. | `openOriginalUrl` and `openExternalUrl` call `launchUrl(..., mode: LaunchMode.externalApplication)`. |
+| Web Pocket requests no Android permissions (Permissions sheet: Internet/Storage/Location/Camera/Microphone/Notifications all "Not requested"). | Source manifest `android/app/src/main/AndroidManifest.xml` has no `<uses-permission>`; C4 only added `allowBackup="false"` and a `SENDTO`/`mailto` `<queries>` entry, which grants no permission. |
+
+## Emulator checks (debug builds, 1080x2400@420 = 411dp unless stated)
+
+Seeded build: `/tmp/c4-seeded.apk` (`--dart-define=SEED_SAMPLE_DATA=true`).
+No-seed build: `/tmp/c4-unseeded.apk` (plain `--debug`) for the fresh-install
+checks. Screenshots: `docs/c4_previews/c4_checks/`.
+
+| # | Check | Result | Screenshots |
+|---|---|---|---|
+| 1 | Theme persists after force-stop and applies on cold start | PASS - System Default -> Dark; `FlutterSharedPreferences.xml` contains `flutter.web_pocket.settings.theme_mode = dark`; after force-stop + relaunch the app starts dark and the row shows Dark. | `chk01_settings_light.png`, `chk01_theme_sheet.png`, `chk01_settings_dark.png`, `chk01_cold_start_dark.png`, `chk01_settings_dark_restart.png`, `chk01_home_light.png` |
+| 2 | Export through the file picker; pull and validate the file | PASS - DocumentsUI save dialog shows `web-pocket-backup-20261222-1504.json`; SAVE writes to `/sdcard/Download/`. Validation script: format/versions ok; backup 30 items / 8 collections / 10 tags / 48 tag links = DB counts 30/8/10/48; no settings/history; all item keys present; URLs http(s); tag names and collection ids valid. | `chk02_backup_sheet.png`, `chk02_save_dialog.png`, `chk02_after_save.png` |
+| 3 | Fresh install (no seed): import that file; all screens fill | PASS - Fresh no-seed install: Home empty, Settings 0 B. Import via DocumentsUI: result sheet Items added 30, Duplicates 0, Invalid 0, Collections created 8, Tags created 10; DB 30/8/10/48/0; Home/Saved/Collections filled. | `chk03_home_empty.png`, `chk03_settings_fresh.png`, `chk03_home_filled.png`, `chk03_saved_filled.png`, `chk03_collections_filled.png`, `chk06_restore_result.png` (same sheet; `chk03_import_result.png` was overwritten by a picker screenshot) |
+| 4 | Import the same file again: nothing added | PASS - Result sheet Items added 0, Duplicates skipped 30, Collections created 0, Tags created 0; DB remains 30/8/10/48/0. | `chk04_import_again.png` |
+| 5 | Corrupt file and non-JSON file: clear error, DB unchanged | PASS - `corrupt.json` and `notes.txt` both show SnackBar "This file is not a valid backup. Nothing was imported."; DB stays 30/8/10/48/0. | `chk05_corrupt.png`, `chk05_notjson.png`, `chk05_after_errors.png` |
+| 6 | Delete all data, then import restores everything | PASS - Sheet -> confirm (cannot be undone; export a backup first) -> SnackBar "All data deleted."; DB 0/0/0/0/0; Home empty; import restores 30/0/0/8/10 and DB 30/8/10/48/0. | `chk06_data_management.png`, `chk06_delete_confirm.png`, `chk06_deleted.png`, `chk03_home_empty.png`, `chk06_restore_result.png`, `chk06_restored_home.png` |
+| 7 | Storage shows plausible size that grows after adding items; clear cache works | PASS (with note) - Storage sheet: db 88.0 KB, WAL 0 B, SHM 0 B, cache 43.9 KB, 30/8/10. After adding one item via S06: items 31; file size stayed 88.0 KB (SQLite reused free pages inside the existing file). Storage showed 0 B on the fresh install and 88.0 KB after the import. Clear Cache: confirm "Temporary files (43.9 KB)...", row -> 0 B, SnackBar "Cache cleared."; second tap shows "Cache is already empty." | `chk07_storage_before.png`, `chk07_storage_after.png`, `chk07_after_add_item.png`, `chk07_clear_cache_confirm.png`, `chk07_clear_cache_done.png`, `chk07_cache_empty.png` |
+| 8 | About, Privacy, Permissions, Feedback (empty config message), Rate | PASS - Privacy facts + Privacy policy row "Not available yet" (tap shows SnackBar); Permissions "Web Pocket requests no Android permissions." + 6 "Not requested"; Help sheet both rows "Not available yet"; Feedback email row "Not available yet" + SnackBar; About: Application Web Pocket, Version 0.1.0, Build 1, Open source licenses opens the license page; Rate opens Chrome (first-run screen; Play listing may 404 because the app is unpublished). | `chk08_privacy.png`, `chk08_privacy_unavailable.png`, `chk08_permissions.png`, `chk08_help.png`, `chk08_help_unavailable.png`, `chk08_feedback.png`, `chk08_feedback_unavailable.png`, `chk08_about.png`, `chk08_licenses.png`, `chk08_rate.png` |
+| 9 | 360x640, scale 1.3 on the new sheets, light and dark | PASS (no overflow) - captured Settings, Theme, Backup, Storage, Data Management, About in light and dark (Privacy and Permissions in light only). | `chk09_360_{settings,theme,backup,storage,data_management,about}_{light,dark}.png`, `chk09_360_privacy_light.png`, `chk09_360_permissions_light.png` |
+| 10 | Airplane mode: export, import, all rows behave | PASS - Airplane icon on; export wrote `web-pocket-backup-20261222-1528.json`; importing it showed 0 added / 31 duplicates; Storage sheet shows db 88.0 KB, cache 14.9 KB, 31/8/10. Airplane mode turned off afterwards (`airplane_mode_on = 0`). | `chk10_airplane_settings.png`, `chk10_export_snackbar.png` (caught the picker close animation, SnackBar not visible), `chk10_import_result.png`, `chk10_storage.png` |
+
+Screenshots viewed from `c4_checks` during this run: chk01_home_light,
+chk01_settings_light, chk01_settings_dark, chk01_theme_sheet,
+chk01_settings_dark_restart, chk02_backup_sheet, chk02_save_dialog,
+chk03_home_empty, chk03_home_filled, chk03_import_result (picker state),
+chk03_picker_state, chk04_import_again, chk05_corrupt, chk05_notjson,
+chk06_data_management, chk06_delete_confirm, chk06_restore_result,
+chk06_restored_home, chk07_storage_before, chk07_storage_after,
+chk07_clear_cache_confirm, chk07_clear_cache_done, chk07_cache_empty,
+chk08_privacy, chk08_permissions, chk08_about, chk08_licenses, chk08_help,
+chk08_feedback, chk08_rate, chk08_help_unavailable, chk10_airplane_settings,
+chk10_export_snackbar, chk10_import_result, chk10_storage,
+chk09_360_settings_light, chk09_360_storage_light, chk09_360_about_dark,
+chk09_360_data_management_dark, chk09_360_theme_light, chk09_360_theme_dark,
+chk09_360_backup_light, chk09_360_backup_dark, chk09_360_privacy_light,
+chk09_360_permissions_light, chk09_360_storage_dark, chk09_360_about_light.
+Not viewed individually: chk01_cold_start_dark, chk02_after_save,
+chk03_settings_fresh, chk03_saved_filled, chk03_collections_filled,
+chk05_corrupt2, chk05_notjson2, chk05_after_errors, chk06_deleted,
+chk07_after_add_item, chk08_privacy_unavailable, chk08_feedback_unavailable,
+chk09_360_settings_dark, chk09_360_data_management_light.
+
+Emulator reset: `wm size reset`, `wm density reset`, `font_scale 1.0`,
+`cmd uimode night no`, airplane mode off, downloaded test files removed,
+debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
+`c4_validate.py`, part1 scripts, logs, pulled DB/backup copies) deleted.
+
+## Tests and TODO audit
+
+- Host: `flutter analyze` No issues; `flutter test` 197/197 pass (161 before
+  C4 + 36 new). New files: `test/settings_test.dart` (10),
+  `test/backup_test.dart` (16), `test/settings_widget_test.dart` (10).
+  Device instrumentation tests: none (project has no `integration_test`).
+- Remaining `TODO(logic)` / TODO markers:
+  - C5 share sheet (3): `item_action_menu.dart:106`,
+    `collection_details_body.dart:73`, `content_actions_row.dart:38`.
+  - C6 notifications: `settings_screen.dart:198` `TODO(C6)` (visual switch).
+  - C7 billing (4): `subscription_screen.dart:68`, `:191`,
+    `subscription_footer.dart:22`, `:31`.
+  - Undesigned, kept: S02 grid layout (`saved_screen.dart:147`), S09 App
+    Appearance row (`settings_screen.dart:117`, NEEDS DECISION).
+
+## Data-loss and consistency notes
+
+- Uninstall deletes the app-private DB and SharedPreferences; backups are the
+  only recovery path.
+- `android:allowBackup="false"`: Android auto backup restores DB files without
+  WAL/schema coordination; revisit in release prep.
+- Backup files are plaintext JSON; they contain all items, collections, tags
+  and descriptions. Store them carefully.
+- Schema is still v1 (pre-release, edited in place); a future schema change
+  needs a migration plus `schemaVersion` handling in backup import.
+- Import is all-or-nothing in one transaction; delete-all is one transaction;
+  settings survive delete-all.
+
+## NEEDS DECISION
+
+1. `AppConfig.supportEmail`, `privacyPolicyUrl`, `helpUrl`: remain empty; UI
+   shows "Not available yet".
+2. Backup import "Replace all" mode: not designed, not implemented.
+3. Other export/import formats (CSV, HTML, browser bookmarks): not designed.
+4. S09 "App Appearance" row: no designed options; kept as a no-op.
+5. Play Store listing URL / publication (Rate may 404 until published).
+6. Revisit `android:allowBackup="false"` before release.
+7. Notifications switch has no feature yet (C6).
+
+## Release APK size
+
+- C3 release: 58,290,865 bytes.
+- C4 release (final): 60,355,564 bytes. Delta +2,064,699 bytes (+1.97 MB),
+  from the three new plugins' native code and the `material_ui` 1.12.0 ->
+  1.14.0 lock bump that `flutter pub get` resolved with them. (After adding
+  the packages only, before C4 code, the release APK was 58,782,516 bytes.)
+- Final seeded debug APK (not a release artifact): 246,197,333 bytes.
+
+## Not done / caveats
+
+- Check 7: adding one small item did not grow the SQLite file (88.0 KB
+  before and after; counts 30 -> 31). Real growth was observed between the
+  fresh install (0 B) and after the import (88.0 KB).
+- Check 9 dark Privacy/Permissions sheets were not captured at 360x640; all
+  new sheets are covered by the widget overflow matrix at 360x640, 412x915
+  and 411x851, scale 1.0/1.3, light/dark.
+- Export success SnackBar was not visible in the device screenshot
+  `chk10_export_snackbar.png` (picker close animation); it is asserted by the
+  widget test.
+- Rate opened Chrome's first-run screen; the Play listing page itself was
+  not reached (app unpublished).
+- Not every captured screenshot was viewed individually (list above).
+
+## Commit log entries
+
+### C4 commit 1: `76933d4` - chore(deps): add shared_preferences, file_picker, package_info_plus
+- **Files**: `pubspec.yaml` (three packages), `pubspec.lock` (refreshed in `ad3c38f`).
+- **Decisions**: only the three allowed packages; `material_ui` lock bump to 1.14.0 accepted.
+- **Verified**: `flutter build apk --debug` and `--release` succeed; analyze clean; 161 tests pass.
+
+### C4 commit 3: `33cf897` - feat(settings): settings repository, theme persistence, sort persistence
+- **Files**: `lib/data/models/app_settings.dart`, `lib/data/repositories/settings_repository.dart`, `shared_prefs_settings_repository.dart`, `lib/app/providers/settings_providers.dart`, `lib/main.dart`, `lib/app/app.dart`, `lib/features/library/providers/library_providers.dart`, `lib/features/collections/providers/collections_providers.dart`.
+- **Decisions**: synchronous `load()` for first-frame theme; `MemorySettingsRepository` default; namespaced keys; persist only theme + S02/S03 sorts.
+- **Verified**: analyze clean, 161 tests pass.
+
+### C4 commit 4: `c237441` - feat(backup): backup format, export and import in the data layer
+- **Files**: `lib/data/backup/{backup_models,backup_validation}.dart`, `lib/data/repositories/{backup_repository,drift_backup_repository}.dart`, `lib/core/utils/backup_file_name.dart`, `lib/app/providers/repository_providers.dart`.
+- **Decisions**: Merge only; validation separate from apply; batch insert path; `debugAfterItemInsert` test hook; duplicate URLs skipped as duplicates; URL optional for all types.
+- **Verified**: analyze clean, 161 tests pass.
+
+### C4 commit 5: `ad3c38f` - feat(settings): wire theme, backup, storage, cache, delete-all rows
+- **Files**: `lib/core/utils/{format_bytes,settings_labels}.dart`, `lib/data/repositories/{storage_repository,device_storage_repository}.dart`, `lib/data/services/backup_file_gateway.dart`, `lib/app/providers/backup_providers.dart`, `lib/features/settings/presentation/{settings_screen,settings_actions}.dart`, `lib/features/settings/presentation/widgets/{backup_sheet,data_management_sheet,import_result_sheet,settings_action_row,settings_stat_row,storage_sheet}.dart`, `lib/core/widgets/sort_options_sheet.dart`, `lib/core/constants/strings/settings_strings.dart`, removed `lib/data/dummy/settings_snapshot.dart`, `pubspec.lock`.
+- **Decisions**: real storage/cache/version values replace dummy snapshot; file gateway behind an injectable interface; App Appearance left as a stub (NEEDS DECISION).
+- **Deviations**: `pubspec.lock` included here because it was not committed with the dependency commit.
+- **Verified**: analyze clean, 161 tests pass (not rebuilt on device at this commit).
+
+### C4 commit 6: `18f8060` - feat(settings): add privacy, permissions, help, feedback, rate and about sheets
+- **Files**: `lib/core/config/app_config.dart`, `lib/core/utils/open_external_url.dart`, `lib/features/settings/presentation/widgets/settings_info_sheets.dart`, `settings_screen.dart`, `settings_actions.dart`, `settings_strings.dart`, `android/app/src/main/AndroidManifest.xml` (mailto queries entry).
+- **Decisions**: AppConfig values empty; empty link rows show "Not available yet" and tapping shows the SnackBar; Rate uses Play Store URL from applicationId; About license page via `showLicensePage`.
+- **Verified**: analyze clean.
+
+### C4 commit 7: `c8aa6b4` - chore(android): disable auto backup
+- **Files**: `android/app/src/main/AndroidManifest.xml` (`android:allowBackup="false"`).
+- **Decisions**: disable auto backup (WAL/schema risk), revisit in release prep.
+- **Verified**: manifest grep confirms attribute.
+
+### C4 commit 8: `d6ee38e` - test: cover settings persistence, backup format, import/export flows and S09 UI
+- **Files**: `test/settings_test.dart`, `test/backup_test.dart`, `test/settings_widget_test.dart`.
+- **Decisions**: in-memory Drift + fake storage/gateway providers; `compute` import exercised with `tester.runAsync`; overflow matrix for S09 and all new sheets.
+- **Verified**: analyze clean, 194 tests pass.
+
+### C4 extra commit: `ae625ea` - fix(settings): honest empty cache, delete-all warning and unavailable link feedback
+- **Files**: `lib/core/constants/strings/settings_strings.dart`, `lib/features/settings/presentation/{settings_actions.dart,widgets/settings_info_sheets.dart}`, `test/backup_test.dart`, `test/settings_widget_test.dart`.
+- **Decisions**: empty cache shows "Cache is already empty." without dialog; delete-all confirm suggests exporting first; empty config link rows pop the sheet and show the AppFeedback "Not available yet"; added empty-library export and wipe/import round-trip tests and empty-cache/unavailable-link widget tests.
+- **Deviations**: extra commit beyond the 9-commit plan; documented here.
+- **Verified**: analyze clean, 197 tests pass; seeded and no-seed debug APKs rebuilt and used for the emulator checks.
+
+### C4 docs commit
+- **Hash**: recorded in the follow-up docs commit.
+- **Files**: `docs/BACKUP_FORMAT.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_LOG.md`, `docs/c4_previews/` (part1 and c4_checks screenshots).
+- **Decisions**: backup format spec, architecture section, this log.
+- **Deviations**: none.
+
+## c4_checks files
+
+- `chk01_cold_start_dark.png`
+- `chk01_home_light.png`
+- `chk01_settings_dark.png`
+- `chk01_settings_dark_restart.png`
+- `chk01_settings_light.png`
+- `chk01_theme_sheet.png`
+- `chk02_after_save.png`
+- `chk02_backup_sheet.png`
+- `chk02_save_dialog.png`
+- `chk03_collections_filled.png`
+- `chk03_home_empty.png`
+- `chk03_home_filled.png`
+- `chk03_import_result.png`
+- `chk03_picker_state.png`
+- `chk03_saved_filled.png`
+- `chk03_settings_fresh.png`
+- `chk04_import_again.png`
+- `chk05_after_errors.png`
+- `chk05_corrupt.png`
+- `chk05_corrupt2.png`
+- `chk05_notjson.png`
+- `chk05_notjson2.png`
+- `chk06_data_management.png`
+- `chk06_delete_confirm.png`
+- `chk06_deleted.png`
+- `chk06_restore_result.png`
+- `chk06_restored_home.png`
+- `chk07_after_add_item.png`
+- `chk07_cache_empty.png`
+- `chk07_clear_cache_confirm.png`
+- `chk07_clear_cache_done.png`
+- `chk07_storage_after.png`
+- `chk07_storage_before.png`
+- `chk08_about.png`
+- `chk08_feedback.png`
+- `chk08_feedback_unavailable.png`
+- `chk08_help.png`
+- `chk08_help_unavailable.png`
+- `chk08_licenses.png`
+- `chk08_permissions.png`
+- `chk08_privacy.png`
+- `chk08_privacy_unavailable.png`
+- `chk08_rate.png`
+- `chk09_360_about_dark.png`
+- `chk09_360_about_light.png`
+- `chk09_360_backup_dark.png`
+- `chk09_360_backup_light.png`
+- `chk09_360_data_management_dark.png`
+- `chk09_360_data_management_light.png`
+- `chk09_360_permissions_light.png`
+- `chk09_360_privacy_light.png`
+- `chk09_360_settings_dark.png`
+- `chk09_360_settings_light.png`
+- `chk09_360_storage_dark.png`
+- `chk09_360_storage_light.png`
+- `chk09_360_theme_dark.png`
+- `chk09_360_theme_light.png`
+- `chk10_airplane_settings.png`
+- `chk10_export_snackbar.png`
+- `chk10_import_result.png`
+- `chk10_storage.png`
