@@ -216,13 +216,9 @@ class DriftBackupRepository implements BackupRepository {
       final Set<String> existingItemIds = <String>{
         for (final ItemRow i in existingItems) i.id,
       };
-      // The database keeps normalized URLs unique. An item whose URL already
-      // exists (in the library or earlier in the same file) is a duplicate,
-      // not an error: skip it instead of failing the whole transaction.
-      final Set<String> existingUrls = <String>{
-        for (final ItemRow i in existingItems)
-          if (i.normalizedUrl != null) i.normalizedUrl!,
-      };
+      // Items are deduplicated by id only. Duplicate URLs are allowed in the
+      // library (S06 warns but the user can save anyway), so intentional
+      // duplicates must survive export -> wipe -> import.
       int skippedDuplicates = 0;
       final List<ItemsCompanion> itemRows = <ItemsCompanion>[];
       final List<ItemTagsCompanion> itemTagRows = <ItemTagsCompanion>[];
@@ -234,12 +230,7 @@ class DriftBackupRepository implements BackupRepository {
         final String? normalized = item.url == null
             ? null
             : normalizeUrl(item.url!);
-        if (normalized != null && existingUrls.contains(normalized)) {
-          skippedDuplicates++;
-          continue;
-        }
         existingItemIds.add(item.id);
-        if (normalized != null) existingUrls.add(normalized);
         final String? collectionId = item.collectionId == null
             ? null
             : collectionIdMap[item.collectionId];

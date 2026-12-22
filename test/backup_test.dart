@@ -378,7 +378,7 @@ void main() {
       expect(await countCollections(), 0);
     });
 
-    test('duplicate URL with a new id is skipped, not a failure', () async {
+    test('duplicate URL with a new id is imported, not skipped', () async {
       await repo.importJson(
         _backupJson(items: <Map<String, Object?>>[_item('i1', url: 'https://example.com/same')]),
       );
@@ -390,9 +390,9 @@ void main() {
           ],
         ),
       );
-      expect(summary.added, 1);
-      expect(summary.skippedDuplicates, 1);
-      expect(await countItems(), 2);
+      expect(summary.added, 2);
+      expect(summary.skippedDuplicates, 0);
+      expect(await countItems(), 3);
     });
 
     test('collection id collision with a different name gets a new id', () async {

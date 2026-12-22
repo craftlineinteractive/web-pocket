@@ -2164,3 +2164,27 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
 - `chk10_export_snackbar.png`
 - `chk10_import_result.png`
 - `chk10_storage.png`
+
+## Batch C5 - Share-in, share-out, app icon and C4 fixes
+
+### Step 0 pre-flight
+
+- Branch `logic/c4-settings-backup` was clean (only untracked `assets/web-pocket.png`).
+  Merged into `main` with `--no-ff` (message `merge: C4 settings and backup`) and
+  branch `logic/c5-share-icon` was created from `main`.
+- Baseline: `flutter analyze` clean, `flutter test` 197/197 pass.
+- `material_ui` is pinned to the exact resolved version `1.14.0` (no caret).
+- Added `share_plus 13.3.1` (runtime) and `flutter_launcher_icons 0.14.4` (dev).
+  They resolve with Flutter 3.50.1 / Dart 3.14. `flutter build apk --debug`
+  (246,295,907 bytes) and `--release` (60,356,492 bytes) both succeeded.
+- Icon source `assets/web-pocket.png`: 1254x1254 RGB PNG, no alpha channel,
+  solid cream edge color `#FBF8ED`, artwork has a margin (non-background bbox
+  x 157-978, y 208-1043), so the adaptive background uses the sampled edge
+  color.
+
+### C5 Commit 1 - `cbb533a` `chore(deps): add share_plus and flutter_launcher_icons, pin material_ui`
+
+- **Files**: `pubspec.yaml`, `pubspec.lock`.
+- **Decisions**: `material_ui: 1.14.0` exact pin; `share_plus: ^13.3.1`;
+  `flutter_launcher_icons: ^0.14.4` under dev_dependencies.
+- **Deviations**: none.
