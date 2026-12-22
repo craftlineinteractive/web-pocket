@@ -2095,8 +2095,8 @@ debug package uninstalled. Temp scripts (`c4ui.py`, `c4_step*.py`,
 - **Deviations**: extra commit beyond the 9-commit plan; documented here.
 - **Verified**: analyze clean, 197 tests pass; seeded and no-seed debug APKs rebuilt and used for the emulator checks.
 
-### C4 docs commit
-- **Hash**: recorded in the follow-up docs commit.
+### C4 docs commit: `71d28a3` - docs: backup format, architecture, build log
+- **Hash**: `71d28a3`
 - **Files**: `docs/BACKUP_FORMAT.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_LOG.md`, `docs/c4_previews/` (part1 and c4_checks screenshots).
 - **Decisions**: backup format spec, architecture section, this log.
 - **Deviations**: none.
