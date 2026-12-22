@@ -6,6 +6,7 @@ import '../../../app/navigation/app_navigator.dart';
 import '../../../app/providers/backup_providers.dart';
 import '../../../app/providers/repository_providers.dart';
 import '../../../app/providers/settings_providers.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/constants/app_icons.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -13,6 +14,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/backup_file_name.dart';
 import '../../../core/utils/format_bytes.dart';
+import '../../../core/utils/open_external_url.dart';
 import '../../../core/utils/settings_labels.dart';
 import '../../../core/widgets/app_feedback.dart';
 import '../../../core/widgets/app_switch.dart';
@@ -26,6 +28,7 @@ import '../../../data/repositories/storage_repository.dart';
 import 'widgets/backup_sheet.dart';
 import 'widgets/data_management_sheet.dart';
 import 'widgets/import_result_sheet.dart';
+import 'widgets/settings_info_sheets.dart';
 import 'widgets/settings_section.dart';
 import 'widgets/settings_tile.dart';
 import 'widgets/storage_sheet.dart';
@@ -165,15 +168,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   icon: AppIcons.shield,
                   title: SettingsStrings.settingsPrivacy,
                   subtitle: SettingsStrings.settingsPrivacySubtitle,
-                  // TODO(logic): open privacy sheet (wired in the next commit).
-                  onTap: () {},
+                  onTap: _openPrivacy,
                 ),
                 SettingsTile(
                   icon: AppIcons.verifiedUser,
                   title: SettingsStrings.settingsPermissions,
                   subtitle: SettingsStrings.settingsPermissionsSubtitle,
-                  // TODO(logic): open permissions sheet (wired next commit).
-                  onTap: () {},
+                  onTap: _openPermissions,
                 ),
                 SettingsTile(
                   icon: AppIcons.database,
@@ -209,32 +210,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   icon: AppIcons.supportAgent,
                   title: SettingsStrings.settingsHelp,
                   subtitle: SettingsStrings.settingsHelpSubtitle,
-                  // TODO(logic): open help sheet (wired in the next commit).
-                  onTap: () {},
+                  onTap: _openHelp,
                 ),
                 SettingsTile(
                   icon: AppIcons.feedback,
                   title: SettingsStrings.settingsFeedback,
                   subtitle: SettingsStrings.settingsFeedbackSubtitle,
-                  // TODO(logic): open feedback sheet (wired in the next
-                  // commit).
-                  onTap: () {},
+                  onTap: _openFeedback,
                 ),
                 SettingsTile(
                   icon: AppIcons.star,
                   title: SettingsStrings.settingsRate,
                   subtitle: SettingsStrings.settingsRateSubtitle,
-                  // TODO(logic): open store listing (wired in the next
-                  // commit).
-                  onTap: () {},
+                  onTap: _busy ? null : _rateApp,
                 ),
                 SettingsTile(
                   icon: AppIcons.info,
                   title: SettingsStrings.settingsAbout,
                   subtitle: SettingsStrings.settingsAboutSubtitle,
                   value: versionLabel,
-                  // TODO(logic): open about sheet (wired in the next commit).
-                  onTap: () {},
+                  onTap: _openAbout,
                 ),
               ],
             ),

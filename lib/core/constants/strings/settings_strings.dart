@@ -129,4 +129,34 @@ abstract final class SettingsStrings {
 
   // Version label built from the real app version (package_info_plus).
   static String settingsVersion(String version) => 'Version $version';
+
+  // INVENTED (C4): info sheets and external links.
+  static const String settingsNotAvailable = 'Not available yet';
+  static const String settingsLinkFailed = 'Could not open the link.';
+  static const String settingsHelpCenter = 'Help center';
+  static const String settingsEmailSupport = 'Email support';
+  static const String settingsPrivacyFactLocal =
+      'Saved items, collections, tags and search history stay in the local database on this device.';
+  static const String settingsPrivacyFactNoAccount =
+      'There is no account, no analytics and no advertising.';
+  static const String settingsPrivacyFactNoNetwork =
+      'The app does not request the Android Internet permission and makes no network requests.';
+  static const String settingsPrivacyFactBackup =
+      'A backup is written only to the file location you choose in the system file picker.';
+  static const String settingsPrivacyPolicyLabel = 'Privacy policy';
+  static const String settingsPermissionsNote =
+      'Web Pocket requests no Android permissions.';
+  static const String settingsPermissionsInternet = 'Internet';
+  static const String settingsPermissionsStorage = 'Storage';
+  static const String settingsPermissionsLocation = 'Location';
+  static const String settingsPermissionsCamera = 'Camera';
+  static const String settingsPermissionsMicrophone = 'Microphone';
+  static const String settingsPermissionsNotifications = 'Notifications';
+  static const String settingsPermissionsNotRequested = 'Not requested';
+  static const String settingsFeedbackNote =
+      'Send feedback from your email app.';
+  static const String settingsAboutAppName = 'Application';
+  static const String settingsAboutVersion = 'Version';
+  static const String settingsAboutBuild = 'Build';
+  static const String settingsAboutLicenses = 'Open source licenses';
 }

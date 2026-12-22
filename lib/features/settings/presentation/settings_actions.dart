@@ -150,4 +150,27 @@ extension _SettingsActions on _SettingsScreenState {
       _setBusy(false);
     }
   }
+
+  Future<void> _openPrivacy() => PrivacySheet.show(context);
+
+  Future<void> _openPermissions() => PermissionsSheet.show(context);
+
+  Future<void> _openHelp() => HelpSheet.show(context);
+
+  Future<void> _openFeedback() => FeedbackSheet.show(context);
+
+  Future<void> _rateApp() => openExternalUrl(context, AppConfig.playStoreUrl);
+
+  Future<void> _openAbout() async {
+    final bool? licenses = await AboutSheet.show(context);
+    if (licenses != true || !mounted) return;
+    final AppVersion? version = ref.read(appVersionProvider).asData?.value;
+    showLicensePage(
+      context: context,
+      applicationName: SharedStrings.appTitle,
+      applicationVersion: version == null
+          ? null
+          : SettingsStrings.settingsVersion(version.version),
+    );
+  }
 }
